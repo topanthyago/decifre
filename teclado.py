@@ -1,4 +1,4 @@
-"""Teclado de gestos para Niri. Nenhum evento de teclado físico é lido."""
+"""Gesture keyboard for Niri. Never reads physical keyboard events."""
 
 import json
 import os
@@ -13,6 +13,7 @@ import modelo
 from acoes import execute, preferences
 from controladora import Midi
 from gestos import Dictionary
+from language import tr
 from modos import CONTROL, Modes
 from ponteiro import Pointer
 from previa import Preview
@@ -41,7 +42,12 @@ def focus():
         if x.returncode == 0:
             xid = int(x.stdout)
         elif x.returncode != 1:
-            raise OSError("Não foi possível identificar o foco X11")
+            raise OSError(
+                tr(
+                    "Could not determine X11 focus",
+                    "Não foi possível identificar o foco X11",
+                )
+            )
     return window, xid
 
 
@@ -63,7 +69,7 @@ def unlocked():
 
 
 def type_text(text, target):
-    # Mantém o conteúdo fora da linha de comando e da área de transferência.
+    # Keep text out of command-line arguments and the clipboard.
     command = (
         ["xdotool", "type", "--delay", "32", "--file", "-"]
         if target[1]
@@ -73,7 +79,7 @@ def type_text(text, target):
 
 
 def send_keys(name, count, target, text=""):
-    """Teclas de edição e substituição na mesma chamada, sem clipboard."""
+    """Send editing keys and replacement text together without a clipboard."""
     if name in ("Shift+Return", "Ctrl+BackSpace"):
         modifier, key = name.split("+")
         modifier = modifier.lower()
@@ -236,7 +242,13 @@ def main():
             pointer.close()
             surface.scrolling = False
             surface.cancel()
-            print(f"Gesto descartado ({type(exc).__name__})", file=sys.stderr)
+            print(
+                tr(
+                    f"Gesture dropped ({type(exc).__name__})",
+                    f"Gesto descartado ({type(exc).__name__})",
+                ),
+                file=sys.stderr,
+            )
 
     modes = Modes(keyboard, surface)
     server = socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET)
@@ -278,7 +290,7 @@ def main():
                 continue
             if view.server in ready:
                 view.accept()
-            # Soltura, clique e cancelamento têm prioridade sobre repetição.
+            # Prioritize release, click and cancellation over repetition.
             if modes.pad and modes.pad.fd in ready:
                 for timestamp, typ, code, value in modes.pad.events():
                     report = modes.pad.contacts.feed(typ, code, value)

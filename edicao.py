@@ -1,4 +1,4 @@
-"""Faixas de edição em mm sobre o papel de 120 × 75, antes das margens QWERTY."""
+"""Editing strips in mm on the 120 × 75 sheet before QWERTY margins."""
 
 from bisect import bisect_right
 from math import dist, trunc
@@ -10,7 +10,7 @@ from layout import PROFILE
 BASE = (",", "space", ".")
 CUTS = (20, 100)
 TOP = ("1", "2", "3", "back")
-ALT_ROWS = tuple(PROFILE["simbolos"])
+ALT_ROWS = tuple(PROFILE["symbols"])
 ALT = dict(zip("".join(ROWS), "".join(ALT_ROWS), strict=True))
 HOLD_SPACE = 0.32
 HOLD_LETTER = 0.55
@@ -30,13 +30,13 @@ LABEL = {
 
 
 def zone(point):
-    # O sensor de 117 × 72 fica a 1,5 mm de cada borda do papel.
+    # The 117 × 72 sensor sits 1.5 mm inside each paper edge.
     x, y = (v + 1.5 for v in point)
     if y <= 9:
         return TOP[bisect_right((34, 68, 102), x)]
     if y >= 66:
         return BASE[bisect_right(CUTS, x)]
-    # Os cantos antigos terminam exatamente nas divisões de Z e M.
+    # The original corners end at the Z and M dividers.
     u, v = keypoint(point)
     if v >= 2.1:
         if u < 1.5:
@@ -48,11 +48,18 @@ def zone(point):
             return "tab"
         if x > 110:
             return "newline"
+    # The original corners end at the Z and M dividers.
+    u, v = keypoint(point)
+    if v >= 2.1:
+        if u < 1.5:
+            return "shift"
+        if u > 8.5:
+            return "back"
     return None
 
 
 class Stroke:
-    """A origem decide a função. O eixo dominante pode mudar a cada passo."""
+    """The start selects the action. The dominant axis can change at each step."""
 
     def __init__(self, point, t):
         self.start = self.anchor = self.last = point
@@ -80,14 +87,14 @@ class Stroke:
     def move(self, point):
         self.moved = max(self.moved, dist(self.start, point))
         if not self.bottom:
-            # Um deslize iniciado no topo ainda pode escrever uma palavra.
+            # A swipe starting in the top strip can still form a word.
             if dist(point, self.start) >= 4:
                 self.key = None
             return None
         if dist(point, self.start) >= 3:
             self.drag = True
-        # Ao voltar, conte o primeiro passo a partir da curva, sem cobrar a
-        # fração do passo anterior. Preserve resíduos durante pequenos tremores.
+        # On reversal, measure the first step from the turn and discard
+        # the previous fraction. Keep residual motion through small jitters.
         self.anchor = tuple(
             last
             if (last - base) * (now - last) < 0 and abs(now - last) >= 0.35

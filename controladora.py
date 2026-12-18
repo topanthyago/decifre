@@ -1,4 +1,4 @@
-"""Quatro decks sobre o molde de 120 × 75 mm. Um dono por controle até soltar."""
+"""Four decks on a 120 × 75 mm sheet. Each control stays assigned until release."""
 
 import math
 import sys
@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 import rtmidi
 
+from language import tr
 from layout import PROFILE
 
 BANK = tuple({"S": "sync", "L": "loop"}.get(c, "pad" + c) for c in PROFILE["dj"])
@@ -21,7 +22,7 @@ NOTES = {
     "loop": 49,
     "fx": 50,
 }
-# Faixa distinta das notas para evitar a resolução por número no OpenDJ.
+# Keep CC and note numbers distinct for OpenDJ lookup.
 EXPRESSION = {f"pad{i + 1}": 20 + i for i in range(8)}
 CC = {"volume": 7, "pitch": 16, "vinyl": 17, "cross": 8, "filter": 18}
 
@@ -39,7 +40,10 @@ class Midi:
                 out.open_virtual_port(self.name)
                 self.out = out
             except (RuntimeError, rtmidi.RtMidiError) as error:
-                print(f"MIDI indisponível: {error}", file=sys.stderr)
+                print(
+                    tr(f"MIDI unavailable: {error}", f"MIDI indisponível: {error}"),
+                    file=sys.stderr,
+                )
         return self.out is not None
 
     def send(self, status, number, value):
@@ -48,7 +52,7 @@ class Midi:
                 self.out.send_message([status, number, value])
             except (RuntimeError, rtmidi.RtMidiError) as error:
                 self.close()
-                raise OSError("Saída MIDI perdida") from error
+                raise OSError(tr("Lost MIDI output", "Saída MIDI perdida")) from error
 
     def close(self):
         if self.out:
@@ -57,7 +61,7 @@ class Midi:
 
 
 def zone(x, y, deck):
-    """As quatro linhas de transporte são fixas, inclusive ao trocar o deck."""
+    """The four transport rows stay fixed across deck changes."""
     if y < 9:
         return min(3, int(x // 34)), "select"
     if y < 24:
@@ -120,7 +124,7 @@ class Controller:
     def feed(self, points, pressed):
         for finger in self.touches.keys() - points.keys():
             self.release(finger)
-        # Seletor primeiro, inclusive quando os dois dedos chegam no mesmo quadro.
+        # Process selection first even when two fingers land in the same frame.
         for finger, (sx, sy) in points.items():
             if finger not in self.touches and sy + 1.5 < 9:
                 self.selected, _ = zone(sx + 1.5, sy + 1.5, self.selected)
@@ -130,7 +134,7 @@ class Controller:
             if finger not in self.touches:
                 deck, key = zone(x, y, self.selected)
                 if any((v.deck, v.key) == (deck, key) for v in self.touches.values()):
-                    # Nunca reatribuir um segundo dedo se o primeiro levantar.
+                    # Never reassign the second finger when the first one lifts.
                     key = "ignore"
                 self.touches[finger] = Touch(deck, key)
             touch = self.touches[finger]

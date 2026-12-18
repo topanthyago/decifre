@@ -2,6 +2,7 @@ import QtQuick
 
 Rectangle {
     id: panel
+    property bool pt: false
     required property var stateDJ
     color: "#f7141e29"; border.color: "#495567"; radius: 18
 
@@ -17,11 +18,11 @@ Rectangle {
         x: 17; y: 12
         spacing: 8
         Text { text: "Decifre DJ"; color: "white"; font { family: "Outfit"; pixelSize: 18; bold: true } }
-        Text { text: "MIDI   /   último envio   ·   Deck " + (panel.deck+1); color: "#acbed3"; font {family: "Outfit"; pixelSize: 13} y: 4 }
+        Text { text: (panel.pt ? "MIDI   /   último envio   ·   Deck " : "MIDI   /   last sent   ·   Deck ") + (panel.deck+1); color: "#acbed3"; font {family: "Outfit"; pixelSize: 13} y: 4 }
     }
     Text {
         anchors.right: parent.right; anchors.rightMargin: 17; y: 16
-        text: "Copilot para voltar"; color: "#acbed3"; font {family: "Outfit"; pixelSize: 13}
+        text: (panel.pt ? "Copilot para voltar" : "Copilot to return"); color: "#acbed3"; font {family: "Outfit"; pixelSize: 13}
     }
     component Button: Rectangle {
         required property string code
@@ -121,7 +122,7 @@ Rectangle {
             Button { x: 76; width: 77; height: 38; code: slot.index+"cue"; title: (slot.index+1)+"  CUE"; tint: panel.colors[slot.index] }
         }
     }
-    Button { x: 15; y: 306; width: 76; height: 35; code: panel.deck+"fone"; title: "FONE"; tint: panel.accent }
+    Button { x: 15; y: 306; width: 76; height: 35; code: panel.deck+"fone"; title: (panel.pt ? "FONE" : "PFL"); tint: panel.accent }
     Button { x: 416; y: 306; width: 76; height: 35; code: panel.deck+"fx"; title: "FX"; tint: panel.accent }
     Rectangle {
         x: 95; y: 306; width: 317; height: 35; radius: 8; color: "#223040"

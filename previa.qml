@@ -5,6 +5,7 @@ import QtQuick
 
 ShellRoot {
     id: root
+    property bool pt: info.language === "pt-BR"
     property var info: ({mode:"swipe", kind:"idle", near:24, wide:48, points:[]})
     property var trail: []
     property string activeKey: ""
@@ -63,7 +64,7 @@ ShellRoot {
         Row {
             x: 20; y: 14; spacing: 9
             Rectangle { width: 9; height: 9; radius: 5; color: root.accent; anchors.verticalCenter: parent.verticalCenter }
-            Text { text: root.info.training ? "Treino" : root.writing ? "Swipe" : root.info.mode === "ponteiro" ? "Ponteiro" : "Desligado"
+            Text { text: root.info.training ? (root.pt ? "Treino" : "Practice") : root.writing ? "Swipe" : root.info.mode === "ponteiro" ? (root.pt ? "Ponteiro" : "Pointer") : (root.pt ? "Desligado" : "Off")
                 font { family: root.fontName; pixelSize: 18; weight: Font.DemiBold } color: "#f6f9ff" }
             Text { anchors.verticalCenter: parent.verticalCenter; text: root.lastLabel ? "  /  " + root.lastLabel : ""
                 font { family: root.fontName; pixelSize: 15 } color: root.accent }
@@ -195,10 +196,10 @@ ShellRoot {
         }
         Text {
             x: 22; y: 290
-            text: !root.writing ? (root.info.mode === "ponteiro" ? "Copilot para voltar ao Swipe" : "Copilot para retomar o último modo") :
-                root.info.training ? "Treino sem saída    ·    Super + Alt + F8 para sair" :
-                !root.info.gestures ? "Gestos desativados  ·  só escrita" :
-                "Mouse ≤ " + root.info.near + " mm     ·     Navegação     ·     Rolagem ≥ " + root.info.wide + " mm"
+            text: !root.writing ? (root.info.mode === "ponteiro" ? (root.pt ? "Copilot para voltar ao Swipe" : "Press Copilot to return to Swipe") : (root.pt ? "Copilot para retomar o último modo" : "Press Copilot to resume the last mode")) :
+                root.info.training ? (root.pt ? "Treino sem saída    ·    Super + Alt + F8 para sair" : "Practice mode    ·    Super + Alt + F8 to exit") :
+                !root.info.gestures ? (root.pt ? "Gestos desativados  ·  só escrita" : "Gestures off  ·  typing only") :
+                "Mouse ≤ " + root.info.near + (root.pt ? " mm     ·     Navegação     ·     Rolagem ≥ " : " mm     ·     Navigation     ·     Scroll ≥ ") + root.info.wide + " mm"
             color: "#becbe0"; font { family: root.fontName; pixelSize: 14 }
         }
     }
@@ -273,6 +274,6 @@ ShellRoot {
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
         mask: Region {}
         color: "transparent"
-        Dj { anchors.fill: parent; stateDJ: root.info.dj ?? ({}) }
+        Dj { pt: root.pt; anchors.fill: parent; stateDJ: root.info.dj ?? ({}) }
     }
 }

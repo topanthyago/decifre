@@ -1,4 +1,4 @@
-"""Sugestões, MIDI e coordenadas precisas só passam pelo socket local."""
+"""Send suggestions, MIDI and precise coordinates over the local socket only."""
 
 import json
 import os
@@ -12,6 +12,7 @@ from acoes import ACTIONS, DIRECTIONS
 from contatos import keypoint
 from edicao import ALT_ROWS
 from gestos import ROWS, nearest
+from language import LANGUAGE, tr
 from modos import RUNTIME
 
 BAR = RUNTIME / "decifre-barra.json"
@@ -71,10 +72,10 @@ class Preview:
         dj = self.mode == "dj"
         active = self.dj_enabled if dj else self.enabled
         key = symbol
-        if active and kind == "key" and label == "Escrita":
+        if active and kind == "key" and label == tr("Typing", "Escrita"):
             x, y = keypoint(points[0])
             key = nearest((x, y)).upper()
-        # A barra só mostra faixas de posição enquanto a prévia estiver ligada.
+        # Only show touched regions in the bar while preview is enabled.
         regions = []
         if active and not dj:
             for point in points:
@@ -105,6 +106,7 @@ class Preview:
             "symbol": symbol if kind == "symbols" else "",
             "regions": regions,
             "mode": self.mode,
+            "language": LANGUAGE,
             "preview": active,
             "training": self.training,
             "kind": kind,
@@ -144,6 +146,7 @@ class Preview:
             "altRows": ALT_ROWS,
             "rows": [row.upper() for row in ROWS],
             "mode": self.mode,
+            "language": LANGUAGE,
             "training": self.training,
             "near": self.settings["near"],
             "wide": self.settings["wide"],

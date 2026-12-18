@@ -1,4 +1,4 @@
-"""Um gesto por contato completo. Nenhum comando de navegação antes de soltar."""
+"""One gesture per contact sequence. Navigation waits for release."""
 
 import math
 import time
@@ -8,6 +8,7 @@ from contatos import keypoint
 from controladora import Controller
 from edicao import ALT, HOLD_LETTER, HOLD_SPACE, LABEL, Stroke, zone
 from gestos import nearest
+from language import tr
 
 HOLD_BACK = 0.45
 REPEAT_BACK = 0.10
@@ -93,16 +94,22 @@ class Surface:
                 if self.moved > 0.65 and (mx or my):
                     gain = self.settings["gain"]
                     self.pointer.move(mx * gain, my * gain)
-            label = "Arrastando" if pressed else "Ponteiro"
+            label = (
+                tr("Dragging", "Arrastando") if pressed else tr("Pointer", "Ponteiro")
+            )
         elif self.kind == "scroll":
             if not self.training and self.moved > 1 and (mx or my):
                 self.scrolling = True
                 self.pointer.scroll(-mx * 6, -my * 6)
-            label = "Rolagem"
+            label = tr("Scroll", "Rolagem")
         else:
             direction = self._direction(dx, dy, gap)
             self.action = self.settings[direction] if direction else None
-            label = ACTIONS[self.action][0] if self.action else "Navegação"
+            label = (
+                ACTIONS[self.action][0]
+                if self.action
+                else tr("Navigation", "Navegação")
+            )
         self.view.show(self.kind, list(points.values()), label, round(gap))
 
     def _finish(self, t):
@@ -110,14 +117,14 @@ class Surface:
         if self.kind == "mouse":
             self.pointer.drag(False)
             if tap and not self.dragged:
-                self.view.show("mouse", [], "Clique")
+                self.view.show("mouse", [], tr("Click", "Clique"))
                 if not self.training and self.allowed():
                     self.pointer.click()
         elif self.kind == "scroll" and self.scrolling:
             self.pointer.scroll_end()
         elif self.kind == "nav":
             if tap:
-                self.view.show("nav", [], "Clique direito")
+                self.view.show("nav", [], tr("Right click", "Clique direito"))
             if not self.training and self.allowed():
                 if self.action:
                     self.execute(self.action)
@@ -215,7 +222,9 @@ class Surface:
                     if self.keyboard.target is None:
                         self.cancel()
                         return
-                self.view.show("key", [self.stroke.start], "Apagando", symbol="⌫")
+                self.view.show(
+                    "key", [self.stroke.start], tr("Deleting", "Apagando"), symbol="⌫"
+                )
                 self.deadline = time.monotonic() + REPEAT_BACK
             else:
                 self._feedback(self.stroke.start, self.first + HOLD_LETTER + 0.01)
@@ -226,7 +235,9 @@ class Surface:
         self.kind = "wait"
         if not self.training:
             self.keyboard.edit("word")
-        self.view.show("key", [self.stroke.start], "Apagar palavra", symbol="⌫")
+        self.view.show(
+            "key", [self.stroke.start], tr("Delete word", "Apagar palavra"), symbol="⌫"
+        )
 
     def _feedback(self, xy, t):
         stroke = self.stroke
@@ -235,15 +246,26 @@ class Surface:
             label = "Cursor"
             key = stroke.arrow
         elif key == "space" and t - self.first >= HOLD_SPACE:
-            self.view.show("symbols", [xy], "Números e símbolos")
+            self.view.show(
+                "symbols", [xy], tr("Numbers and symbols", "Números e símbolos")
+            )
             return
         elif stroke.secondary(t):
-            self.view.show("symbols", [xy], "Ao soltar", symbol=stroke.secondary(t))
+            self.view.show(
+                "symbols",
+                [xy],
+                tr("On release", "Ao soltar"),
+                symbol=stroke.secondary(t),
+            )
             return
         elif key:
-            label = "Correção" if key.isdigit() else "Edição"
+            label = (
+                tr("Correction", "Correção")
+                if key.isdigit()
+                else tr("Editing", "Edição")
+            )
         else:
-            label = "Escrita"
+            label = tr("Typing", "Escrita")
         self.view.show("key", [xy], label, symbol=LABEL.get(key, key or ""))
 
     def _one(self, t, points, pressed):
@@ -287,15 +309,15 @@ class Surface:
         ):
             self.deadline = 0
             if self.stroke.key == "space":
-                self.view.show("key", [xy], "Correção", symbol="2")
+                self.view.show("key", [xy], tr("Correction", "Correção"), symbol="2")
                 if not self.training and len(self.keyboard.alternatives) >= 2:
                     self.keyboard.edit("2")
             else:
                 symbol = ALT[nearest(keypoint(xy))]
-                self.view.show("symbols", [xy], "Clique", symbol=symbol)
+                self.view.show("symbols", [xy], tr("Click", "Clique"), symbol=symbol)
                 if not self.training:
                     self.keyboard.symbol(symbol)
-            # Absorve a soltura do botão e do dedo sem duplicar a tecla.
+            # Consume button and finger releases without repeating the key.
             self.kind = "wait"
             return
         self._feedback(xy, t)
@@ -317,7 +339,7 @@ class Surface:
         self.reset()
 
     def _symbols(self, points):
-        # O primeiro dedo permanece na base. Só a saída do segundo confirma.
+        # The first finger holds Space. Only the second release commits.
         if (
             self.holder not in points
             or math.dist(points[self.holder], self.stroke.start) > 5
@@ -338,5 +360,8 @@ class Surface:
                 self.keyboard.symbol(self.alt)
             self.finger, self.alt = None, ""
         self.view.show(
-            "symbols", list(points.values()), "Números e símbolos", symbol=self.alt
+            "symbols",
+            list(points.values()),
+            tr("Numbers and symbols", "Números e símbolos"),
+            symbol=self.alt,
         )

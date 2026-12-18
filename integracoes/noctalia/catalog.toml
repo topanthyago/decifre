@@ -6,5 +6,5 @@ plugin_api = 32
 author = "laptopan"
 license = "MIT"
 icon = "keyboard"
-description = "Escrita, ponteiro e gestos do touchpad no Niri."
+description = "Swipe typing, pointer gestures and MIDI on a touchpad in Niri."
 tags = ["bar", "panel", "niri", "keyboard"]

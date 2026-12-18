@@ -12,6 +12,33 @@ elif command -v nix-build >/dev/null; then
   python=.runtime/bin/python3
 fi
 export PATH="$PWD/.runtime/bin:$PWD/.venv/bin:$PATH"
+# Keep existing bindings and the local session protocol compatible.
+case "${1:-}" in
+  --language|--idioma)
+    shift
+    "$python" language.py "$@"
+    if (( $# )) && systemctl --user is-active --quiet decifre-teclado.service; then
+      systemctl --user restart decifre-teclado.service
+    fi
+    exit 0 ;;
+  --test) set -- --teste ;;
+  --device) set -- --dispositivo ;;
+  --benchmark) set -- --medir ;;
+  --learn) shift; set -- --aprender "$@" ;;
+  --toggle) set -- --alternar ;;
+  --switch) set -- --trocar ;;
+  --status) set -- --estado ;;
+  --preview) set -- --previa ;;
+  --practice) set -- --treino ;;
+  --gestures) set -- --gestos ;;
+  --defaults) set -- --padrao ;;
+  --adjust:*) set -- "--ajuste:${1#--adjust:}" ;;
+  --pointer) set -- --ponteiro ;;
+  --off) set -- --desligado ;;
+  -h|--help)
+    echo 'Decifre · ./decifre [--language [en|pt-BR] | --swipe | --pointer | --off | --dj | --switch | --toggle | --status | --preview | --practice | --gestures | --defaults | --adjust:near:+ | --editor | --device | --test | --benchmark | --learn FILE... | --layout validate/activate FILE]'
+    exit 0 ;;
+esac
 case "${1:-}" in
   --aprender)
     shift
@@ -32,5 +59,5 @@ case "${1:-}" in
   --editor) exec "$python" decifre.py ;;
   --teclado) exec "$python" teclado.py ;;
   ""|--alternar|--trocar|--estado|--previa|--treino|--gestos|--padrao|--ajuste:*|--escolher:*|--dj|--swipe|--ponteiro|--desligado) exec ./sessao "${1:-}" ;;
-  *) echo 'Uso: ./decifre [--alternar | --trocar | --estado | --previa | --treino | --gestos | --padrao | --ajuste:chave:+ | --dj | --swipe | --ponteiro | --desligado | --editor | --teste | --dispositivo | --medir | --aprender texto.txt | --layout validar/ativar layout.json]' >&2; exit 2 ;;
+  *) "$PWD/decifre" --help >&2; exit 2 ;;
 esac

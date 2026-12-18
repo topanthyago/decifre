@@ -1,4 +1,4 @@
-// Cada volta tem 360 passos. O CC relativo é centrado em 64.
+// 360 steps per turn. Relative CC centers on 64.
 var DecifreDJ = {};
 DecifreDJ.active = [false, false, false, false];
 DecifreDJ.init = function() {};

@@ -1,26 +1,28 @@
-"""Preferências do Decifre. Apenas ações conhecidas podem ser associadas a gestos."""
+"""Decifre preferences. Gestures can only map to known actions."""
 
 import json
 import shutil
 import subprocess
 from pathlib import Path
 
+from language import tr
+
 PREFS = Path.home() / ".config/decifre/gestos.json"
 NOCTALIA = shutil.which("noctalia") or str(Path.home() / ".local/bin/noctalia")
 ACTIONS = {
-    "left": ("Janela à esquerda", "focus-column-left"),
-    "right": ("Janela à direita", "focus-column-right"),
-    "up": ("Workspace acima", "focus-workspace-up"),
-    "down": ("Workspace abaixo", "focus-workspace-down"),
-    "overview": ("Visão geral", "toggle-overview"),
-    "apps": ("Aplicativos", "launcher"),
-    "center": ("Central", "control-center"),
-    "clip": ("Área de transferência", "clipboard"),
+    "left": (tr("Window on the left", "Janela à esquerda"), "focus-column-left"),
+    "right": (tr("Window on the right", "Janela à direita"), "focus-column-right"),
+    "up": (tr("Workspace above", "Workspace acima"), "focus-workspace-up"),
+    "down": (tr("Workspace below", "Workspace abaixo"), "focus-workspace-down"),
+    "overview": (tr("Overview", "Visão geral"), "toggle-overview"),
+    "apps": (tr("Applications", "Aplicativos"), "launcher"),
+    "center": (tr("Control center", "Central"), "control-center"),
+    "clip": (tr("Clipboard", "Área de transferência"), "clipboard"),
     "panel": ("Decifre", "laptopan/decifre:panel"),
-    "tools": ("Menu Touch", "laptopan/touch-nav:panel"),
-    "previous": ("Monitor anterior", "focus-monitor-previous"),
-    "next": ("Próximo monitor", "focus-monitor-next"),
-    "none": ("Sem ação", None),
+    "tools": (tr("Touch menu", "Menu Touch"), "laptopan/touch-nav:panel"),
+    "previous": (tr("Previous display", "Monitor anterior"), "focus-monitor-previous"),
+    "next": (tr("Next display", "Próximo monitor"), "focus-monitor-next"),
+    "none": (tr("No action", "Sem ação"), None),
 }
 DIRECTIONS = ("e", "se", "s", "sw", "w", "nw", "n", "ne", "in", "out")
 DEFAULTS = dict(

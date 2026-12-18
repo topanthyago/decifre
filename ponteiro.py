@@ -1,10 +1,12 @@
-"""Cliente mínimo zwlr_virtual_pointer_v1. Uma conexão por sessão Wayland."""
+"""Minimal zwlr_virtual_pointer_v1 client with one connection per Wayland session."""
 
 import os
 import socket
 import struct
 import time
 from pathlib import Path
+
+from language import tr
 
 
 def packet(obj, opcode, *args):
@@ -28,7 +30,12 @@ class Pointer:
         while len(message) < size:
             part = self.socket.recv(size - len(message))
             if not part:
-                raise OSError("Resposta incompleta do compositor")
+                raise OSError(
+                    tr(
+                        "Incomplete compositor response",
+                        "Resposta incompleta do compositor",
+                    )
+                )
             message.extend(part)
         return bytes(message)
 
@@ -40,7 +47,8 @@ class Pointer:
             body = self._receive((header >> 16) - 8)
             if obj == 1 and header & 0xFFFF == 0:
                 raise OSError(
-                    "Erro Wayland: " + body[12:].rstrip(b"\0").decode(errors="replace")
+                    tr("Wayland error: ", "Erro Wayland: ")
+                    + body[12:].rstrip(b"\0").decode(errors="replace")
                 )
             if obj == callback:
                 return manager
@@ -61,7 +69,12 @@ class Pointer:
             self.socket.sendall(packet(1, 1, 2))  # wl_display.get_registry
             name = self._sync(3)
             if name is None:
-                raise OSError("O compositor não oferece ponteiro virtual")
+                raise OSError(
+                    tr(
+                        "The compositor does not support a virtual pointer",
+                        "O compositor não oferece ponteiro virtual",
+                    )
+                )
             interface = b"zwlr_virtual_pointer_manager_v1\0"
             padded = interface + bytes(-len(interface) % 4)
             bind = packet(2, 0, name, len(interface), padded, 1, 4)

@@ -1,4 +1,4 @@
-name: Testes
+name: Tests
 on:
   push:
     branches: [main]
@@ -17,17 +17,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Instalar dependências
+      - name: Install dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y libasound2-dev xvfb xauth shellcheck
           python -m pip install -r requirements.txt
-      - name: Verificar vocabulário, lançadores e testes com display simulado
+      - name: Check vocabulary, launchers and both languages on a virtual display
         run: |
           sha256sum -c dados/SHA256SUMS
           shellcheck decifre sessao
-          xvfb-run -a ./decifre --teste
-      - name: Testar o editor e os downloads no navegador
+          DECIFRE_LANG=en xvfb-run -a ./decifre --test
+          DECIFRE_LANG=pt-BR xvfb-run -a ./decifre --teste
+      - name: Test the bilingual editor and browser downloads
         run: |
           npm install --ignore-scripts --no-save playwright@1.57.0
           CHROME="$(command -v google-chrome)" node scripts/test-molde.cjs

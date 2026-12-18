@@ -1,4 +1,4 @@
-"""Perfis compartilhados pelo reconhecedor, pelas prévias e pelo controlador MIDI."""
+"""Manage keyboard and MIDI layouts."""
 
 import argparse
 import json
@@ -8,28 +8,53 @@ import sys
 import tempfile
 from pathlib import Path
 
+from language import tr
+
 DEFAULT = Path(__file__).resolve().parent / "layouts/qwerty.json"
 CONFIG = Path.home() / ".config/decifre/layout.json"
 LENGTHS = (10, 9, 7)
 
 
 def validate(profile):
-    if not isinstance(profile, dict) or set(profile) != {
+    # Accept previously exported Portuguese profiles without rewriting user files.
+    if isinstance(profile, dict) and set(profile) == {
         "nome",
         "letras",
         "simbolos",
         "dj",
     }:
-        raise ValueError("Use os quatro campos nome, letras, simbolos e dj.")
-    name = profile["nome"]
+        profile = {
+            "name": profile["nome"],
+            "letters": profile["letras"],
+            "symbols": profile["simbolos"],
+            "dj": profile["dj"],
+        }
+    if not isinstance(profile, dict) or set(profile) != {
+        "name",
+        "letters",
+        "symbols",
+        "dj",
+    }:
+        raise ValueError(
+            tr(
+                "Use exactly four fields: name, letters, symbols and dj.",
+                "Use os quatro campos name, letters, symbols e dj.",
+            )
+        )
+    name = profile["name"]
     if (
         not isinstance(name, str)
         or not name.strip()
         or len(name) > 60
         or not name.isprintable()
     ):
-        raise ValueError("O nome deve conter de 1 a 60 caracteres legíveis.")
-    for field in ("letras", "simbolos"):
+        raise ValueError(
+            tr(
+                "Use 1 to 60 printable characters for the name.",
+                "O nome deve conter de 1 a 60 caracteres legíveis.",
+            )
+        )
+    for field in ("letters", "symbols"):
         rows = profile[field]
         if (
             not isinstance(rows, list)
@@ -42,13 +67,26 @@ def validate(profile):
             )
         ):
             raise ValueError(
-                f"{field} exige 3 linhas de 10, 9 e 7 caracteres ASCII visíveis."
+                tr(
+                    f"{field} requires three rows of 10, 9 and 7 visible ASCII characters.",
+                    f"{field} exige 3 linhas de 10, 9 e 7 caracteres ASCII visíveis.",
+                )
             )
-    if sorted("".join(profile["letras"])) != list(string.ascii_lowercase):
-        raise ValueError("Use cada letra de a até z em minúsculas uma única vez.")
+    if sorted("".join(profile["letters"])) != list(string.ascii_lowercase):
+        raise ValueError(
+            tr(
+                "Use each lowercase letter from a to z exactly once.",
+                "Use cada letra de a até z em minúsculas uma única vez.",
+            )
+        )
     dj = profile["dj"]
     if not isinstance(dj, str) or sorted(dj) != list("12345678LS"):
-        raise ValueError("Em dj, use cada dígito de 1 a 8, S e L uma única vez.")
+        raise ValueError(
+            tr(
+                "In dj, use each digit from 1 to 8, S and L exactly once.",
+                "Em dj, use cada dígito de 1 a 8, S e L uma única vez.",
+            )
+        )
     return profile
 
 
@@ -56,7 +94,9 @@ def read(path):
     with path.open("rb") as stream:
         raw = stream.read(16385)
     if len(raw) > 16384:
-        raise ValueError("O arquivo deve ter até 16 KiB.")
+        raise ValueError(
+            tr("The file must be at most 16 KiB.", "O arquivo deve ter até 16 KiB.")
+        )
     return validate(json.loads(raw.decode("utf-8-sig")))
 
 
@@ -66,14 +106,26 @@ def active():
         return read(path)
     except FileNotFoundError:
         if path != CONFIG:
-            print(f"Layout não encontrado em {path}. Usando QWERTY.", file=sys.stderr)
+            print(
+                tr(
+                    f"Layout not found at {path}. Using QWERTY.",
+                    f"Layout não encontrado em {path}. Usando QWERTY.",
+                ),
+                file=sys.stderr,
+            )
     except (OSError, ValueError) as exc:
-        print(f"Layout inválido em {path} ({exc}). Usando QWERTY.", file=sys.stderr)
+        print(
+            tr(
+                f"Invalid layout at {path} ({exc}). Using QWERTY.",
+                f"Layout inválido em {path} ({exc}). Usando QWERTY.",
+            ),
+            file=sys.stderr,
+        )
     return read(DEFAULT)
 
 
 def install(profile, target):
-    validate(profile)
+    profile = validate(profile)
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
         mode="w", dir=target.parent, encoding="utf-8", delete=False
@@ -89,18 +141,23 @@ def install(profile, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("acao", choices=["validar", "ativar"])
-    parser.add_argument("arquivo", type=Path)
+    parser.add_argument("acao", choices=["validate", "activate", "validar", "ativar"])
+    parser.add_argument("arquivo", type=Path, metavar="FILE")
     args = parser.parse_args()
     try:
         data = read(args.arquivo)
-        if args.acao == "ativar":
+        if args.acao in ("activate", "ativar"):
             install(data, CONFIG)
             print(
-                f"Layout salvo em {CONFIG}. Reabra o editor ou reinicie o serviço para aplicar."
+                tr(
+                    f"Layout saved to {CONFIG}. Reopen the editor or restart the service to apply it.",
+                    f"Layout salvo em {CONFIG}. Reabra o editor ou reinicie o serviço para aplicar.",
+                )
             )
         else:
-            print(f"Layout válido · {data['nome']}")
+            print(
+                tr(f"Valid layout · {data['name']}", f"Layout válido · {data['name']}")
+            )
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
 

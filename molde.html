@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Molde do touchpad · Decifre</title>
@@ -152,6 +152,7 @@ a {color:var(--blue)}
       <circle cx="8" cy="24" r="2.6" fill="white"/><circle cx="28" cy="15" r="2.6" fill="white"/>
     </svg>Decifre
   </div>
+  <a id="language" lang="pt-BR" href="?lang=pt-BR">Português</a>
   <div class="screen">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4 0v-4"/></svg>
     LG 29″ · 2560 × 1080
@@ -159,21 +160,21 @@ a {color:var(--blue)}
 </div></header>
 <main class="wrap">
   <div class="heading">
-    <div><h1>Molde do touchpad</h1><p>MSI Venture 16 AI A2HMTG-046US</p></div>
+    <div><h1>Touchpad template</h1><p>MSI Venture 16 AI A2HMTG-046US</p></div>
     <button id="copy" class="primary">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg>
-      Modo de cópia
+      Tracing mode
     </button>
   </div>
-  <p id="warning" hidden role="status">Leve a janela para o ultrawide de 2560 × 1080 e confira a escala com o papel.</p>
+  <p id="warning" hidden role="status">Move this window to the 2560 × 1080 ultrawide and check the scale against your paper.</p>
   <div class="work">
-    <section class="panel preview" aria-label="Prévia do teclado">
+    <section class="panel preview" aria-label="Keyboard preview">
       <div class="field">
         <div id="stage">
           <div id="paper">
             <div class="dim width"><span>120 mm</span></div>
             <div class="dim height"><span>75 mm</span></div>
-            <svg id="pad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 75" preserveAspectRatio="none" role="img" aria-label="Teclado com três correções no topo e faixa de edição na base">
+            <svg id="pad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 75" preserveAspectRatio="none" role="img" aria-label="Keyboard with three suggestions above and an editing strip below">
               <defs>
                 <mask id="fade">
                   <rect width="120" height="75" fill="#484848"/>
@@ -198,7 +199,7 @@ a {color:var(--blue)}
                 <text x="110" y="69.4" class="mark">.</text>
                 <g id="symbols"></g>
               </g>
-              <g id="djLayer" aria-label="Deck principal, seletor de 1 a 4 e transporte fixo">
+              <g id="djLayer" aria-label="Main deck, selector for decks 1–4 and fixed transport">
                 <g stroke="currentColor" stroke-width=".42" fill="none">
                   <path d="M0 9H120 M34 0V9 M68 0V9 M102 0V9 M0 24H120 M0 66H120 M20 66V75 M100 66V75"/>
                   <path d="M17 9V24 M28 9V24 M39 9V24 M49 9V24 M60 9V24 M71 9V24 M81 9V24 M92 9V24 M103 9V24" stroke-dasharray="1.2 .8"/>
@@ -216,15 +217,15 @@ a {color:var(--blue)}
                 <text x="90.5" y="39.75">2 PLAY</text><text x="110" y="39.75">2 CUE</text>
                 <text x="90.5" y="50.25">3 PLAY</text><text x="110" y="50.25">3 CUE</text>
                 <text x="90.5" y="60.75">4 PLAY</text><text x="110" y="60.75">4 CUE</text>
-                <text x="10" y="70.5">FONE</text><text x="110" y="70.5">FX</text>
+                <text x="10" y="70.5">PFL</text><text x="110" y="70.5">FX</text>
                 <text x="24" y="70.5">A</text><text x="96" y="70.5">B</text>
               </g>
-              <g class="guide" aria-label="Medidas em milímetros">
+              <g class="guide" aria-label="Measurements in millimeters">
                 <text x="34" y="13">34</text><text x="68" y="13">68</text><text x="102" y="13">102</text>
                 <text x="10" y="28.5">10</text><text x="110" y="28.5">110</text>
-                <text x="-6" y="31">31</text><text x="-6" y="50.75">50,7</text>
+                <text x="-6" y="31">31</text><text x="-6" y="50.75">50.7</text>
                 <path d="M0 50.748H10 M110 50.748H120" stroke="#45566c" stroke-width=".32"/>
-                <text x="60" y="35">mm a partir do canto superior esquerdo</text>
+                <text x="60" y="35">mm from the top left corner</text>
                 <text x="20" y="62">20</text><text x="100" y="62">100</text>
                 <path d="M-4 0H-1M-4 9H-1M-2.5 0V9M-4 66H-1M-4 75H-1M-2.5 66V75" stroke="#45566c" stroke-width=".32"/>
                 <text x="-6" y="4.5">9</text><text x="-6" y="70.5">9</text>
@@ -235,134 +236,280 @@ a {color:var(--blue)}
         </div>
       </div>
       <div class="legend">
-        <label class="toggle djToggle"><input type="checkbox" id="dj">Camada DJ</label>
-        <label class="toggle new"><input type="checkbox" id="only">Só acréscimos com medidas</label>
-        <label class="toggle"><input type="checkbox" id="lines" checked>Divisões originais</label>
+        <label class="toggle djToggle"><input type="checkbox" id="dj">DJ layer</label>
+        <label class="toggle new"><input type="checkbox" id="only">Additions with measurements only</label>
+        <label class="toggle"><input type="checkbox" id="lines" checked>Original grid</label>
       </div>
     </section>
     <aside class="panel">
       <div class="djInfo">
-        <h2>Quatro decks no mesmo papel</h2>
+        <h2>Four decks on one sheet</h2>
         <ol>
-          <li><span>Com <strong>Ctrl + Copilot</strong>, desligue o touchpad antes de marcar o papel.</span></li>
-          <li><span>Copie os traços roxos em outra cor. As letras em cinza servem de referência. Marque “Só acréscimos” para ocultá-las.</span></li>
-          <li><span>Pressione <strong>Copilot duas vezes</strong> para tocar. Uma vez volta ao modo anterior.</span></li>
+          <li><span>Press <strong>Ctrl + Copilot</strong> to turn off the touchpad before drawing.</span></li>
+          <li><span>Trace the purple lines in a second color. Use the gray letters as guides or select “Additions with measurements only” to hide them.</span></li>
+          <li><span>Press <strong>Copilot twice</strong> to start playing. Press once to return to the previous mode.</span></li>
         </ol>
       </div>
       <div class="keyInfo">
-      <h2>Com o papel já colado</h2>
+      <h2>Already attached the paper?</h2>
       <ol>
-        <li><span>Desligue com <strong>Ctrl + Copilot</strong>. Marque só os traços azuis, com a mão leve. Mantenha as letras. Nos espaços antigos, marque ⇧ ⇪ à esquerda e ↵ à direita.</span></li>
-        <li><span>Trace uma linha a <strong>9 mm do topo</strong> e outra a <strong>9 mm da base</strong>. Use as bordas externas do papel como referência.</span></li>
-        <li><span>Marque as divisões indicadas abaixo. Para usar uma tira de papel como régua, confira a escala e ative <strong>Só acréscimos com medidas</strong>.</span></li>
+        <li><span>Turn off the pad with <strong>Ctrl + Copilot</strong>. Trace only the blue marks with light pressure. Keep the letters. In the old spaces, mark ⇧ ⇪ on the left and ↵ on the right.</span></li>
+        <li><span>Draw one line <strong>9 mm from the top</strong> and another <strong>9 mm from the bottom</strong>. Measure from the edges of the paper.</span></li>
+        <li><span>Add the dividers shown below. To use a strip of paper as a ruler, check the scale and select <strong>Additions with measurements only</strong>.</span></li>
       </ol>
       </div>
       <div class="adjust">
-        <div class="row"><label for="x">Largura</label><output for="x" id="ox"></output></div>
+        <div class="row"><label for="x">Width</label><output for="x" id="ox"></output></div>
         <div class="row slider">
-          <button data-axis="x" data-delta="-1" aria-label="Diminuir largura">−</button>
+          <button data-axis="x" data-delta="-1" aria-label="Decrease width">−</button>
           <input id="x" type="range" min="75" max="125" value="100" step="0.1">
-          <button data-axis="x" data-delta="1" aria-label="Aumentar largura">+</button>
+          <button data-axis="x" data-delta="1" aria-label="Increase width">+</button>
         </div>
-        <div class="row"><label for="y">Altura</label><output for="y" id="oy"></output></div>
+        <div class="row"><label for="y">Height</label><output for="y" id="oy"></output></div>
         <div class="row slider">
-          <button data-axis="y" data-delta="-1" aria-label="Diminuir altura">−</button>
+          <button data-axis="y" data-delta="-1" aria-label="Decrease height">−</button>
           <input id="y" type="range" min="75" max="125" value="100" step="0.1">
-          <button data-axis="y" data-delta="1" aria-label="Aumentar altura">+</button>
+          <button data-axis="y" data-delta="1" aria-label="Increase height">+</button>
         </div>
-        <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.6 10A8.7 8.7 0 1 1 5 17"/></svg>Restaurar escala</button>
+        <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.6 10A8.7 8.7 0 1 1 5 17"/></svg>Reset scale</button>
       </div>
     </aside>
   </div>
   <details class="panel designer" id="designer">
-    <summary>Personalizar layout <span id="profileName"></span></summary>
-    <p>Abra um modelo JSON ou edite as linhas. A prévia muda assim que o conjunto fica válido. A edição acontece só neste navegador.</p>
+    <summary>Customize layout <span id="profileName"></span></summary>
+    <p>Open a JSON template or edit the rows. The preview updates as soon as the layout is valid. All changes stay in this browser.</p>
     <div class="editGrid">
-      <fieldset><legend>Letras</legend>
-        <input id="r0" aria-label="Letras da primeira linha" spellcheck="false">
-        <input id="r1" aria-label="Letras da segunda linha" spellcheck="false">
-        <input id="r2" aria-label="Letras da terceira linha" spellcheck="false">
-        <small>Use a–z uma vez cada. As linhas têm 10, 9 e 7 posições.</small>
+      <fieldset><legend>Letters</legend>
+        <input id="r0" aria-label="Letters in the first row" spellcheck="false">
+        <input id="r1" aria-label="Letters in the second row" spellcheck="false">
+        <input id="r2" aria-label="Letters in the third row" spellcheck="false">
+        <small>Use each letter a–z once. The rows take 10, 9 and 7 letters.</small>
       </fieldset>
-      <fieldset><legend>Funções secundárias</legend>
-        <input id="s0" aria-label="Símbolos da primeira linha" spellcheck="false">
-        <input id="s1" aria-label="Símbolos da segunda linha" spellcheck="false">
-        <input id="s2" aria-label="Símbolos da terceira linha" spellcheck="false">
-        <small>Um caractere ASCII visível por tecla. Evite espaços.</small>
+      <fieldset><legend>Secondary keys</legend>
+        <input id="s0" aria-label="Symbols in the first row" spellcheck="false">
+        <input id="s1" aria-label="Symbols in the second row" spellcheck="false">
+        <input id="s2" aria-label="Symbols in the third row" spellcheck="false">
+        <small>One printable ASCII character per key. No spaces.</small>
       </fieldset>
-      <fieldset><legend>Perfil e controladora</legend>
-        <label for="pName">Nome do layout</label>
+      <fieldset><legend>Profile and controller</legend>
+        <label for="pName">Layout name</label>
         <input id="pName" maxlength="60">
-        <label for="bank">Faixa DJ</label>
+        <label for="bank">DJ row</label>
         <input id="bank" spellcheck="false">
-        <small>1–8 para os pads, S para Sync e L para Loop.</small>
+        <small>Use 1–8 for pads, S for Sync and L for Loop.</small>
       </fieldset>
     </div>
     <div class="editButtons">
-      <button id="openProfile">Abrir JSON</button><input id="inputFile" hidden type="file" accept=".json,application/json">
-      <button id="restoreProfile">Restaurar QWERTY</button>
-      <button id="svgExport">Baixar SVG da camada</button>
-      <button id="saveProfile" class="primary">Baixar layout JSON</button>
+      <button id="openProfile">Open JSON</button><input id="inputFile" hidden type="file" accept=".json,application/json">
+      <button id="restoreProfile">Restore QWERTY</button>
+      <button id="svgExport">Download layer SVG</button>
+      <button id="saveProfile" class="primary">Download layout JSON</button>
     </div>
     <p id="feedback" role="status"></p>
-    <p>O SVG sai em 120 × 75 mm. Para aplicar o JSON no Linux, consulte o <a href="layouts/README.md">guia de layouts</a>.</p>
+    <p>The SVG measures 120 × 75 mm. To apply your JSON on Linux, see the <a href="layouts/README.md">layout guide</a>.</p>
   </details>
   <section class="panel measures djInfo">
-    <h2>Controladora DJ · 120 × 75 mm</h2>
-    <p>Meça a partir do canto superior esquerdo. Selecione o deck na faixa dos 9 mm do topo. Use as divisões existentes em 34, 68 e 102 mm. O ⌫ vira o seletor do deck 4.</p>
+    <h2>DJ controller · 120 × 75 mm</h2>
+    <p>Measure from the top left corner. Select a deck in the top 9 mm. Keep the dividers at 34, 68 and 102 mm. The ⌫ key selects deck 4.</p>
     <div class="measureGrid">
-      <div><h3>Oito hotcues · 9 a 24 mm</h3>
-        <p><span id="bankGuide"></span>. O loop tem quatro batidas. Divida em <strong>17, 28, 39, 49, 60, 71, 81, 92 e 103 mm</strong>.</p>
-        <p>Toque mais acima para enviar mais intensidade. Deslize para modular ou clique com um único dedo para chegar ao máximo.</p></div>
-      <div><h3>Deck principal · 24 a 66 mm</h3>
-        <p>Vinil com <strong>raio de 18,5 mm</strong>. Marque o centro a 35 mm da esquerda e a 45 mm do topo. Gire em volta desse ponto.</p>
-        <p>Tempo de 0 a 10 mm, volume de 60 a 71 mm e efeito de 71 a 81 mm. O gesto continua no deck inicial até soltar, mesmo ao trocar de deck.</p></div>
-      <div><h3>Play e Cue dos quatro decks</h3>
-        <p>Trace colunas em <strong>81 e 100 mm</strong>. De cima para baixo, separe as linhas dos decks 1 a 4 em 34,5, 45 e 55,5 mm. Play e Cue não alteram o seletor.</p>
-        <p>Na base, a vírgula liga a pré-escuta, o espaço vira crossfader de 20 a 100 mm e o ponto liga o efeito rápido.</p></div>
+      <div><h3>Eight hotcues · 9 to 24 mm</h3>
+        <p><span id="bankGuide"></span>. The loop lasts four beats. Divide the row at <strong>17, 28, 39, 49, 60, 71, 81, 92 and 103 mm</strong>.</p>
+        <p>Tap higher for greater velocity. Slide to modulate or click with one finger for the maximum value.</p></div>
+      <div><h3>Main deck · 24 to 66 mm</h3>
+        <p>Draw a record with an <strong>18.5 mm radius</strong>. Mark its center 35 mm from the left and 45 mm from the top. Turn around that point.</p>
+        <p>Tempo spans 0–10 mm, volume 60–71 mm and effect 71–81 mm. A gesture stays on its starting deck until you lift, even if you switch decks.</p></div>
+      <div><h3>Play and Cue for all four decks</h3>
+        <p>Draw columns at <strong>81 and 100 mm</strong>. From top to bottom, separate decks 1–4 at 34.5, 45 and 55.5 mm. Play and Cue leave the selected deck unchanged.</p>
+        <p>At the bottom, comma toggles headphone cue, Space becomes the crossfader from 20 to 100 mm and period toggles the quick effect.</p></div>
     </div>
   </section>
   <section class="panel measures keyInfo">
-    <h2>Onde marcar no papel de 120 × 75 mm</h2>
-    <p>Meça na horizontal a partir da borda esquerda e na vertical a partir do topo. Marque os símbolos logo abaixo de cada letra.</p>
+    <h2>Marking the 120 × 75 mm sheet</h2>
+    <p>Measure horizontally from the left edge and vertically from the top. Mark each symbol just below its letter.</p>
     <div class="measureGrid">
-      <div><h3>Topo · de 0 a 9 mm</h3>
-        <p>Divida em <strong>34, 68 e 102 mm</strong>. Escreva 1, 2, 3 e ⌫ (apagar) a 17, 51, 85 e 111 mm da esquerda.</p>
-        <p>As três alternativas aparecem por até 18 s logo acima da barra inferior do notebook. Toque no número correspondente logo após escrever.</p>
-        <p><strong>⌫</strong> Toque para apagar um caractere, segure sem clicar para apagar continuamente ou clique fisicamente para apagar a palavra anterior.</p></div>
-      <div><h3>Laterais · de 31 a 50,7 mm</h3>
-        <p>Reserve <strong>10 mm de cada lado</strong>. À esquerda do A, marque ⇥ (Tab). À direita do L, marque ⇧↵ (Shift + Enter).</p>
-        <p>Nos espaços antigos, a 58,4 mm do topo, marque ⇧ ⇪ (Shift e Caps) a 11,2 mm e ↵ (Enter) a 108,8 mm da esquerda.</p></div>
-      <div><h3>Base · de 66 a 75 mm</h3>
-        <p>Divida em <strong>20 e 100 mm</strong>. Marque vírgula, espaço e ponto. Arraste em toda a base, 4 mm por caractere ou 6 mm por linha.</p>
-        <p>Para subir, vire para cima sem soltar. O gesto continua fora da faixa.</p></div>
-      <div><h3>Números e símbolos</h3>
-        <p>Alinhe cada símbolo à sua letra. Os centros ficam a <strong>21,4, 43,5 e 63,6 mm</strong> do topo, respectivamente.</p>
+      <div><h3>Top · 0 to 9 mm</h3>
+        <p>Divide at <strong>34, 68 and 102 mm</strong>. Write 1, 2, 3 and ⌫ (Backspace) at 17, 51, 85 and 111 mm from the left.</p>
+        <p>Three suggestions appear just above the laptop bar for up to 18 seconds. Tap a number after typing to pick one.</p>
+        <p><strong>⌫</strong> Tap to delete a character, hold lightly to keep deleting or physically click to delete the previous word.</p></div>
+      <div><h3>Sides · 31 to 50.7 mm</h3>
+        <p>Leave <strong>10 mm on each side</strong>. Mark ⇥ (Tab) to the left of A and ⇧↵ (Shift + Enter) to the right of L.</p>
+        <p>In the old spaces, 58.4 mm from the top, mark ⇧ ⇪ (Shift and Caps) at 11.2 mm and ↵ (Enter) at 108.8 mm from the left.</p></div>
+      <div><h3>Bottom · 66 to 75 mm</h3>
+        <p>Divide at <strong>20 and 100 mm</strong>. Mark comma, Space and period. Drag anywhere along this strip, 4 mm per character or 6 mm per line.</p>
+        <p>To move up, turn upward without lifting. The gesture continues beyond the strip.</p></div>
+      <div><h3>Numbers and symbols</h3>
+        <p>Align each symbol with its letter. The centers are <strong>21.4, 43.5 and 63.6 mm</strong> from the top, respectively.</p>
         <div id="symbolGuide"></div></div>
-      <div><h3>Com uma mão</h3>
-        <p><strong>Clique fisicamente</strong> na letra ou segure por <strong>0,55 s</strong> e solte. <span id="example"></span> Um toque leve escreve a letra.</p>
-        <p>Toque em ⇧ para uma inicial maiúscula. Segure por meio segundo para fixar Caps. Toque de novo para desligar.</p></div>
-      <div><h3>Com dois dedos</h3>
-        <p>Segure o centro da base por <strong>0,32 s</strong>. Quando aparecer “123” na barra, toque nas letras com outro dedo. Solte o espaço para voltar.</p>
-        <p>Toque para dar espaço. <strong>Clique fisicamente no espaço</strong> para aceitar a segunda sugestão.</p></div>
+      <div><h3>One hand</h3>
+        <p><strong>Physically click</strong> a letter or hold it for <strong>0.55 s</strong> and release. <span id="example"></span> A light tap types the letter.</p>
+        <p>Tap ⇧ to capitalize the next letter. Hold for half a second to lock Caps. Tap again to unlock.</p></div>
+      <div><h3>Two fingers</h3>
+        <p>Hold the center of the bottom strip for <strong>0.32 s</strong>. When “123” appears in the bar, tap letters with another finger. Release Space to return.</p>
+        <p>Tap for a space. <strong>Physically click Space</strong> to accept the second suggestion.</p></div>
     </div>
   </section>
   <div class="notes">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
-    <p>Confira a escala alinhando as marcas da largura e da altura em uma folha ao contorno preto. As medidas em cinza são apenas guias. Retome com <strong>Copilot</strong> e teste com <strong>Super + Alt + F8</strong> antes de usar em um aplicativo.</p>
+    <p>Check the scale by aligning the width and height marks on paper with the black outline. The gray dimensions are guides. Resume with <strong>Copilot</strong> and practice with <strong>Super + Alt + F8</strong> before typing in an app.</p>
   </div>
   <details>
-    <summary>Medidas, fontes e precisão</summary>
-    <p>O <a href="https://us.msi.com/Business-Productivity/Venture-16-AI-A2HMX/Specification">modelo da MSI</a> usa um touchpad retangular. O <a href="https://www.notebookcheck.net/MSI-Venture-16-AI-A2HMTG-laptop-review-Basic-budget-business.1240255.0.html">Notebookcheck mediu 120 × 75 mm</a> na família A2HMTG. O raio de 1,5 mm nos cantos é uma estimativa pela foto. Confira o recorte no seu aparelho.</p>
-    <p>O sensor ELAN 04F3:3282 deste notebook declara 117 × 72 mm. O desenho supõe que essa área fica centralizada. As letras seguem as margens de 4% do Decifre e as linhas mostram os limites de toques individuais. Um deslize iniciado nas letras pode atravessar as duas faixas.</p>
-    <p>A prévia usa 0,2628 mm por pixel como referência de <a href="https://www.lg.com/br/monitores/monitores-full-hd-qhd/29wk600-w/">um LG ultrawide de 29″</a>. O HDMI informa 798 × 334 mm, incompatíveis com 29″. Por isso, confira com a folha. Cada botão ajusta 0,1 ponto percentual. Os ajustes valem só nesta página. Se imprimir, use tamanho real (100%) sem ajustar à página.</p>
+    <summary>Dimensions, sources and accuracy</summary>
+    <p>This <a href="https://us.msi.com/Business-Productivity/Venture-16-AI-A2HMX/Specification">MSI model</a> uses a rectangular touchpad. <a href="https://www.notebookcheck.net/MSI-Venture-16-AI-A2HMTG-laptop-review-Basic-budget-business.1240255.0.html">Notebookcheck measured 120 × 75 mm</a> on the A2HMTG series. The 1.5 mm corner radius is an estimate from a photo. Check the fit on your device.</p>
+    <p>The ELAN 04F3:3282 sensor reports 117 × 72 mm. The drawing assumes a centered sensor. Letters follow the 4% Decifre margins. Lines mark individual tap boundaries. Swipes starting on letters can cross both strips.</p>
+    <p>The preview assumes a pixel pitch of 0.2628 mm based on a <a href="https://www.lg.com/br/monitores/monitores-full-hd-qhd/29wk600-w/">29″ LG ultrawide</a>. The HDMI dimensions of 798 × 334 mm conflict with a 29″ diagonal. Verify the scale with paper. Each button adjusts the scale by 0.1 percentage points on this page only. Print at actual size (100%) with page fitting disabled.</p>
   </details>
 </main>
-<button id="return">Voltar aos ajustes · Esc</button>
+<button id="return">Back to settings · Esc</button>
 <script>
+const pt = new URLSearchParams(location.search).get('lang') === 'pt-BR';
+const t = (english, portuguese) => pt ? portuguese : english;
+if (pt) {
+  document.documentElement.lang = 'pt-BR';
+  const translations = {
+    "Touchpad template": "Molde do touchpad",
+    "Tracing mode": "Modo de cópia",
+    "Move this window to the 2560 × 1080 ultrawide and check the scale against your paper.": "Leve a janela para o ultrawide de 2560 × 1080 e confira a escala com o papel.",
+    "PFL": "FONE",
+    "mm from the top left corner": "mm a partir do canto superior esquerdo",
+    "DJ layer": "Camada DJ",
+    "Additions with measurements only": "Só acréscimos com medidas",
+    "Original grid": "Divisões originais",
+    "Four decks on one sheet": "Quatro decks no mesmo papel",
+    "Press": "Pressione",
+    "to turn off the touchpad before drawing.": ", desligue o touchpad antes de marcar o papel.",
+    "Trace the purple lines in a second color. Use the gray letters as guides or select “Additions with measurements only” to hide them.": "Copie os traços roxos em outra cor. As letras em cinza servem de referência. Marque “Só acréscimos” para ocultá-las.",
+    "Copilot twice": "Copilot duas vezes",
+    "to start playing. Press once to return to the previous mode.": "para tocar. Uma vez volta ao modo anterior.",
+    "Already attached the paper?": "Com o papel já colado",
+    "Turn off the pad with": "Desligue com",
+    ". Trace only the blue marks with light pressure. Keep the letters. In the old spaces, mark ⇧ ⇪ on the left and ↵ on the right.": ". Marque só os traços azuis, com a mão leve. Mantenha as letras. Nos espaços antigos, marque ⇧ ⇪ à esquerda e ↵ à direita.",
+    "Draw one line": "Trace uma linha a",
+    "9 mm from the top": "9 mm do topo",
+    "and another": "e outra a",
+    "9 mm from the bottom": "9 mm da base",
+    ". Measure from the edges of the paper.": ". Use as bordas externas do papel como referência.",
+    "Add the dividers shown below. To use a strip of paper as a ruler, check the scale and select": "Marque as divisões indicadas abaixo. Para usar uma tira de papel como régua, confira a escala e ative",
+    "Width": "Largura",
+    "Height": "Altura",
+    "Reset scale": "Restaurar escala",
+    "Customize layout": "Personalizar layout",
+    "Open a JSON template or edit the rows. The preview updates as soon as the layout is valid. All changes stay in this browser.": "Abra um modelo JSON ou edite as linhas. A prévia muda assim que o conjunto fica válido. A edição acontece só neste navegador.",
+    "Letters": "Letras",
+    "Use each letter a–z once. The rows take 10, 9 and 7 letters.": "Use a–z uma vez cada. As linhas têm 10, 9 e 7 posições.",
+    "Secondary keys": "Funções secundárias",
+    "One printable ASCII character per key. No spaces.": "Um caractere ASCII visível por tecla. Evite espaços.",
+    "Profile and controller": "Perfil e controladora",
+    "Layout name": "Nome do layout",
+    "DJ row": "Faixa DJ",
+    "Use 1–8 for pads, S for Sync and L for Loop.": "1–8 para os pads, S para Sync e L para Loop.",
+    "Open JSON": "Abrir JSON",
+    "Restore QWERTY": "Restaurar QWERTY",
+    "Download layer SVG": "Baixar SVG da camada",
+    "Download layout JSON": "Baixar layout JSON",
+    "The SVG measures 120 × 75 mm. To apply your JSON on Linux, see the": "O SVG sai em 120 × 75 mm. Para aplicar o JSON no Linux, consulte o",
+    "layout guide": "guia de layouts",
+    "DJ controller · 120 × 75 mm": "Controladora DJ · 120 × 75 mm",
+    "Measure from the top left corner. Select a deck in the top 9 mm. Keep the dividers at 34, 68 and 102 mm. The ⌫ key selects deck 4.": "Meça a partir do canto superior esquerdo. Selecione o deck na faixa dos 9 mm do topo. Use as divisões existentes em 34, 68 e 102 mm. O ⌫ vira o seletor do deck 4.",
+    "Eight hotcues · 9 to 24 mm": "Oito hotcues · 9 a 24 mm",
+    ". The loop lasts four beats. Divide the row at": ". O loop tem quatro batidas. Divida em",
+    "17, 28, 39, 49, 60, 71, 81, 92 and 103 mm": "17, 28, 39, 49, 60, 71, 81, 92 e 103 mm",
+    "Tap higher for greater velocity. Slide to modulate or click with one finger for the maximum value.": "Toque mais acima para enviar mais intensidade. Deslize para modular ou clique com um único dedo para chegar ao máximo.",
+    "Main deck · 24 to 66 mm": "Deck principal · 24 a 66 mm",
+    "Draw a record with an": "Vinil com",
+    "18.5 mm radius": "raio de 18,5 mm",
+    ". Mark its center 35 mm from the left and 45 mm from the top. Turn around that point.": ". Marque o centro a 35 mm da esquerda e a 45 mm do topo. Gire em volta desse ponto.",
+    "Tempo spans 0–10 mm, volume 60–71 mm and effect 71–81 mm. A gesture stays on its starting deck until you lift, even if you switch decks.": "Tempo de 0 a 10 mm, volume de 60 a 71 mm e efeito de 71 a 81 mm. O gesto continua no deck inicial até soltar, mesmo ao trocar de deck.",
+    "Play and Cue for all four decks": "Play e Cue dos quatro decks",
+    "Draw columns at": "Trace colunas em",
+    "81 and 100 mm": "81 e 100 mm",
+    ". From top to bottom, separate decks 1–4 at 34.5, 45 and 55.5 mm. Play and Cue leave the selected deck unchanged.": ". De cima para baixo, separe as linhas dos decks 1 a 4 em 34,5, 45 e 55,5 mm. Play e Cue não alteram o seletor.",
+    "At the bottom, comma toggles headphone cue, Space becomes the crossfader from 20 to 100 mm and period toggles the quick effect.": "Na base, a vírgula liga a pré-escuta, o espaço vira crossfader de 20 a 100 mm e o ponto liga o efeito rápido.",
+    "Marking the 120 × 75 mm sheet": "Onde marcar no papel de 120 × 75 mm",
+    "Measure horizontally from the left edge and vertically from the top. Mark each symbol just below its letter.": "Meça na horizontal a partir da borda esquerda e na vertical a partir do topo. Marque os símbolos logo abaixo de cada letra.",
+    "Top · 0 to 9 mm": "Topo · de 0 a 9 mm",
+    "Divide at": "Divida em",
+    "34, 68 and 102 mm": "34, 68 e 102 mm",
+    ". Write 1, 2, 3 and ⌫ (Backspace) at 17, 51, 85 and 111 mm from the left.": ". Escreva 1, 2, 3 e ⌫ (apagar) a 17, 51, 85 e 111 mm da esquerda.",
+    "Three suggestions appear just above the laptop bar for up to 18 seconds. Tap a number after typing to pick one.": "As três alternativas aparecem por até 18 s logo acima da barra inferior do notebook. Toque no número correspondente logo após escrever.",
+    "Tap to delete a character, hold lightly to keep deleting or physically click to delete the previous word.": "Toque para apagar um caractere, segure sem clicar para apagar continuamente ou clique fisicamente para apagar a palavra anterior.",
+    "Sides · 31 to 50.7 mm": "Laterais · de 31 a 50,7 mm",
+    "Leave": "Reserve",
+    "10 mm on each side": "10 mm de cada lado",
+    ". Mark ⇥ (Tab) to the left of A and ⇧↵ (Shift + Enter) to the right of L.": ". À esquerda do A, marque ⇥ (Tab). À direita do L, marque ⇧↵ (Shift + Enter).",
+    "In the old spaces, 58.4 mm from the top, mark ⇧ ⇪ (Shift and Caps) at 11.2 mm and ↵ (Enter) at 108.8 mm from the left.": "Nos espaços antigos, a 58,4 mm do topo, marque ⇧ ⇪ (Shift e Caps) a 11,2 mm e ↵ (Enter) a 108,8 mm da esquerda.",
+    "Bottom · 66 to 75 mm": "Base · de 66 a 75 mm",
+    "20 and 100 mm": "20 e 100 mm",
+    ". Mark comma, Space and period. Drag anywhere along this strip, 4 mm per character or 6 mm per line.": ". Marque vírgula, espaço e ponto. Arraste em toda a base, 4 mm por caractere ou 6 mm por linha.",
+    "To move up, turn upward without lifting. The gesture continues beyond the strip.": "Para subir, vire para cima sem soltar. O gesto continua fora da faixa.",
+    "Numbers and symbols": "Números e símbolos",
+    "Align each symbol with its letter. The centers are": "Alinhe cada símbolo à sua letra. Os centros ficam a",
+    "21.4, 43.5 and 63.6 mm": "21,4, 43,5 e 63,6 mm",
+    "from the top, respectively.": "do topo, respectivamente.",
+    "One hand": "Com uma mão",
+    "Physically click": "Clique fisicamente",
+    "a letter or hold it for": "na letra ou segure por",
+    "0.55 s": "0,55 s",
+    "and release.": "e solte.",
+    "A light tap types the letter.": "Um toque leve escreve a letra.",
+    "Tap ⇧ to capitalize the next letter. Hold for half a second to lock Caps. Tap again to unlock.": "Toque em ⇧ para uma inicial maiúscula. Segure por meio segundo para fixar Caps. Toque de novo para desligar.",
+    "Two fingers": "Com dois dedos",
+    "Hold the center of the bottom strip for": "Segure o centro da base por",
+    "0.32 s": "0,32 s",
+    ". When “123” appears in the bar, tap letters with another finger. Release Space to return.": ". Quando aparecer “123” na barra, toque nas letras com outro dedo. Solte o espaço para voltar.",
+    "Tap for a space.": "Toque para dar espaço.",
+    "Physically click Space": "Clique fisicamente no espaço",
+    "to accept the second suggestion.": "para aceitar a segunda sugestão.",
+    "Check the scale by aligning the width and height marks on paper with the black outline. The gray dimensions are guides. Resume with": "Confira a escala alinhando as marcas da largura e da altura em uma folha ao contorno preto. As medidas em cinza são apenas guias. Retome com",
+    "and practice with": "e teste com",
+    "before typing in an app.": "antes de usar em um aplicativo.",
+    "Dimensions, sources and accuracy": "Medidas, fontes e precisão",
+    "This": "O",
+    "MSI model": "modelo da MSI",
+    "uses a rectangular touchpad.": "usa um touchpad retangular. O",
+    "Notebookcheck measured 120 × 75 mm": "Notebookcheck mediu 120 × 75 mm",
+    "on the A2HMTG series. The 1.5 mm corner radius is an estimate from a photo. Check the fit on your device.": "na família A2HMTG. O raio de 1,5 mm nos cantos é uma estimativa pela foto. Confira o recorte no seu aparelho.",
+    "The ELAN 04F3:3282 sensor reports 117 × 72 mm. The drawing assumes a centered sensor. Letters follow the 4% Decifre margins. Lines mark individual tap boundaries. Swipes starting on letters can cross both strips.": "O sensor ELAN 04F3:3282 deste notebook declara 117 × 72 mm. O desenho supõe que essa área fica centralizada. As letras seguem as margens de 4% do Decifre e as linhas mostram os limites de toques individuais. Um deslize iniciado nas letras pode atravessar as duas faixas.",
+    "The preview assumes a pixel pitch of 0.2628 mm based on a": "A prévia usa 0,2628 mm por pixel como referência de",
+    "29″ LG ultrawide": "um LG ultrawide de 29″",
+    ". The HDMI dimensions of 798 × 334 mm conflict with a 29″ diagonal. Verify the scale with paper. Each button adjusts the scale by 0.1 percentage points on this page only. Print at actual size (100%) with page fitting disabled.": ". O HDMI informa 798 × 334 mm, incompatíveis com 29″. Por isso, confira com a folha. Cada botão ajusta 0,1 ponto percentual. Os ajustes valem só nesta página. Se imprimir, use tamanho real (100%) sem ajustar à página.",
+    "Back to settings · Esc": "Voltar aos ajustes · Esc",
+    "50.7": "50,7",
+    "Keyboard preview": "Prévia do teclado",
+    "Keyboard with three suggestions above and an editing strip below": "Teclado com três correções no topo e faixa de edição na base",
+    "Main deck, selector for decks 1–4 and fixed transport": "Deck principal, seletor de 1 a 4 e transporte fixo",
+    "Measurements in millimeters": "Medidas em milímetros",
+    "Increase width": "Aumentar largura",
+    "Increase height": "Aumentar altura",
+    "Decrease width": "Diminuir largura",
+    "Decrease height": "Diminuir altura",
+    "Letters in the first row": "Letras da primeira linha",
+    "Letters in the second row": "Letras da segunda linha",
+    "Letters in the third row": "Letras da terceira linha",
+    "Symbols in the first row": "Símbolos da primeira linha",
+    "Symbols in the second row": "Símbolos da segunda linha",
+    "Symbols in the third row": "Símbolos da terceira linha",
+    "Touchpad template · Decifre": "Molde do touchpad · Decifre"
+};
+  const walker = document.createTreeWalker(document, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const key = node.data.trim();
+    if (Object.hasOwn(translations, key)) node.data = node.data.replace(key, translations[key]);
+  }
+  for (const node of document.querySelectorAll('[aria-label]')) {
+    const label = node.getAttribute('aria-label');
+    if (translations[label]) node.setAttribute('aria-label', translations[label]);
+  }
+  const link = document.querySelector('#language');
+  link.lang = 'en';
+  link.textContent = 'English';
+  link.href = 'molde.html';
+  document.querySelector('a[href="layouts/README.md"]').href = 'layouts/README.pt-BR.md';
+}
+
 'use strict';
 const el = id => document.getElementById(id);
-// Inversão de Frames.feed (touchpad.py), em milímetros sobre o recorte.
+// Invert Frames.feed (touchpad.py) in mm on paper.
 const X = x => 1.5 + 117 * (.04 + .92 * x / 10);
 const Y = y => 1.5 + 72 * (.04 + .92 * y / 3);
 for (const [j,count] of [10,9,7].entries()) {
@@ -376,22 +523,22 @@ for (const [j,count] of [10,9,7].entries()) {
     el('symbols').append(secondary);
   }
 }
-const standard = {"nome":"QWERTY · Português","letras":["qwertyuiop","asdfghjkl","zxcvbnm"],"simbolos":["1234567890","@#$%&*-+=","!?/:;()"],"dj":"1234SL5678"};
+const standard = {"name":"QWERTY","letters":["qwertyuiop","asdfghjkl","zxcvbnm"],"symbols":["1234567890","@#$%&*-+=","!?/:;()"],"dj":"1234SL5678"};
 let profile;
 function validate(p) {
-  if (!p || Object.keys(p).sort().join('|') !== 'dj|letras|nome|simbolos')
-    throw Error('Use apenas nome, letras, simbolos e dj.');
-  if (typeof p.nome !== 'string' || !p.nome.trim() || [...p.nome].length>60 || /[\p{C}\p{Zl}\p{Zp}]|[^\S ]/u.test(p.nome))
-    throw Error('Escolha um nome legível de até 60 caracteres.');
-  for (const field of ['letras','simbolos']) {
+  if (!p || Object.keys(p).sort().join('|') !== 'dj|letters|name|symbols')
+    throw Error(t('Use only name, letters, symbols and dj.','Use apenas name, letters, symbols e dj.'));
+  if (typeof p.name !== 'string' || !p.name.trim() || [...p.name].length>60 || /[\p{C}\p{Zl}\p{Zp}]|[^\S ]/u.test(p.name))
+    throw Error(t('Choose a readable name up to 60 characters long.','Escolha um nome legível de até 60 caracteres.'));
+  for (const field of ['letters','symbols']) {
     if (!Array.isArray(p[field]) || p[field].length!==3 || !p[field].every((s,i) =>
       typeof s==='string' && s.length===[10,9,7][i] && !/[^!-~]/.test(s)))
-      throw Error('Confira '+field+' nas três linhas. São 10, 9 e 7 caracteres ASCII sem espaços.');
+      throw Error(t('Check ','Confira ')+field+t(' in all three rows. Use 10, 9 and 7 ASCII characters without spaces.',' nas três linhas. São 10, 9 e 7 caracteres ASCII sem espaços.'));
   }
-  if ([...p.letras.join('')].sort().join('')!=='abcdefghijklmnopqrstuvwxyz')
-    throw Error('Cada letra de a até z deve aparecer uma única vez em minúsculas.');
+  if ([...p.letters.join('')].sort().join('')!=='abcdefghijklmnopqrstuvwxyz')
+    throw Error(t('Use each lowercase letter from a to z exactly once.','Cada letra de a até z deve aparecer uma única vez em minúsculas.'));
   if (typeof p.dj!=='string' || [...p.dj].sort().join('')!=='12345678LS')
-    throw Error('A faixa DJ precisa de 1 a 8, S e L uma vez cada.');
+    throw Error(t('Use 1 through 8, S and L exactly once each in the DJ row.','A faixa DJ precisa de 1 a 8, S e L uma vez cada.'));
 }
 function report(message, invalid=false) {
   el('feedback').textContent=message;
@@ -402,8 +549,8 @@ const padName = c => c==='S' ? 'SYNC' : c==='L' ? '4 ↻' : c;
 function draw(p) {
   validate(p);
   profile=p;
-  el('profileName').textContent=p.nome;
-  const keys=p.letras.join('').toUpperCase(), symbols=p.simbolos.join('');
+  el('profileName').textContent=p.name;
+  const keys=p.letters.join('').toUpperCase(), symbols=p.symbols.join('');
   [...el('letters').children].forEach((node,i)=>node.textContent=keys[i]);
   [...el('symbols').children].forEach((node,i)=>node.textContent=symbols[i]);
   document.querySelectorAll('#djLayer text[y="20.5"]').forEach((node,i)=>{
@@ -412,29 +559,32 @@ function draw(p) {
   });
   el('bankGuide').textContent=[...p.dj].map((c,i)=>keys[i]+' · '+padName(c)).join('   /   ');
   el('symbolGuide').replaceChildren();
-  p.letras.forEach((r,i)=>{
+  p.letters.forEach((r,i)=>{
     const line=document.createElement('div');
-    line.textContent=[...r.toUpperCase()].join(' ')+' → '+[...p.simbolos[i]].join(' ');
+    line.textContent=[...r.toUpperCase()].join(' ')+' → '+[...p.symbols[i]].join(' ');
     el('symbolGuide').append(line);
   });
-  el('example').textContent=keys[20]+' dá “'+symbols[20]+'” e '+keys[21]+' dá “'+symbols[21]+'”.';
+  el('example').textContent=keys[20]+t(' gives “',' dá “')+symbols[20]+t('” and ','” e ')+keys[21]+t(' gives “',' dá “')+symbols[21]+'”.';
 }
 function loadProfile(p) {
+  if (p && Object.keys(p).sort().join('|') === 'dj|letras|nome|simbolos') {
+    p = {name:p.nome, letters:p.letras, symbols:p.simbolos, dj:p.dj};
+  }
   draw(p);
-  el('pName').value=p.nome;
+  el('pName').value=p.name;
   el('bank').value=p.dj;
   for(let i=0;i<3;i++) {
-    el('r'+i).value=p.letras[i];
-    el('s'+i).value=p.simbolos[i];
+    el('r'+i).value=p.letters[i];
+    el('s'+i).value=p.symbols[i];
   }
-  report('Layout pronto para exportar.');
+  report(t('Layout ready to export.','Layout pronto para exportar.'));
 }
 function update() {
   try {
-    draw({nome:el('pName').value,letras:[0,1,2].map(i=>el('r'+i).value),
-      simbolos:[0,1,2].map(i=>el('s'+i).value),dj:el('bank').value});
-    report('Layout pronto para exportar.');
-  } catch(err) {report(err.message+' A prévia mantém o último layout válido.',true)}
+    draw({name:el('pName').value,letters:[0,1,2].map(i=>el('r'+i).value),
+      symbols:[0,1,2].map(i=>el('s'+i).value),dj:el('bank').value});
+    report(t('Layout ready to export.','Layout pronto para exportar.'));
+  } catch(err) {report(err.message+t(' The preview keeps the last valid layout.',' A prévia mantém o último layout válido.'),true)}
 }
 document.querySelectorAll('.editGrid input').forEach(input=>input.oninput=update);
 el('openProfile').onclick=()=>el('inputFile').click();
@@ -442,9 +592,9 @@ el('inputFile').onchange=async event=>{
   const file=event.target.files[0];
   if (!file) return;
   try {
-    if (file.size>16384) throw Error('O arquivo deve ter até 16 KiB.');
+    if (file.size>16384) throw Error(t('The file must be at most 16 KiB.','O arquivo deve ter até 16 KiB.'));
     loadProfile(JSON.parse(await file.text()));
-  } catch(err) {report('Não foi possível carregar o layout. '+err.message,true)}
+  } catch(err) {report(t('Could not load the layout. ','Não foi possível carregar o layout. ')+err.message,true)}
   event.target.value='';
 };
 el('restoreProfile').onclick=()=>loadProfile(standard);
@@ -458,7 +608,7 @@ el('saveProfile').onclick=()=>download('decifre.json',JSON.stringify(profile,nul
 function exportSVG() {
   const source=el('pad'), svg=source.cloneNode(true);
   svg.setAttribute('width','120mm'); svg.setAttribute('height','75mm');
-  // Materializa os estilos locais para que o SVG funcione sem HTML e sem JavaScript.
+  // Inline styles so the SVG works independently of HTML and JavaScript.
   const originals=[source,...source.querySelectorAll('*')];
   [svg,...svg.querySelectorAll('*')].forEach((node,i)=>{
     const style=getComputedStyle(originals[i]);
@@ -476,8 +626,8 @@ function exportSVG() {
 }
 el('svgExport').onclick=()=>download(el('dj').checked?'decifre-dj.svg':'decifre-teclado.svg',exportSVG(),'image/svg+xml');
 loadProfile(standard);
-// Mediatrizes para a distância dx² + (1,55 dy)² de gestos.nearest.
-// As coordenadas ficam constantes nos 4% externos de cada eixo.
+// Perpendicular bisectors for the dx² + (1.55 dy)² metric in gestos.nearest.
+// Coordinates stay constant in the outer 4% of each axis.
 const weight = 1.55 ** 2;
 const ridge = 1 + .125/weight, valley = 1 - .125/weight;
 const edge = Y(1+.375/weight);
@@ -492,7 +642,7 @@ for (let i=1.5; i<=8.5; i++) {
   if (i===1.5 || i===8.5) paths.push('V'+Y(2)+' M'+X(i)+' '+Y(2.1));
   paths.push('V75');
 }
-// edicao.zone reaproveita os cantos originais para Shift e Enter.
+// edicao.zone reuses the original corners for Shift and Enter.
 const join = 1.5 - .1*weight;
 paths.push('M0 '+Y(2.1)+' H'+X(1.5)+' M'+X(join)+' '+Y(2.1)+' L'+X(1.5)+' '+Y(2)
   +' H'+X(8.5)+' L'+X(10-join)+' '+Y(2.1)+' M'+X(8.5)+' '+Y(2.1)+' H120');
@@ -503,7 +653,7 @@ el('dj').onchange = () => {
   const dj = el('dj').checked;
   document.body.classList.toggle('dj', dj);
   el('pad').classList.toggle('dj', dj);
-  el('pad').setAttribute('aria-label',dj ? 'Controladora DJ com quatro decks' : 'Teclado com três correções no topo e faixa de edição na base');
+  el('pad').setAttribute('aria-label',dj ? t('Four-deck DJ controller','Controladora DJ com quatro decks') : t('Keyboard with three suggestions above and an editing strip below','Teclado com três correções no topo e faixa de edição na base'));
 };
 el('only').onchange = () => {
   el('pad').classList.toggle('only',el('only').checked);
@@ -517,7 +667,7 @@ function render() {
   const w = width * el('x').valueAsNumber / 100;
   const h = height * el('y').valueAsNumber / 100;
   const copying = document.body.classList.contains('copy');
-  // Mantém o canto superior esquerdo parado durante o ajuste.
+  // Keep the top left corner fixed during calibration.
   const stage = el('stage').style, paper = el('paper').style;
   stage.width = copying ? (w+80)+'px' : '100%';
   stage.height = copying ? (h+32)+'px' : 'auto';
@@ -529,7 +679,7 @@ function render() {
   paper.width = w+'px';
   paper.height = h+'px';
   for (const axis of ['x','y']) {
-    el('o'+axis).value = el(axis).valueAsNumber.toFixed(1).replace('.',',')+'%';
+    el('o'+axis).value = el(axis).valueAsNumber.toFixed(1).replace('.',pt ? ',' : '.')+'%';
   }
   el('warning').hidden = Math.abs(screen.width*density-2560)<3 && Math.abs(screen.height*density-1080)<3;
 }

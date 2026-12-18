@@ -1,4 +1,4 @@
-# Ambiente, caches e builds locais
+# Local environments, caches and builds
 .runtime
 .venv/
 __pycache__/
@@ -11,8 +11,10 @@ dist/
 result
 .DS_Store
 
-# Texto pessoal, modelos treinados, capturas e perfis locais
+# Personal vocabulary, models, screenshots and local profiles
 /pessoal.txt
+/personal-en.txt
+/pairs-en.json
 /trajetos.png
 /pares.json
 /gestos.json
@@ -23,5 +25,5 @@ result
 .env
 .env.*
 
-# Dependências opcionais de teste do navegador
+# Optional browser test dependencies
 node_modules/

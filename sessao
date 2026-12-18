@@ -3,9 +3,14 @@ set -eu
 cd "$(dirname "$(realpath "$0")")"
 unit=decifre-teclado.service
 action=${1:-}
+language=en
+if [[ -r "$HOME/.config/decifre/language" ]]; then
+  language=$(<"$HOME/.config/decifre/language")
+fi
+language=${DECIFRE_LANG:-$language}
 exec 9>"$XDG_RUNTIME_DIR/decifre-atalho.lock"
 flock -w 8 9
-# Duplo toque sem ativar brevemente o outro modo nem perder a captura.
+# Detect double presses without switching briefly or losing capture.
 pending="$XDG_RUNTIME_DIR/decifre-copilot"
 if [[ $action == --trocar ]]; then
   now=${EPOCHREALTIME/./}
@@ -33,18 +38,37 @@ fi
 [[ -n "$action" ]] || exit 0
 if ! mode=$(python3 modos.py "$action"); then
   if [[ "$action" != --estado && "$action" != --escolher:* ]]; then
-    notify-send -e -t 3000 "Touchpad · Falha na troca" "Retire os dedos, encerre a captura do editor e tente novamente."
+    if [[ $language == pt-BR ]]; then
+      notify-send -e -t 3000 "Touchpad · Falha na troca" "Retire os dedos, encerre a captura do editor e tente novamente."
+    else
+      notify-send -e -t 3000 "Touchpad · Could not switch modes" "Lift your fingers, release the touchpad in the editor and try again."
+    fi
   fi
   exit 1
+fi
+if [[ $language != pt-BR ]]; then
+  case "$mode" in
+    ponteiro) mode=pointer ;;
+    desligado) mode=off ;;
+  esac
 fi
 printf '%s\n' "$mode"
 case "$action" in
   --estado|--escolher:*|--ajuste:*|--gestos|--padrao|--previa|--treino) exit 0 ;;
 esac
+if [[ $language != pt-BR ]]; then
+  case "$mode" in
+    dj) label="DJ"; hint="Decifre DJ · Press Copilot to return" ;;
+    pointer) label="Pointer"; hint="Copilot to type · Ctrl + Copilot to turn off" ;;
+    swipe) label="Swipe"; hint="Copilot for pointer mode · Ctrl + Copilot to turn off" ;;
+    off) label="Off"; hint="Press Copilot to resume the previous mode" ;;
+  esac
+else
 case "$mode" in
   dj) label="DJ"; hint="Decifre DJ · Copilot para voltar" ;;
   ponteiro) label="Ponteiro"; hint="Copilot para escrever · Ctrl + Copilot para desligar" ;;
   swipe) label="Swipe"; hint="Copilot para mover o ponteiro · Ctrl + Copilot para desligar" ;;
   desligado) label="Desligado"; hint="Copilot para retomar o último modo" ;;
 esac
+fi
 notify-send -e -t 2000 -a Decifre -h string:x-canonical-private-synchronous:decifre-touchpad "Touchpad · $label" "$hint" || true

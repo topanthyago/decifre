@@ -1,4 +1,4 @@
-"""Modelo opcional de palavras e pares. Lê exclusivamente os textos indicados."""
+"""Optional word and pair model trained only on explicitly selected files."""
 
 import json
 import math
@@ -9,8 +9,12 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-MODEL = Path.home() / ".local/share/decifre/pares.json"
-TOKEN = re.compile(r"[^\W\d_]{2,32}", re.UNICODE)
+from language import tr
+
+MODEL = Path.home() / ".local/share/decifre" / tr("pairs-en.json", "pares.json")
+TOKEN = re.compile(
+    tr(r"(?=.{2,32}\Z)[^\W\d_]+(?:['’][^\W\d_]+)*", r"[^\W\d_]{2,32}"), re.UNICODE
+)
 
 
 def train(paths):
@@ -70,14 +74,20 @@ def save(paths, path=MODEL):
     vocab, pairs = train(paths)
     if not vocab:
         raise ValueError(
-            "Nenhuma palavra ocorreu três vezes. Modelo anterior preservado."
+            tr(
+                "No word occurred three times. The previous model is unchanged.",
+                "Nenhuma palavra ocorreu três vezes. Modelo anterior preservado.",
+            )
         )
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as out:
         json.dump({"words": vocab, "pairs": pairs}, out)
     os.replace(out.name, path)
     print(
-        f"Modelo local com {len(vocab)} palavras e {sum(map(len, pairs.values()))} pares."
+        tr(
+            f"Local model saved with {len(vocab)} words and {sum(map(len, pairs.values()))} pairs.",
+            f"Modelo local com {len(vocab)} palavras e {sum(map(len, pairs.values()))} pares.",
+        )
     )
 
 

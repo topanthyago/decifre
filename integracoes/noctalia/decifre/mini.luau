@@ -1,8 +1,11 @@
 --!nonstrict
-local names = {dj="DJ", swipe="Swipe", ponteiro="Ponteiro", desligado="Desligado"}
+local function t(en, pt)
+  return (noctalia.state.get("pad") or {}).language == "pt-BR" and pt or en
+end
 local function render(v)
   v = v or {}
-  local name = v.training and "Treino" or names[v.mode] or "Iniciar"
+  local names = {dj="DJ", swipe="Swipe", ponteiro=t("Pointer", "Ponteiro"), desligado=t("Off", "Desligado")}
+  local name = v.training and t("Practice", "Treino") or names[v.mode] or t("Start", "Iniciar")
   local color = v.training and "#FFC673" or v.mode == "swipe" and "#76EAD0" or
     v.mode == "dj" and "#FFB66F" or v.mode == "ponteiro" and "#9EC6FF" or "outline"
   local content = {}
@@ -29,7 +32,7 @@ local function render(v)
     end
   end
   barWidget.render(ui.row({height=34,width=width,gap=4,align="center",justify="center"},items))
-  barWidget.setTooltip("Decifre · " .. name .. "\nClique para ajustar   ·   Botão direito para mostrar ou ocultar a prévia")
+  barWidget.setTooltip("Decifre · " .. name .. t("\nClick for settings   ·   Right-click to toggle the preview","\nClique para ajustar   ·   Botão direito para mostrar ou ocultar a prévia"))
 end
 function onClick() noctalia.togglePanel("laptopan/decifre:panel") end
 function onRightClick()

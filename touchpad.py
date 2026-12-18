@@ -1,10 +1,12 @@
-"""Linux evdev. Abre somente o nó identificado pelo udev como touchpad."""
+"""Linux evdev. Open only the node identified by udev as a touchpad."""
 
 import fcntl
 import os
 import struct
 import subprocess
 from pathlib import Path
+
+from language import tr
 
 EVENT = struct.Struct("@llHHi")
 GRAB = 0x40044590
@@ -25,7 +27,9 @@ def discover():
                 return path, (node / "device/name").read_text().strip()
         except (OSError, subprocess.CalledProcessError):
             continue
-    raise OSError("Nenhum touchpad detectado pelo udev")
+    raise OSError(
+        tr("udev did not detect a touchpad", "Nenhum touchpad detectado pelo udev")
+    )
 
 
 def axis(fd, code):
@@ -33,7 +37,7 @@ def axis(fd, code):
     fcntl.ioctl(fd, 0x80184540 + code, buf)
     value, lo, hi, *_ = struct.unpack("6i", buf)
     if hi <= lo:
-        raise OSError("Eixo sem faixa absoluta")
+        raise OSError(tr("Missing absolute axis range", "Eixo sem faixa absoluta"))
     return value, lo, hi
 
 
@@ -50,7 +54,12 @@ class Frames:
         elif typ == 1:
             (self.keys.add if value else self.keys.discard)(code)
         elif typ == 0 and code == 3:
-            raise OSError("Eventos perdidos. Ative novamente.")
+            raise OSError(
+                tr(
+                    "Input events lost. Re-enable the touchpad.",
+                    "Eventos perdidos. Ative novamente.",
+                )
+            )
         elif typ == 0 and code == 0:
             if self.keys.intersection(MULTI):
                 self.cancelled = True
@@ -62,7 +71,7 @@ class Frames:
                     return status, None
             elif not self.cancelled:
                 self.active = True
-                # Margens para alcançar as teclas externas sem tocar na borda.
+                # Margins make outer keys reachable without touching the edge.
                 ratios = [
                     (v - lo) / (hi - lo) for v, (_, lo, hi) in zip(self.xy, self.axes)
                 ]
@@ -82,7 +91,12 @@ class Pad:
                 state = bytearray(96)
                 fcntl.ioctl(self.fd, 0x80604518, state)
                 if state[BTN_TOUCH // 8] & (1 << (BTN_TOUCH % 8)):
-                    raise OSError("Retire o dedo e pressione F8 novamente")
+                    raise OSError(
+                        tr(
+                            "Lift your finger and press F8 again",
+                            "Retire o dedo e pressione F8 novamente",
+                        )
+                    )
                 fcntl.ioctl(self.fd, GRAB, 1)
         except BaseException:
             self.close()
@@ -101,7 +115,7 @@ class Pad:
             except BlockingIOError:
                 return
             if not data:
-                raise OSError("Touchpad desconectado")
+                raise OSError(tr("Touchpad disconnected", "Touchpad desconectado"))
             for sec, usec, typ, code, value in EVENT.iter_unpack(data):
                 yield sec + usec / 1e6, typ, code, value
 

@@ -1,4 +1,4 @@
-"""Modos do ELAN e canal local de controle da sessão do Decifre."""
+"""ELAN modes and the local session control channel."""
 
 import os
 import socket
@@ -8,6 +8,7 @@ from pathlib import Path
 
 from acoes import adjust
 from contatos import Contacts
+from language import tr
 from touchpad import Pad
 
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"))
@@ -18,8 +19,8 @@ OFF = "input { touchpad { off; }; }\n"
 
 
 def pointer(enabled):
-    """A alteração é só da sessão. A configuração versionada fica intacta."""
-    content = "// Ponteiro do Niri\n" if enabled else OFF
+    """Update session state without editing the persistent configuration."""
+    content = "// Niri pointer\n" if enabled else OFF
     old = CONFIG.read_text() if CONFIG.exists() else ""
     if content == old:
         return
@@ -46,7 +47,7 @@ class Modes:
         self.resume = "swipe"
 
     def start(self):
-        # Um novo login começa em Swipe. Reinícios nesta sessão mantêm o modo.
+        # Fresh logins start in Swipe. Restarts within a session preserve mode.
         target = "swipe"
         if STATE.exists():
             fields = STATE.read_text().splitlines()
@@ -117,14 +118,14 @@ class Modes:
         elif self.surface:
             return self.configure(command)
         else:
-            raise ValueError("Comando desconhecido")
+            raise ValueError(tr("Unknown command", "Comando desconhecido"))
         if target == self.mode:
             return target
 
-        # Obtenha a captura antes de retirar o ponteiro. Se o dedo ainda
-        # estiver apoiado ou o editor estiver capturando, mantenha o modo.
+        # Capture before disabling the pointer. Keep the current mode if
+        # a finger is down or the editor already has capture.
         if target == "dj" and self.surface and not self.surface.midi.open():
-            raise OSError("Porta MIDI indisponível")
+            raise OSError(tr("MIDI port unavailable", "Porta MIDI indisponível"))
         new_pad = (self.pad or Pad(grab=True)) if target in ("swipe", "dj") else None
         reuse = new_pad is not None and new_pad is self.pad
         held = False
@@ -171,7 +172,11 @@ class Modes:
                 try:
                     result = self.change(command)
                 except (OSError, subprocess.SubprocessError, ValueError) as exc:
-                    print(f"Falha na troca: {exc}", file=sys.stderr, flush=True)
+                    print(
+                        tr(f"Mode switch failed: {exc}", f"Falha na troca: {exc}"),
+                        file=sys.stderr,
+                        flush=True,
+                    )
                     result = "erro"
                 connection.sendall(result.encode())
             except (OSError, UnicodeError):

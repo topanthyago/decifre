@@ -4,6 +4,7 @@ import subprocess
 import tkinter as tk
 
 from gestos import KEYS, Dictionary, nearest
+from language import tr
 from touchpad import Pad
 
 BG, INK, SUB, GREEN, PALE = "#eef2f5", "#122a39", "#40596b", "#006958", "#cceee2"
@@ -35,7 +36,7 @@ class App:
         self.pad = self.choice = self.timer = None
         self.previous_word = False
         self.path = []
-        root.title("Decifre • Escrita no touchpad")
+        root.title(tr("Decifre • Touchpad typing", "Decifre • Escrita no touchpad"))
         root.minsize(780, 590)
         root.configure(bg=BG)
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -51,10 +52,14 @@ class App:
         tk.Label(top, text="Decifre", font=(FONT, 22, "bold"), fg=INK, bg=BG).pack(
             side="left"
         )
-        self.toggle_btn = button(top, "F8   Ativar touchpad", self.toggle)
+        self.toggle_btn = button(
+            top, tr("F8   Enable touchpad", "F8   Ativar touchpad"), self.toggle
+        )
         self.toggle_btn.configure(bg=GREEN, fg="white")
         self.toggle_btn.pack(side="right")
-        button(top, "Copiar texto", self.copy).pack(side="right", padx=10)
+        button(top, tr("Copy text", "Copiar texto"), self.copy).pack(
+            side="right", padx=10
+        )
         self.info = tk.Label(main, text="", font=(FONT, 11), anchor="w", bg=BG, fg=SUB)
         self.info.pack(fill="x", pady=(4, 12))
         self.editor = tk.Text(
@@ -96,7 +101,10 @@ class App:
         self.board.bind("<ButtonRelease-1>", self.mouse_end)
         tk.Label(
             main,
-            text="1–5   trocar sugestão      •      Ctrl+Z   desfazer      •      Esc   liberar touchpad",
+            text=tr(
+                "1–5   choose suggestion      •      Ctrl+Z   undo      •      Esc   release touchpad",
+                "1–5   trocar sugestão      •      Ctrl+Z   desfazer      •      Esc   liberar touchpad",
+            ),
             font=(FONT, 11),
             anchor="w",
             bg=BG,
@@ -113,7 +121,9 @@ class App:
 
     def error(self, kind, value, tb):
         self.stop()
-        self.info.config(text=f"Captura interrompida. {value}")
+        self.info.config(
+            text=tr(f"Capture stopped. {value}", f"Captura interrompida. {value}")
+        )
 
     def focus_out(self, event):
         if self.pad and (
@@ -130,15 +140,26 @@ class App:
             try:
                 self.pad = Pad(grab=True)
                 self.root.tk.createfilehandler(self.pad.fd, tk.READABLE, self.receive)
-                self.toggle_btn.config(text="Esc   Liberar touchpad", bg="#9b3e25")
+                self.toggle_btn.config(
+                    text=tr("Esc   Release touchpad", "Esc   Liberar touchpad"),
+                    bg="#9b3e25",
+                )
                 self.info.config(
-                    text="Touchpad ativo   •   Deslize uma palavra e levante o dedo. Toque para uma letra."
+                    text=tr(
+                        "Touchpad active   •   Swipe a word and lift your finger. Tap for a single letter.",
+                        "Touchpad ativo   •   Deslize uma palavra e levante o dedo. Toque para uma letra.",
+                    )
                 )
                 self.arm_timeout()
                 self.draw()
             except OSError as exc:
                 self.stop()
-                self.info.config(text=f"Falha ao ativar. {exc}")
+                self.info.config(
+                    text=tr(
+                        f"Could not enable the touchpad. {exc}",
+                        f"Falha ao ativar. {exc}",
+                    )
+                )
         return "break"
 
     def arm_timeout(self):
@@ -157,9 +178,14 @@ class App:
             self.root.after_cancel(self.timer)
             self.timer = None
         self.path = []
-        self.toggle_btn.config(text="F8   Ativar touchpad", bg=GREEN)
+        self.toggle_btn.config(
+            text=tr("F8   Enable touchpad", "F8   Ativar touchpad"), bg=GREEN
+        )
         self.info.config(
-            text="Modo de teste   •   Arraste no teclado abaixo ou pressione F8 para usar a superfície inteira."
+            text=tr(
+                "Test mode   •   Drag across the keyboard below or press F8 to use the whole touchpad.",
+                "Modo de teste   •   Arraste no teclado abaixo ou pressione F8 para usar a superfície inteira.",
+            )
         )
         self.draw()
         return "break"
@@ -320,7 +346,12 @@ class App:
         else:
             self.root.clipboard_clear()
             self.root.clipboard_append(s)
-        self.info.config(text="Texto copiado. Use Ctrl+V no destino.")
+        self.info.config(
+            text=tr(
+                "Text copied. Press Ctrl+V to paste.",
+                "Texto copiado. Use Ctrl+V no destino.",
+            )
+        )
         return "break"
 
 

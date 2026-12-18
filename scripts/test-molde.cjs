@@ -1,4 +1,4 @@
-// Requer Playwright com Chromium. --exportar atualiza os SVGs de referência.
+// Run with Playwright and Chromium. --export refreshes the reference SVGs.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..');
 const profileDir = path.join(root, 'layouts');
 const file = name => path.join(profileDir, name);
 const read = name => JSON.parse(fs.readFileSync(file(name), 'utf8'));
-const exporting = process.argv.includes('--exportar');
+const exporting = process.argv.includes('--export') || process.argv.includes('--exportar');
 
 async function download(page, selector) {
   const pending = page.waitForEvent('download');
@@ -31,10 +31,10 @@ async function check(page) {
   for (const name of fs.readdirSync(profileDir).filter(n => n.endsWith('.json'))) {
     const data = read(name);
     await page.locator('#inputFile').setInputFiles(file(name));
-    await page.waitForFunction(n => document.querySelector('#profileName').textContent === n, data.nome);
+    await page.waitForFunction(n => document.querySelector('#profileName').textContent === n, data.name);
     const labels = css => page.locator(css).allTextContents();
-    assert.equal((await labels('#letters text')).join(''), data.letras.join('').toUpperCase());
-    assert.equal((await labels('#symbols text')).join(''), data.simbolos.join(''));
+    assert.equal((await labels('#letters text')).join(''), data.letters.join('').toUpperCase());
+    assert.equal((await labels('#symbols text')).join(''), data.symbols.join(''));
     assert.deepEqual(await labels('#djLayer text[y="20.5"]'),
       [...data.dj].map(c => ({S:'SYNC', L:'4 ↻'}[c] || c)));
     assert.deepEqual(JSON.parse(await download(page, '#saveProfile')), data);
@@ -59,6 +59,30 @@ async function check(page) {
     assert.equal(copy.height, original.height);
     await page.keyboard.press('Escape');
   }
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+  assert.equal(await page.locator('h1').innerText(), 'Touchpad template');
+  const {letters, symbols, dj} = read('qwerty.json');
+  const legacy = {nome:'Legacy', letras:letters, simbolos:symbols, dj};
+  for (const lang of ['en','pt-BR']) {
+    if (lang === 'pt-BR') {
+      await page.locator('#language').click();
+      await page.waitForURL('**/molde.html?lang=pt-BR');
+      assert.equal(await page.locator('html').getAttribute('lang'), lang);
+      assert.equal(await page.locator('h1').innerText(), 'Molde do touchpad');
+      assert.equal((await box()).width, original.width);
+      assert.equal((await box()).height, original.height);
+      await page.locator('#designer summary').click();
+      assert.match(await page.locator('#feedback').textContent(), /pronto/);
+    }
+    await page.locator('#inputFile').setInputFiles({
+      name:'legacy.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(legacy))
+    });
+    await page.waitForFunction(() => document.querySelector('#profileName').textContent === 'Legacy');
+    assert.deepEqual(JSON.parse(await download(page, '#saveProfile')), {name:'Legacy',letters,symbols,dj});
+  }
+  await page.locator('#language').click();
+  await page.waitForURL('**/molde.html');
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   assert.deepEqual(errors, []);
 }
 (async () => {
@@ -66,7 +90,7 @@ async function check(page) {
   try {
     const page = await browser.newPage({viewport:{width:2560,height:1080}});
     await check(page);
-    console.log('Perfis, exportações e dimensões do molde OK');
+    console.log('Profiles, exports and template dimensions passed');
   } finally {
     await browser.close();
   }

@@ -1,4 +1,4 @@
-"""Reconhecimento determinístico por geometria de trajetos QWERTY."""
+"""Deterministic word recognition from keyboard path geometry."""
 
 import re
 import unicodedata
@@ -6,10 +6,11 @@ import unicodedata
 import numpy as np
 
 import modelo
+from language import LANGUAGE, LANGUAGES
 from layout import PROFILE
 from vocabulario import BASE, entries
 
-ROWS = tuple(PROFILE["letras"])
+ROWS = tuple(PROFILE["letters"])
 KEYS = {
     ch: (i + (11 - len(row)) / 2, j + 0.5)
     for j, row in enumerate(ROWS)
@@ -17,7 +18,7 @@ KEYS = {
 }
 SCALE = np.array([1, 1.55], dtype=np.float32)
 N = 32
-# 9,5 × 26 cabe em uint8. Erro de arredondamento abaixo de 0,28 mm.
+# 9.5 × 26 fits in uint8 with rounding error below 0.28 mm.
 PRECISION = np.float32(26)
 FRACTIONS = np.linspace(0, 1, N, dtype=np.float32)
 
@@ -45,7 +46,7 @@ def resample(points):
 
 
 def templates(spellings):
-    """Interpola lotes de palavras com o mesmo número de segmentos."""
+    """Interpolate batches of words with equal segment counts."""
     groups = {}
     for i, word in enumerate(spellings):
         groups.setdefault(len(word), []).append(i)
@@ -74,8 +75,12 @@ def templates(spellings):
 
 
 class Dictionary:
-    def __init__(self, extra=None, personal=None):
-        words = entries(BASE / "pessoal.txt" if extra is None else extra)
+    def __init__(self, extra=None, personal=None, language=LANGUAGE):
+        if language not in LANGUAGES:
+            raise ValueError(language)
+        if extra is None:
+            extra = BASE / ("personal-en.txt" if language == "en" else "pessoal.txt")
+        words = entries(extra, language)
         vocab, pairs = personal or ({}, {})
         self.context = {w: modelo.bias(row) for w, row in pairs.items()}
         for word, count in vocab.items():
@@ -86,6 +91,8 @@ class Dictionary:
         buckets = {}
         for word, count in words.items():
             s = fold(word)
+            if language == "en" and re.fullmatch("[a-z]+(?:['’][a-z]+)+", s):
+                s = s.replace("'", "").replace("’", "")
             if len(s) == 1 and s in KEYS and word not in self.taps[s]:
                 self.taps[s].append(word)
             if len(s) < 2 or not s.isascii() or not s.isalpha():
@@ -116,14 +123,14 @@ class Dictionary:
         if np.max(np.linalg.norm((p - p[0]) * SCALE, axis=1)) < 0.52:
             key = nearest(np.mean(p, axis=0))
             return self.taps[key][:5], True
-        # Elimina tremor e pausas, mantendo o último ponto de contato.
+        # Remove jitter and pauses but keep the final contact point.
         clean = [p[0]]
         for x, y in p[1:-1]:
             if (x - clean[-1][0]) ** 2 + ((y - clean[-1][1]) * 1.55) ** 2 > 0.10**2:
                 clean.append((x, y))
         clean.append(p[-1])
         trace, length = resample(clean)
-        # Pré-seleção por extremidades, antes de percorrer os 32 pontos.
+        # Filter by endpoints before scoring all 32 points.
         errors = ((self.ends - trace[[0, -1]]) ** 2).sum((1, 2))
         pool = np.concatenate(
             [self.buckets[i] for i in np.flatnonzero(errors <= errors.min() + 4.5)]
@@ -154,7 +161,7 @@ class Dictionary:
             forward[:, a] = np.minimum(forward[:, a], d)
             backward[:, b] = np.minimum(backward[:, b], d)
 
-        # Compara também o desenho relativo, tolerando deslocamento e escala.
+        # Compare relative shape too, allowing for translation and scale.
         def shape(path):
             centered = path - path.mean(axis=-2, keepdims=True)
             return centered / np.maximum(

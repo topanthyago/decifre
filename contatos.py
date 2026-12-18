@@ -1,8 +1,9 @@
-"""Quadros multitouch Linux (protocolo B). As coordenadas do ELAN estão em mm."""
+"""Linux type B multitouch frames with ELAN coordinates in mm."""
 
 import fcntl
 import struct
 
+from language import tr
 from touchpad import axis
 
 WIDTH, HEIGHT = 117, 72
@@ -22,7 +23,7 @@ class Contacts:
         self.slot, _, highest = axis(fd, SLOT)
         self.ids = [-1] * (highest + 1)
         self.axes = [axis(fd, code)[1:] for code in (X, Y)]
-        # Linux omite valores inalterados, inclusive quando um slot é reutilizado.
+        # Linux omits unchanged values even when reusing a slot.
         self.coords = []
         for code in (X, Y):
             data = bytearray(4 * (len(self.ids) + 1))
@@ -42,7 +43,12 @@ class Contacts:
         elif typ == 1 and code == BTN_LEFT:
             self.pressed = bool(value)
         elif typ == 0 and code == 3:
-            raise OSError("Sincronização multitouch perdida")
+            raise OSError(
+                tr(
+                    "Multitouch synchronization lost",
+                    "Sincronização multitouch perdida",
+                )
+            )
         elif typ == 0 and code == 0:
             points = {}
             for slot, identity in enumerate(self.ids):

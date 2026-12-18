@@ -10,7 +10,7 @@ from touchpad import BTN_TOUCH, EVENT, Frames, Pad
 
 def setUpModule():
     global dictionary
-    dictionary = Dictionary(extra=Path(os.devnull))
+    dictionary = Dictionary(extra=Path(os.devnull), language="pt-BR")
 
 
 class Recognition(unittest.TestCase):

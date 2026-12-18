@@ -28,10 +28,10 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
         for update in [
             {"dj": "1111SL5678"},
-            {"letras": ["qwertyuiop", "asdfghjkl", "zxcvbnj"]},
-            {"simbolos": ["1234567890", "abcdefghi", "ab cd12"]},
-            {"letras": None},
-            {"nome": ""},
+            {"letters": ["qwertyuiop", "asdfghjkl", "zxcvbnj"]},
+            {"symbols": ["1234567890", "abcdefghi", "ab cd12"]},
+            {"letters": None},
+            {"name": ""},
             {"dj": 23},
             {"campo": True},
         ]:
@@ -50,7 +50,7 @@ class LayoutTests(unittest.TestCase):
     def test_preview_runtime_and_symbol(self):
         profile = layout.read(layout.DEFAULT.with_name("qwertz.json"))
         profile["dj"] = "8765LS4321"
-        profile["simbolos"][2] = "_+-*/:;"
+        profile["symbols"][2] = "_+-*/:;"
         layout.install(profile, self.path)
         code = """
 from gestos import KEYS, nearest

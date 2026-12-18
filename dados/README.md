@@ -1,18 +1,17 @@
-# Vocabulário e licenças
+# Vocabulary and licenses
 
-A [licença MIT do Decifre](../LICENSE) vale para o código original e para a lista de abreviações criada no projeto. Cada fonte externa abaixo conserva seus próprios termos. Os arquivos das listas externas são distribuídos sem alterações. O Decifre combina, filtra e pondera as entradas em memória.
+**English** · [Português (Brasil)](README.pt-BR.md)
 
-| Arquivo | Fonte e atribuição | Licença |
+The [Decifre MIT license](../LICENSE) covers original code and the project’s own informal vocabulary. The following external files are distributed unchanged under their original terms. Decifre filters, merges and weights entries in memory for the selected language. Upstream credits and notices remain in their original language.
+
+| File | Source and attribution | License |
 | --- | --- | --- |
-| [pt_50k.txt](../pt_50k.txt) | [FrequencyWords, Hermit Dave](https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/pt/pt_50k.txt), com base no OpenSubtitles 2018 | [CC BY-SA 4.0](licencas/CC-BY-SA-4.0.txt) |
-| [ptbr.tsv](ptbr.tsv) | [palavras-ptbr, Gerson Locci](https://github.com/gelocci/palavras-ptbr), com dados da Leipzig Corpora Collection. Consulte os [créditos originais](CREDITOS.md). | [CC BY 4.0](LICENSE) |
-| [pt_BR.dic](pt_BR.dic) | [VERO do LibreOffice](https://github.com/LibreOffice/dictionaries/tree/master/pt_BR), Raimundo Santos Moura e colaboradores. Consulte o [aviso original](README_pt_BR.txt). O Decifre usa os verbetes diretamente, sem expandir afixos. | [LGPLv3](licencas/LGPL-3.0-only.txt) e [MPL](licencas/MPL-2.0.txt), conforme aviso original |
-| [conversa.txt](conversa.txt) | Pequena lista pública de abreviações e expressões brasileiras, escrita para o Decifre | [MIT](../LICENSE) |
+| [en_50k.txt](en_50k.txt) | [FrequencyWords by Hermit Dave](https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/en/en_50k.txt), based on OpenSubtitles 2018 | [CC BY-SA 4.0](licencas/CC-BY-SA-4.0.txt) |
+| [pt_50k.txt](../pt_50k.txt) | [FrequencyWords by Hermit Dave](https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/pt/pt_50k.txt), based on OpenSubtitles 2018 | [CC BY-SA 4.0](licencas/CC-BY-SA-4.0.txt) |
+| [ptbr.tsv](ptbr.tsv) | [palavras-ptbr by Gerson Locci](https://github.com/gelocci/palavras-ptbr), with data from the Leipzig Corpora Collection. See [original credits](CREDITOS.md) | [CC BY 4.0](LICENSE) |
+| [pt_BR.dic](pt_BR.dic) | [LibreOffice VERO](https://github.com/LibreOffice/dictionaries/tree/master/pt_BR) by Raimundo Santos Moura and contributors. Decifre reads entries without expanding affixes. See [original notice](README_pt_BR.txt) | [LGPLv3](licencas/LGPL-3.0-only.txt) and [MPL](licencas/MPL-2.0.txt) as stated upstream |
+| [conversa.txt](conversa.txt) | Brazilian abbreviations and informal expressions written for Decifre | [MIT](../LICENSE) |
 
-Os textos adicionais de licença vêm do [catálogo SPDX](https://github.com/spdx/license-list-data/tree/main/text). Para conferir os arquivos distribuídos, execute na raiz do repositório
+Additional license texts come from the [SPDX catalog](https://github.com/spdx/license-list-data/tree/main/text). Run `sha256sum -c dados/SHA256SUMS` from the project root to verify the distributed files.
 
-```sh
-sha256sum -c dados/SHA256SUMS
-```
-
-Para incluir termos só para você, crie `pessoal.txt` na raiz. Esse arquivo e os textos usados para treinar o modelo local não fazem parte do vocabulário distribuído.
+Add private terms to `personal-en.txt` for English or `pessoal.txt` for Portuguese in the project root. These files and personal training texts are excluded from the distributed vocabulary.

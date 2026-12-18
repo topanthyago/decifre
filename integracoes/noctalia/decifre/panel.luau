@@ -1,10 +1,13 @@
 --!nonstrict
+local function t(en, pt)
+  return (noctalia.state.get("pad") or {}).language == "pt-BR" and pt or en
+end
 local opened = false
 local page = 1
 local render
 local function run(cmd)
   noctalia.runAsync({noctalia.expandPath("~/decifre/decifre"),cmd},function(r)
-    if r.exitCode ~= 0 then noctalia.notifyError("Decifre","Retire os dedos do touchpad e tente de novo.") end
+    if r.exitCode ~= 0 then noctalia.notifyError("Decifre",t("Lift your fingers from the touchpad and try again.", "Retire os dedos do touchpad e tente de novo.")) end
   end,12000)
 end
 local function label(text, size, color, bold, width)
@@ -34,7 +37,7 @@ render = function(v)
   v = v or {}
   local s = v.settings or {}
   local actions = v.actions or {}
-  local status = v.training and "Treino sem saída" or ({dj="DJ",swipe="Swipe",ponteiro="Ponteiro",desligado="Desligado"})[v.mode] or "Inativo"
+  local status = v.training and t("Practice mode", "Treino sem saída") or ({dj="DJ",swipe="Swipe",ponteiro=t("Pointer", "Ponteiro"),desligado=t("Off", "Desligado")})[v.mode] or t("Inactive", "Inativo")
   local rows = {
     ui.row({height=34,align="center",gap=14},{
       label("Decifre",24,nil,true),label(status,15,"primary",true),
@@ -42,39 +45,39 @@ render = function(v)
       ui.button({glyph="x",variant="ghost",onClick=function() panel.close() end})
     }),
     ui.row({gap=8},{
-      button("Swipe","--swipe",v.mode=="swipe"),button("Ponteiro","--ponteiro",v.mode=="ponteiro"),
-      button("DJ","--dj",v.mode=="dj"),button("Desligado","--desligado",v.mode=="desligado")
+      button("Swipe","--swipe",v.mode=="swipe"),button(t("Pointer", "Ponteiro"),"--ponteiro",v.mode=="ponteiro"),
+      button("DJ","--dj",v.mode=="dj"),button(t("Off", "Desligado"),"--desligado",v.mode=="desligado")
     }),
     ui.row({gap=8},{
-      button(v.preview and "Ocultar prévia" or "Mostrar prévia","--previa",v.preview),
-      button(v.training and "Sair do treino" or "Treinar sem digitar","--treino",v.training),
-      button(s.gestures and "Gestos ativos" or "Ativar gestos","--gestos",s.gestures)
+      button(v.preview and t("Hide preview", "Ocultar prévia") or t("Show preview", "Mostrar prévia"),"--previa",v.preview),
+      button(v.training and t("End practice", "Sair do treino") or t("Practice typing", "Treinar sem digitar"),"--treino",v.training),
+      button(s.gestures and t("Gestures on", "Gestos ativos") or t("Enable gestures", "Ativar gestos"),"--gestos",s.gestures)
     }),
-    label("Copilot alterna. Duas vezes abre o DJ. Ctrl + Copilot desliga ou retoma.",13,"on_surface_variant"),
+    label(t("Press Copilot to switch modes, twice for DJ. Ctrl + Copilot turns the pad off or on.", "Copilot alterna. Duas vezes abre o DJ. Ctrl + Copilot desliga ou retoma."),13,"on_surface_variant"),
     ui.row({gap=8},{
-      ui.button({text="Distâncias e mouse",variant=page==1 and "primary" or "ghost",flexGrow=1,
+      ui.button({text=t("Distance and mouse", "Distâncias e mouse"),variant=page==1 and "primary" or "ghost",flexGrow=1,
         onClick=function() page=1; render(noctalia.state.get("pad")) end}),
-      ui.button({text="Ações dos gestos",variant=page==2 and "primary" or "ghost",flexGrow=1,
+      ui.button({text=t("Gesture actions", "Ações dos gestos"),variant=page==2 and "primary" or "ghost",flexGrow=1,
         onClick=function() page=2; render(noctalia.state.get("pad")) end})
     })
   }
   if not v.mode then
-    table.insert(rows, label("Escolha um modo para iniciar o Decifre.",15))
+    table.insert(rows, label(t("Choose a mode to start Decifre.", "Escolha um modo para iniciar o Decifre."),15))
   elseif page==1 then
-    table.insert(rows,setting("Dois dedos juntos","Toque para clicar. Pressione e mova para arrastar.","near",s.near .. " mm"))
-    table.insert(rows,setting("Dois dedos bem afastados","Deslize para rolar o conteúdo.","wide",s.wide .. " mm"))
-    table.insert(rows,setting("Distância do gesto","Entre as duas faixas, deslize e solte para navegar.","travel",s.travel .. " mm"))
-    table.insert(rows,setting("Velocidade do mouse","Pixels de movimento por milímetro percorrido.","gain",s.gain .. " px"))
-    table.insert(rows,label("Toque com separação média para o botão direito. Três dedos cancelam.",13,"on_surface_variant"))
+    table.insert(rows,setting(t("Two fingers close together", "Dois dedos juntos"),t("Tap to click. Press and move to drag.", "Toque para clicar. Pressione e mova para arrastar."),"near",s.near .. " mm"))
+    table.insert(rows,setting(t("Two fingers far apart", "Dois dedos bem afastados"),t("Swipe to scroll.", "Deslize para rolar o conteúdo."),"wide",s.wide .. " mm"))
+    table.insert(rows,setting(t("Gesture distance", "Distância do gesto"),t("At medium spacing, swipe and release to navigate.", "Entre as duas faixas, deslize e solte para navegar."),"travel",s.travel .. " mm"))
+    table.insert(rows,setting(t("Mouse speed", "Velocidade do mouse"),t("Pixels per millimeter of movement.", "Pixels de movimento por milímetro percorrido."),"gain",s.gain .. " px"))
+    table.insert(rows,label(t("Tap at medium spacing to right-click. Three fingers cancel.", "Toque com separação média para o botão direito. Três dedos cancelam."),13,"on_surface_variant"))
   else
     for _,pair in ipairs({{"←","w","→","e"},{"↑","n","↓","s"},{"↖","nw","↗","ne"},{"↙","sw","↘","se"},{"⇥⇤","in","⇤⇥","out"}}) do
       table.insert(rows,ui.row({gap=10},{mapping(pair[1],pair[2],actions[pair[2]]),mapping(pair[3],pair[4],actions[pair[4]])}))
     end
-    table.insert(rows,label("Feche ou abra a pinça para usar a última linha. Altere as ações com − e +.",13,"on_surface_variant"))
+    table.insert(rows,label(t("Pinch or spread for the last row. Use − and + to change actions.", "Feche ou abra a pinça para usar a última linha. Altere as ações com − e +."),13,"on_surface_variant"))
   end
   table.insert(rows,ui.row({gap=12,align="center"},{
-    label("Shift + Super + F8  ·  Prévia      Alt + Super + F8  ·  Treino",13,"on_surface_variant"),
-    ui.row({flexGrow=1},{}),ui.button({text="Restaurar padrões",variant="ghost",onClick=function() run("--padrao") end})
+    label(t("Shift + Super + F8  ·  Preview      Alt + Super + F8  ·  Practice", "Shift + Super + F8  ·  Prévia      Alt + Super + F8  ·  Treino"),13,"on_surface_variant"),
+    ui.row({flexGrow=1},{}),ui.button({text=t("Reset defaults", "Restaurar padrões"),variant="ghost",onClick=function() run("--padrao") end})
   }))
   panel.render(ui.column({padding=24,gap=11,fill="surface",flexGrow=1},rows))
 end

@@ -1,6 +1,14 @@
 {
-  "nome": "QWERTY · Português",
-  "letras": ["qwertyuiop", "asdfghjkl", "zxcvbnm"],
-  "simbolos": ["1234567890", "@#$%&*-+=", "!?/:;()"],
+  "name": "QWERTY",
+  "letters": [
+    "qwertyuiop",
+    "asdfghjkl",
+    "zxcvbnm"
+  ],
+  "symbols": [
+    "1234567890",
+    "@#$%&*-+=",
+    "!?/:;()"
+  ],
   "dj": "1234SL5678"
 }
