@@ -64,28 +64,66 @@ class Editing(unittest.TestCase):
             self.touch((x, 70))
             self.type_text.assert_called_with(text, 41)
 
-    def test_tab_escape_click(self):
-        for i, pressed in enumerate([False, True, True, False]):
-            self.s.feed(0.05 * i, {1: sensor((5, 46.5))}, pressed)
-        self.s.feed(0.8, {}, False)
-        self.send_keys.assert_called_once_with("Escape", 1, 41)
+    def test_escape_corner_and_tab(self):
+        self.assertEqual(zone(sensor((11.99, 9))), "escape")
+        self.assertEqual(zone(sensor((12, 9))), "1")
+        self.assertIsNone(zone(sensor((6, 9.01))))
+        for click, duration in [(False, 0.1), (True, 0.1), (False, 0.7)]:
+            self.touch((6, 4.5), click=click, duration=duration)
+            self.touch((5, 41), click=click, duration=duration)
+        self.assertEqual(
+            self.send_keys.call_args_list,
+            [call("Escape", 1, 41), call("Tab", 1, 41)] * 3,
+        )
         self.type_text.assert_not_called()
 
-    def test_tab_escape_hold(self):
-        self.touch((5, 41), duration=0.54)
-        self.send_keys.assert_called_once_with("Tab", 1, 41)
-        self.send_keys.reset_mock()
-        with patch("superficie.time.monotonic", return_value=10) as clock:
-            self.s.feed(0, {1: sensor((5, 41))}, False)
-            clock.return_value = 10.56
-            self.s.tick()
-            self.assertEqual(self.view.show.call_args.kwargs["symbol"], "Esc")
-            self.send_keys.assert_not_called()
-            self.s.feed(0.56, {}, False)
-        self.send_keys.assert_called_once_with("Escape", 1, 41)
+    def test_tab_cycles_and_preserves_expiry(self):
+        self.touch("o", "l", "a")
+        deadline = self.k.expires
+        self.k.context_until = 0
+        for previous, replacement in [
+            ("olá ", "olha "),
+            ("olha ", "ola "),
+            ("ola ", "olga "),
+            ("olga ", "olá "),
+        ]:
+            old_ticket = self.k.ticket
+            self.touch((5, 41))
+            self.send_keys.assert_called_with(
+                "BackSpace", len(previous), 41, replacement
+            )
+            self.assertEqual(self.k.previous, replacement)
+            self.assertEqual(self.k.expires, deadline)
+            self.assertNotEqual(self.k.ticket, old_ticket)
+        self.assertEqual(self.k.alternatives, ["olha ", "ola ", "olga "])
+        self.touch((5, 41))
+        self.touch((17, 5))
+        self.send_keys.assert_called_with("BackSpace", 5, 41, "ola ")
+
+    def test_tab_app_completion(self):
+        for change in ["click", "expiry", "focus"]:
+            self.focus.return_value = 41
+            self.touch("o", "l", "a")
+            if change == "expiry":
+                self.k.expires = 0
+            if change == "focus":
+                self.focus.return_value = 42
+            self.touch((5, 41), click=change == "click")
+            self.send_keys.assert_called_once_with("Tab", 1, self.focus.return_value)
+            self.assertFalse(self.k.alternatives)
+            self.send_keys.reset_mock()
+
+    def test_tab_accent_and_escape(self):
+        self.d.recognize.return_value = (["a", "á"], True)
+        self.touch("a")
+        self.touch((5, 41))
+        self.send_keys.assert_called_once_with("BackSpace", 1, 41, "á")
+        self.touch((6, 4.5))
+        self.assertFalse(self.k.alternatives)
+        self.send_keys.assert_called_with("Escape", 1, 41)
 
     def test_escape_respects_focus(self):
-        self.s.feed(0, {1: sensor((5, 41))}, False)
+        self.s.feed(0, {1: sensor((6, 4.5))}, False)
         self.focus.return_value = 42
         self.s.feed(0.7, {}, False)
         self.send_keys.assert_not_called()
@@ -230,6 +268,7 @@ class Editing(unittest.TestCase):
 
     def test_training(self):
         self.s.training = True
+        self.touch((6, 4.5))
         self.touch((5, 41), click=True)
         self.touch((5, 41), duration=0.6)
         self.touch("c", click=True)

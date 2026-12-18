@@ -9,7 +9,7 @@ from layout import PROFILE
 
 BASE = (",", "space", ".")
 CUTS = (20, 100)
-TOP = ("1", "2", "3", "back")
+TOP = ("escape", "1", "2", "3", "back")
 ALT_ROWS = tuple(PROFILE["symbols"])
 ALT = dict(zip("".join(ROWS), "".join(ALT_ROWS), strict=True))
 HOLD_SPACE = 0.32
@@ -34,7 +34,7 @@ def zone(point):
     # The 117 × 72 sensor sits 1.5 mm inside each paper edge.
     x, y = (v + 1.5 for v in point)
     if y <= 9:
-        return TOP[bisect_right((34, 68, 102), x)]
+        return TOP[bisect_right((12, 34, 68, 102), x)]
     if y >= 66:
         return BASE[bisect_right(CUTS, x)]
     # The original corners end at the Z and M dividers.
@@ -119,8 +119,6 @@ class Stroke:
     def tap(self, t):
         if self.drag:
             return None
-        if self.key == "tab" and self.moved < 3 and t - self.started >= HOLD_LETTER:
-            return "escape"
         if self.key == "shift" and t - self.started >= 0.5:
             return "caps"
         return self.key

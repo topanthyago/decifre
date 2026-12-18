@@ -258,6 +258,8 @@ class Surface:
                 symbol=stroke.secondary(t),
             )
             return
+        elif key == "tab" and self.keyboard.alternatives and not self.training:
+            label = tr("Next suggestion", "Próxima sugestão")
         elif key:
             label = (
                 tr("Correction", "Correção")
@@ -277,7 +279,6 @@ class Surface:
                 "back": HOLD_BACK,
                 "space": HOLD_SPACE,
                 "shift": 0.5,
-                "tab": HOLD_LETTER,
                 None: HOLD_LETTER,
             }.get(self.stroke.key)
             self.deadline = time.monotonic() + delay if delay else 0
@@ -311,10 +312,10 @@ class Surface:
             self.deadline = 0
             if self.stroke.key == "tab":
                 self.view.show(
-                    "key", [xy], tr("Click", "Clique"), symbol=LABEL["escape"]
+                    "key", [xy], tr("App Tab", "Tab do app"), symbol=LABEL["tab"]
                 )
                 if not self.training:
-                    self.keyboard.edit("escape")
+                    self.keyboard.edit("app_tab")
             elif self.stroke.key == "space":
                 self.view.show("key", [xy], tr("Correction", "Correção"), symbol="2")
                 if not self.training and len(self.keyboard.alternatives) >= 2:

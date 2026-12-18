@@ -26,7 +26,8 @@ These controls follow the [default QWERTY layout](../layouts/README.md).
 | Letter | Type it | Click physically or hold for 550 ms and release for the symbol |
 | Bottom center | Space | Click for suggestion 2. If unavailable, nothing changes |
 | Anywhere on bottom strip | Comma, Space or period | Drag 4 mm per character or 6 mm per line. Turn upward without lifting, even beyond the strip |
-| Left of A (⇥) | Tab | For Esc, click physically or hold for 550 ms and release |
+| Top left (first 12 × 9 mm) | Esc | Sends Escape to the focused app |
+| Left of A (⇥) | Apply the next visible suggestion, cycling back to the original. With no suggestions, send Tab | Physically click to send Tab directly for app autocomplete or navigation |
 | Right of L | Shift+Enter | The app interprets the shortcut |
 | Beside Z and M | Shift for one initial, Enter | Hold Shift for 500 ms to lock Caps. Tap to unlock |
 | Top right ⌫ | Delete one character | Hold lightly for 450 ms to repeat every 100 ms. Click physically for one Ctrl+Backspace to delete the previous word |
@@ -73,7 +74,7 @@ The bar reads temporary state from `$XDG_RUNTIME_DIR/decifre-barra.json`. With p
 
 Open [molde.html](../molde.html) offline on the reference 29″ LG ultrawide at 2560 × 1080. Turn off the pad with **Ctrl + Copilot**. Mark its width and height on thin paper. Compare both marks to the black outline and adjust both axes before **Tracing mode**. Trace lightly without pressing on the display. Cut away from the screen. Press **Copilot** to resume, then once more if it says Pointer. Check sensitivity through the paper on your device.
 
-Already attached the paper? Choose **Additions with measurements only**. Existing letters and dividers stay put. Each strip is 9 mm high. Measure from the left edge at 34, 68 and 102 mm on top and 20 and 100 mm below. Side shortcuts extend 10 mm inward from 31 to 50.7 mm below the top.
+Already attached the paper? Choose **Additions with measurements only**. Existing letters and dividers stay put. Each strip is 9 mm high. Measure from the left edge at 12, 34, 68 and 102 mm on top and 20 and 100 mm below. Side shortcuts extend 10 mm inward from 31 to 50.7 mm below the top.
 
 The [Venture 16 AI A2HMTG measurement](https://www.notebookcheck.net/MSI-Venture-16-AI-A2HMTG-laptop-review-Basic-budget-business.1240255.0.html) is 120 × 75 mm. The ELAN 04F3:3282 reports a 117 × 72 mm active area. Sensor centering and corner radius are estimates. When changing geometry, compare the SVG to `Frames.feed`, `KEYS`, `nearest` and `edicao.zone`.
 

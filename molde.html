@@ -186,12 +186,12 @@ a {color:var(--blue)}
               <g id="letters"></g>
               </g>
               <g id="extras">
-                <path id="cuts" d="M0 9H120 M34 0V9 M68 0V9 M102 0V9 M0 66H120 M20 66V75 M100 66V75 M0 31H10V50.748 M120 31H110V50.748"
+                <path id="cuts" d="M0 9H120 M12 0V9 M34 0V9 M68 0V9 M102 0V9 M0 66H120 M20 66V75 M100 66V75 M0 31H10V50.748 M120 31H110V50.748"
                       fill="none" stroke="currentColor" stroke-width=".55"/>
+                <text x="6" y="4.5">Esc</text>
                 <text x="17" y="4.5">1</text><text x="51" y="4.5">2</text><text x="85" y="4.5">3</text>
                 <text x="111" y="4.5" class="mark">⌫</text>
                 <text x="5" y="40.9" class="mark">⇥</text>
-                <text x="5" y="46.5">Esc</text>
                 <text x="115" y="40.9">⇧↵</text>
                 <text x="11.16" y="58.4" class="mark">⇧ ⇪</text>
                 <text x="108.84" y="58.4" class="mark">↵</text>
@@ -222,7 +222,7 @@ a {color:var(--blue)}
                 <text x="24" y="70.5">A</text><text x="96" y="70.5">B</text>
               </g>
               <g class="guide" aria-label="Measurements in millimeters">
-                <text x="34" y="13">34</text><text x="68" y="13">68</text><text x="102" y="13">102</text>
+                <text x="12" y="13">12</text><text x="34" y="13">34</text><text x="68" y="13">68</text><text x="102" y="13">102</text>
                 <text x="10" y="28.5">10</text><text x="110" y="28.5">110</text>
                 <text x="-6" y="31">31</text><text x="-6" y="50.75">50.7</text>
                 <path d="M0 50.748H10 M110 50.748H120" stroke="#45566c" stroke-width=".32"/>
@@ -329,12 +329,12 @@ a {color:var(--blue)}
     <p>Measure horizontally from the left edge and vertically from the top. Mark each symbol just below its letter.</p>
     <div class="measureGrid">
       <div><h3>Top · 0 to 9 mm</h3>
-        <p>Divide at <strong>34, 68 and 102 mm</strong>. Write 1, 2, 3 and ⌫ (Backspace) at 17, 51, 85 and 111 mm from the left.</p>
+        <p>Divide at <strong>12, 34, 68 and 102 mm</strong>. Write Esc, 1, 2, 3 and ⌫ (Backspace) at 6, 17, 51, 85 and 111 mm from the left.</p>
         <p>Three suggestions appear just above the laptop bar for up to 18 seconds. Tap a number after typing to pick one.</p>
         <p><strong>⌫</strong> Tap to delete a character, hold lightly to keep deleting or physically click to delete the previous word.</p></div>
       <div><h3>Sides · 31 to 50.7 mm</h3>
         <p>Leave <strong>10 mm on each side</strong>. Mark ⇥ (Tab) to the left of A and ⇧↵ (Shift + Enter) to the right of L.</p>
-        <p>Write Esc below ⇥ at 5 mm from the left and 46.5 mm from the top. Tap for Tab. Click physically or hold for 0.55 s and release for Esc.</p>
+        <p>Tap ⇥ to apply the next suggestion. With no suggestions, or on a physical click, the app receives Tab for autocomplete or navigation.</p>
         <p>In the old spaces, 58.4 mm from the top, mark ⇧ ⇪ (Shift and Caps) at 11.2 mm and ↵ (Enter) at 108.8 mm from the left.</p></div>
       <div><h3>Bottom · 66 to 75 mm</h3>
         <p>Divide at <strong>20 and 100 mm</strong>. Mark comma, Space and period. Drag anywhere along this strip, 4 mm per character or 6 mm per line.</p>
@@ -430,15 +430,15 @@ if (pt) {
     "Measure horizontally from the left edge and vertically from the top. Mark each symbol just below its letter.": "Meça na horizontal a partir da borda esquerda e na vertical a partir do topo. Marque os símbolos logo abaixo de cada letra.",
     "Top · 0 to 9 mm": "Topo · de 0 a 9 mm",
     "Divide at": "Divida em",
-    "34, 68 and 102 mm": "34, 68 e 102 mm",
-    ". Write 1, 2, 3 and ⌫ (Backspace) at 17, 51, 85 and 111 mm from the left.": ". Escreva 1, 2, 3 e ⌫ (apagar) a 17, 51, 85 e 111 mm da esquerda.",
+    "12, 34, 68 and 102 mm": "12, 34, 68 e 102 mm",
+    ". Write Esc, 1, 2, 3 and ⌫ (Backspace) at 6, 17, 51, 85 and 111 mm from the left.": ". Escreva Esc, 1, 2, 3 e ⌫ (apagar) a 6, 17, 51, 85 e 111 mm da esquerda.",
     "Three suggestions appear just above the laptop bar for up to 18 seconds. Tap a number after typing to pick one.": "As três alternativas aparecem por até 18 s logo acima da barra inferior do notebook. Toque no número correspondente logo após escrever.",
     "Tap to delete a character, hold lightly to keep deleting or physically click to delete the previous word.": "Toque para apagar um caractere, segure sem clicar para apagar continuamente ou clique fisicamente para apagar a palavra anterior.",
     "Sides · 31 to 50.7 mm": "Laterais · de 31 a 50,7 mm",
     "Leave": "Reserve",
     "10 mm on each side": "10 mm de cada lado",
     ". Mark ⇥ (Tab) to the left of A and ⇧↵ (Shift + Enter) to the right of L.": ". À esquerda do A, marque ⇥ (Tab). À direita do L, marque ⇧↵ (Shift + Enter).",
-    "Write Esc below ⇥ at 5 mm from the left and 46.5 mm from the top. Tap for Tab. Click physically or hold for 0.55 s and release for Esc.": "Marque Esc abaixo de ⇥, a 5 mm da esquerda e 46,5 mm do topo. Toque para Tab. Para Esc, clique fisicamente ou segure por 0,55 s e solte.",
+    "Tap ⇥ to apply the next suggestion. With no suggestions, or on a physical click, the app receives Tab for autocomplete or navigation.": "Toque em ⇥ para aplicar a próxima sugestão. Sem sugestões ou com um clique físico, o aplicativo recebe Tab para autocompletar ou navegar.",
     "In the old spaces, 58.4 mm from the top, mark ⇧ ⇪ (Shift and Caps) at 11.2 mm and ↵ (Enter) at 108.8 mm from the left.": "Nos espaços antigos, a 58,4 mm do topo, marque ⇧ ⇪ (Shift e Caps) a 11,2 mm e ↵ (Enter) a 108,8 mm da esquerda.",
     "Bottom · 66 to 75 mm": "Base · de 66 a 75 mm",
     "20 and 100 mm": "20 e 100 mm",

@@ -119,37 +119,30 @@ ShellRoot {
                     required property int index
                     required property string modelData
                     x: index === 0 ? 0 : 393; y: 97; width: 37; height: 40; radius: 7
-                    property bool escapeActive: index === 0 && root.activeKey === "Esc"
-                    property bool selected: root.activeKey === modelData || escapeActive
-                    color: selected ? root.accent : "#293448"
-                    Text { anchors.centerIn: parent; anchors.verticalCenterOffset: parent.index === 0 ? -7 : 0
-                        text: parent.modelData
-                        color: parent.selected ? "#0b2430" : "#ecf2fa"
+                    color: root.activeKey === modelData ? root.accent : "#293448"
+                    Text { anchors.centerIn: parent; text: parent.modelData
+                        color: root.activeKey === text ? "#0b2430" : "#ecf2fa"
                         font { family: "DejaVu Sans"; pixelSize: 15; weight: Font.DemiBold }
-                    }
-                    Text { anchors.centerIn: parent; anchors.verticalCenterOffset: 9
-                        visible: parent.index === 0
-                        text: "Esc"
-                        color: parent.selected ? "#0b2430" : "#b7cce6"
-                        font { family: "DejaVu Sans"; pixelSize: 11; bold: parent.escapeActive }
                     }
                 }
             }
             Repeater {
-                model: 4
+                model: ["Esc", "1", "2", "3", "⌫"]
                 delegate: Rectangle {
                     required property int index
-                    property bool selected: root.info.kind === "key" && root.activeKey === (index === 3 ? "⌫" : String(index + 1))
-                    property string word: root.info.choices?.[index] ?? ""
-                    x: index === 0 ? 0 : (index * 34 - 1.5) * 430 / 117 + 2
-                    width: (index === 3 ? 430 : ((index + 1) * 34 - 1.5) * 430 / 117 - 2) - x
+                    required property string modelData
+                    property var stops: [1.5, 12, 34, 68, 102, 118.5]
+                    property bool selected: root.info.kind === "key" && root.activeKey === modelData
+                    property string word: index > 0 && index < 4 ? (root.info.choices?.[index - 1] ?? "") : ""
+                    x: (stops[index] - 1.5) * 430 / 117 + (index === 0 ? 0 : 2)
+                    width: (stops[index + 1] - 1.5) * 430 / 117 - (index === 4 ? 0 : 2) - x
                     height: 23; radius: 6
                     color: selected ? root.accent : "#233344"
                     Text {
                         anchors.centerIn: parent
                         width: parent.width - 10
                         horizontalAlignment: Text.AlignHCenter
-                        text: parent.index === 3 ? "⌫" : (parent.index + 1) + (parent.word ? "   " + parent.word : "")
+                        text: parent.modelData + (parent.word ? "   " + parent.word : "")
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
                         color: parent.selected ? "#0b2430" : parent.word ? root.accent : "#a4b6cc"

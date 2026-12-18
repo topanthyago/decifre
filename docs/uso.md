@@ -29,7 +29,8 @@ Toque de leve para digitar uma letra ou deslize por O → L → A e levante para
 | Letras | Letra | Clique físico ou segure por 550 ms e solte para inserir o símbolo |
 | Centro da base | Espaço | Clique físico seleciona a 2ª alternativa disponível. Se não houver, não edita |
 | Em toda a base | Vírgula, espaço e ponto | Arraste 4 mm por caractere ou 6 mm por linha. Vire sem soltar para mudar de eixo, inclusive acima da faixa |
-| À esquerda do A (⇥) | Tab | Para Esc, clique fisicamente ou segure por 550 ms e solte |
+| Canto superior esquerdo (12 × 9 mm) | Esc | Envia Escape ao aplicativo em foco |
+| À esquerda do A (⇥) | Aplica a próxima sugestão visível e volta à original após a última. Sem sugestões, envia Tab | Clique físico envia Tab diretamente ao aplicativo para autocompletar ou navegar |
 | À direita do L | Shift+Enter | O aplicativo decide como interpretar o atalho |
 | Antigos espaços, junto de Z e M | Shift para a próxima inicial e Enter | Segure Shift por 500 ms para Caps. Toque nele para cancelar |
 | ⌫ no canto superior direito | Apaga um caractere | Segure sem clicar por 450 ms para apagar continuamente, com intervalo de 100 ms. O clique físico envia Ctrl+Backspace uma vez para apagar a palavra anterior |
@@ -74,7 +75,7 @@ A barra lê o estado do modo em `$XDG_RUNTIME_DIR/decifre-barra.json` na memóri
 
 ## Molde em papel
 
-Com o papel já colado, escolha **Só acréscimos com medidas**. As letras e divisões originais permanecem nas mesmas coordenadas. As duas faixas têm 9 mm de altura. Os cortes superiores ficam a 34, 68 e 102 mm da esquerda e os inferiores a 20 e 100 mm. Os atalhos laterais ocupam 10 mm de cada lado, de 31 a 50,7 mm do topo.
+Com o papel já colado, escolha **Só acréscimos com medidas**. As letras e divisões originais permanecem nas mesmas coordenadas. As duas faixas têm 9 mm de altura. Os cortes superiores ficam a 12, 34, 68 e 102 mm da esquerda e os inferiores a 20 e 100 mm. Os atalhos laterais ocupam 10 mm de cada lado, de 31 a 50,7 mm do topo.
 
 Abra [molde.html](../molde.html) no ultrawide LG de 29″ em 2560 × 1080. O arquivo funciona offline. Desligue o touchpad com **Ctrl + Copilot** e use o canto de uma folha fina para marcar a largura e a altura do touchpad. Compare as marcas com o contorno preto na tela e ajuste os dois eixos antes de abrir o **Modo de cópia**. Trace sem pressionar o painel, recorte longe da tela e retome com **Copilot**. Se aparecer “Ponteiro”, pressione **Copilot** outra vez para escrever. A sensibilidade através do papel precisa ser testada no aparelho.
 

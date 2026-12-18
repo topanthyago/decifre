@@ -140,6 +140,15 @@ class Keyboard:
             return
         if self.owner != self.target or time.monotonic() >= self.expires:
             self.forget()
+        if key == "tab" and self.alternatives:
+            # Rotate the displayed choices without extending the original timeout.
+            replacement = self.alternatives[0]
+            send_keys("BackSpace", len(self.previous), self.target, replacement)
+            self.alternatives = [*self.alternatives[1:], self.previous]
+            self.previous = replacement
+            self.ticket = str(time.monotonic_ns())
+            self.context_until = min(self.expires, time.monotonic() + 5)
+            return
         previous, choices = (
             self.previous if time.monotonic() < self.context_until else "",
             self.alternatives,
@@ -158,13 +167,14 @@ class Keyboard:
                     self.previous = replacement
                     self.owner = self.target
                     self.expires = self.context_until = time.monotonic() + 5
-        elif key in ("back", "word", "enter", "newline", "tab", "escape"):
+        elif key in ("back", "word", "enter", "newline", "tab", "app_tab", "escape"):
             name = {
                 "back": "BackSpace",
                 "word": "Ctrl+BackSpace",
                 "enter": "Return",
                 "newline": "Shift+Return",
                 "tab": "Tab",
+                "app_tab": "Tab",
                 "escape": "Escape",
             }[key]
             send_keys(name, 1, self.target)

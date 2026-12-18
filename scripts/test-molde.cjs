@@ -52,6 +52,12 @@ async function check(page) {
     assert.equal(svg.includes('id="original"'),!only);
     assert.equal(svg.includes('id="extras"'),!dj);
     assert.equal(svg.includes('>Esc</text>'), !dj);
+    if (!dj) {
+      const pos = await page.locator('#extras text').filter({hasText:/^Esc$/}).evaluate(node =>
+        [node.getAttribute('x'),node.getAttribute('y')]);
+      assert.deepEqual(pos, ['6','4.5']);
+      assert((await page.locator('#cuts').getAttribute('d')).includes('M12 0V9'));
+    }
     assert(!svg.includes('<script'));
     if (exporting) fs.writeFileSync(file('svg/'+name+'.svg'), svg+'\n');
     await page.locator('#copy').click();
