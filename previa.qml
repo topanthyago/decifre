@@ -76,7 +76,7 @@ ShellRoot {
             id: board
             x: 14; y: 47; width: 430; height: 234; opacity: root.writing ? 1 : .45
             Repeater {
-                model: root.info.kind === "symbols" ? root.info.altRows : ["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"]
+                model: root.info.kind === "symbols" ? root.info.altRows : (root.info.rows ?? [])
                 delegate: Item {
                     id: line
                     required property string modelData

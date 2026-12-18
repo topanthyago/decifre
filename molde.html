@@ -119,6 +119,21 @@ a {color:var(--blue)}
 .copy .field {background:white;height:100dvh;min-height:0}
 .copy #pad {color:black}
 .copy #return {display:flex;position:fixed;right:24px;top:20px;padding:10px 14px;color:var(--sub);background:#f3f6fa;font-size:14px}
+.designer {padding:18px 24px;margin:20px 0 0;max-width:none}
+.designer summary {font-weight:670;font-size:17px;color:var(--blue);width:100%}
+#profileName {float:right;font-size:14px;color:var(--sub);font-weight:500;overflow-wrap:anywhere}
+.editGrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:20px;margin:18px 0}
+.editGrid fieldset {margin:0;padding:0;border:0;min-width:0}
+.editGrid legend {color:var(--ink);font-weight:650;font-size:15px;margin-bottom:8px}
+.editGrid input {width:100%;font:600 16px/1.3 monospace;letter-spacing:.22em;padding:8px 12px;
+  color:var(--ink);border-radius:8px;background:#f8fafc;border:1px solid var(--line);margin:2px 0 5px;cursor:text}
+.editGrid #pName {font:inherit;letter-spacing:normal}
+.editGrid small,.editGrid label {display:block;font-size:13px}
+.editButtons {display:flex;flex-wrap:wrap;gap:10px}
+.editButtons button {border:1px solid var(--line);height:40px;padding:0 16px}
+#feedback {font-weight:600;color:#036750}
+#feedback.error {color:#a52718}
+@media(max-width:680px){#profileName{display:block;float:none}}
 @media print {
   @page {size:A4;margin:15mm}
   body,main,.work,.preview,.field,#stage {display:block!important;border:0!important;box-shadow:none!important;
@@ -158,7 +173,7 @@ a {color:var(--blue)}
           <div id="paper">
             <div class="dim width"><span>120 mm</span></div>
             <div class="dim height"><span>75 mm</span></div>
-            <svg id="pad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 75" preserveAspectRatio="none" role="img" aria-label="QWERTY com três correções no topo e faixa de edição na base">
+            <svg id="pad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 75" preserveAspectRatio="none" role="img" aria-label="Teclado com três correções no topo e faixa de edição na base">
               <defs>
                 <mask id="fade">
                   <rect width="120" height="75" fill="#484848"/>
@@ -259,12 +274,45 @@ a {color:var(--blue)}
       </div>
     </aside>
   </div>
+  <details class="panel designer" id="designer">
+    <summary>Personalizar layout <span id="profileName"></span></summary>
+    <p>Abra um modelo JSON ou edite as linhas. A prévia muda assim que o conjunto fica válido. A edição acontece só neste navegador.</p>
+    <div class="editGrid">
+      <fieldset><legend>Letras</legend>
+        <input id="r0" aria-label="Letras da primeira linha" spellcheck="false">
+        <input id="r1" aria-label="Letras da segunda linha" spellcheck="false">
+        <input id="r2" aria-label="Letras da terceira linha" spellcheck="false">
+        <small>Use a–z uma vez cada. As linhas têm 10, 9 e 7 posições.</small>
+      </fieldset>
+      <fieldset><legend>Funções secundárias</legend>
+        <input id="s0" aria-label="Símbolos da primeira linha" spellcheck="false">
+        <input id="s1" aria-label="Símbolos da segunda linha" spellcheck="false">
+        <input id="s2" aria-label="Símbolos da terceira linha" spellcheck="false">
+        <small>Um caractere ASCII visível por tecla. Evite espaços.</small>
+      </fieldset>
+      <fieldset><legend>Perfil e controladora</legend>
+        <label for="pName">Nome do layout</label>
+        <input id="pName" maxlength="60">
+        <label for="bank">Faixa DJ</label>
+        <input id="bank" spellcheck="false">
+        <small>1–8 para os pads, S para Sync e L para Loop.</small>
+      </fieldset>
+    </div>
+    <div class="editButtons">
+      <button id="openProfile">Abrir JSON</button><input id="inputFile" hidden type="file" accept=".json,application/json">
+      <button id="restoreProfile">Restaurar QWERTY</button>
+      <button id="svgExport">Baixar SVG da camada</button>
+      <button id="saveProfile" class="primary">Baixar layout JSON</button>
+    </div>
+    <p id="feedback" role="status"></p>
+    <p>O SVG sai em 120 × 75 mm. Para aplicar o JSON no Linux, consulte o <a href="layouts/README.md">guia de layouts</a>.</p>
+  </details>
   <section class="panel measures djInfo">
     <h2>Controladora DJ · 120 × 75 mm</h2>
     <p>Meça a partir do canto superior esquerdo. Selecione o deck na faixa dos 9 mm do topo. Use as divisões existentes em 34, 68 e 102 mm. O ⌫ vira o seletor do deck 4.</p>
     <div class="measureGrid">
       <div><h3>Oito hotcues · 9 a 24 mm</h3>
-        <p>Q W E R acionam 1–4 e U I O P acionam 5–8. T sincroniza e Y alterna o loop de 4 batidas. Divida em <strong>17, 28, 39, 49, 60, 71, 81, 92 e 103 mm</strong>.</p>
+        <p><span id="bankGuide"></span>. O loop tem quatro batidas. Divida em <strong>17, 28, 39, 49, 60, 71, 81, 92 e 103 mm</strong>.</p>
         <p>Toque mais acima para enviar mais intensidade. Deslize para modular ou clique com um único dedo para chegar ao máximo.</p></div>
       <div><h3>Deck principal · 24 a 66 mm</h3>
         <p>Vinil com <strong>raio de 18,5 mm</strong>. Marque o centro a 35 mm da esquerda e a 45 mm do topo. Gire em volta desse ponto.</p>
@@ -290,9 +338,9 @@ a {color:var(--blue)}
         <p>Para subir, vire para cima sem soltar. O gesto continua fora da faixa.</p></div>
       <div><h3>Números e símbolos</h3>
         <p>Alinhe cada símbolo à sua letra. Os centros ficam a <strong>21,4, 43,5 e 63,6 mm</strong> do topo, respectivamente.</p>
-        <p>Q W E R T Y U I O P → <strong>1 2 3 4 5 6 7 8 9 0</strong><br>A S D F G H J K L → <strong>@ # $ % &amp; * − + =</strong><br>Z X C V B N M → <strong>! ? / : ; ( )</strong></p></div>
+        <div id="symbolGuide"></div></div>
       <div><h3>Com uma mão</h3>
-        <p><strong>Clique fisicamente</strong> na letra ou segure por <strong>0,55 s</strong> e solte. X dá “?” e C dá “/”. Um toque leve escreve a letra.</p>
+        <p><strong>Clique fisicamente</strong> na letra ou segure por <strong>0,55 s</strong> e solte. <span id="example"></span> Um toque leve escreve a letra.</p>
         <p>Toque em ⇧ para uma inicial maiúscula. Segure por meio segundo para fixar Caps. Toque de novo para desligar.</p></div>
       <div><h3>Com dois dedos</h3>
         <p>Segure o centro da base por <strong>0,32 s</strong>. Quando aparecer “123” na barra, toque nas letras com outro dedo. Solte o espaço para voltar.</p>
@@ -317,19 +365,117 @@ const el = id => document.getElementById(id);
 // Inversão de Frames.feed (touchpad.py), em milímetros sobre o recorte.
 const X = x => 1.5 + 117 * (.04 + .92 * x / 10);
 const Y = y => 1.5 + 72 * (.04 + .92 * y / 3);
-for (const [j,row] of ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].entries()) {
-  [...row].forEach((letter,i) => {
+for (const [j,count] of [10,9,7].entries()) {
+  for (let i=0;i<count;i++) {
     const label = document.createElementNS('http://www.w3.org/2000/svg','text');
-    label.setAttribute('x', X(i + (11-row.length)/2));
+    label.setAttribute('x', X(i + (11-count)/2));
     label.setAttribute('y', Y(j+.5));
-    label.textContent = letter;
     el('letters').append(label);
     const secondary = label.cloneNode();
     secondary.setAttribute('y', [21.4,43.5,63.6][j]);
-    secondary.textContent = ['1234567890','@#$%&*-+=','!?/:;()'][j][i];
     el('symbols').append(secondary);
-  });
+  }
 }
+const standard = {"nome":"QWERTY · Português","letras":["qwertyuiop","asdfghjkl","zxcvbnm"],"simbolos":["1234567890","@#$%&*-+=","!?/:;()"],"dj":"1234SL5678"};
+let profile;
+function validate(p) {
+  if (!p || Object.keys(p).sort().join('|') !== 'dj|letras|nome|simbolos')
+    throw Error('Use apenas nome, letras, simbolos e dj.');
+  if (typeof p.nome !== 'string' || !p.nome.trim() || [...p.nome].length>60 || /[\p{C}\p{Zl}\p{Zp}]|[^\S ]/u.test(p.nome))
+    throw Error('Escolha um nome legível de até 60 caracteres.');
+  for (const field of ['letras','simbolos']) {
+    if (!Array.isArray(p[field]) || p[field].length!==3 || !p[field].every((s,i) =>
+      typeof s==='string' && s.length===[10,9,7][i] && !/[^!-~]/.test(s)))
+      throw Error('Confira '+field+' nas três linhas. São 10, 9 e 7 caracteres ASCII sem espaços.');
+  }
+  if ([...p.letras.join('')].sort().join('')!=='abcdefghijklmnopqrstuvwxyz')
+    throw Error('Cada letra de a até z deve aparecer uma única vez em minúsculas.');
+  if (typeof p.dj!=='string' || [...p.dj].sort().join('')!=='12345678LS')
+    throw Error('A faixa DJ precisa de 1 a 8, S e L uma vez cada.');
+}
+function report(message, invalid=false) {
+  el('feedback').textContent=message;
+  el('feedback').classList.toggle('error',invalid);
+  el('saveProfile').disabled=el('svgExport').disabled=invalid;
+}
+const padName = c => c==='S' ? 'SYNC' : c==='L' ? '4 ↻' : c;
+function draw(p) {
+  validate(p);
+  profile=p;
+  el('profileName').textContent=p.nome;
+  const keys=p.letras.join('').toUpperCase(), symbols=p.simbolos.join('');
+  [...el('letters').children].forEach((node,i)=>node.textContent=keys[i]);
+  [...el('symbols').children].forEach((node,i)=>node.textContent=symbols[i]);
+  document.querySelectorAll('#djLayer text[y="20.5"]').forEach((node,i)=>{
+    node.textContent=padName(p.dj[i]);
+    node.classList.toggle('small','SL'.includes(p.dj[i]));
+  });
+  el('bankGuide').textContent=[...p.dj].map((c,i)=>keys[i]+' · '+padName(c)).join('   /   ');
+  el('symbolGuide').replaceChildren();
+  p.letras.forEach((r,i)=>{
+    const line=document.createElement('div');
+    line.textContent=[...r.toUpperCase()].join(' ')+' → '+[...p.simbolos[i]].join(' ');
+    el('symbolGuide').append(line);
+  });
+  el('example').textContent=keys[20]+' dá “'+symbols[20]+'” e '+keys[21]+' dá “'+symbols[21]+'”.';
+}
+function loadProfile(p) {
+  draw(p);
+  el('pName').value=p.nome;
+  el('bank').value=p.dj;
+  for(let i=0;i<3;i++) {
+    el('r'+i).value=p.letras[i];
+    el('s'+i).value=p.simbolos[i];
+  }
+  report('Layout pronto para exportar.');
+}
+function update() {
+  try {
+    draw({nome:el('pName').value,letras:[0,1,2].map(i=>el('r'+i).value),
+      simbolos:[0,1,2].map(i=>el('s'+i).value),dj:el('bank').value});
+    report('Layout pronto para exportar.');
+  } catch(err) {report(err.message+' A prévia mantém o último layout válido.',true)}
+}
+document.querySelectorAll('.editGrid input').forEach(input=>input.oninput=update);
+el('openProfile').onclick=()=>el('inputFile').click();
+el('inputFile').onchange=async event=>{
+  const file=event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size>16384) throw Error('O arquivo deve ter até 16 KiB.');
+    loadProfile(JSON.parse(await file.text()));
+  } catch(err) {report('Não foi possível carregar o layout. '+err.message,true)}
+  event.target.value='';
+};
+el('restoreProfile').onclick=()=>loadProfile(standard);
+function download(name,content,type) {
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const link=document.createElement('a');
+  link.href=url; link.download=name; link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+el('saveProfile').onclick=()=>download('decifre.json',JSON.stringify(profile,null,2)+'\n','application/json');
+function exportSVG() {
+  const source=el('pad'), svg=source.cloneNode(true);
+  svg.setAttribute('width','120mm'); svg.setAttribute('height','75mm');
+  // Materializa os estilos locais para que o SVG funcione sem HTML e sem JavaScript.
+  const originals=[source,...source.querySelectorAll('*')];
+  [svg,...svg.querySelectorAll('*')].forEach((node,i)=>{
+    const style=getComputedStyle(originals[i]);
+    for (const k of ['color','fill','stroke','stroke-width','opacity','font-size','font-weight',
+      'font-family','text-anchor','dominant-baseline','paint-order','stroke-linejoin']) {
+      node.setAttribute(k,style.getPropertyValue(k));
+    }
+    if (style.display==='none') node.remove();
+  });
+  svg.querySelector('.guide')?.remove();
+  const paper=document.createElementNS(svg.namespaceURI,'rect');
+  paper.setAttribute('width','120'); paper.setAttribute('height','75');
+  paper.setAttribute('fill','white'); paper.setAttribute('rx','1.5'); svg.prepend(paper);
+  return new XMLSerializer().serializeToString(svg).replace(/^[ \t]+$/gm,'');
+}
+el('svgExport').onclick=()=>download(el('dj').checked?'decifre-dj.svg':'decifre-teclado.svg',exportSVG(),'image/svg+xml');
+loadProfile(standard);
 // Mediatrizes para a distância dx² + (1,55 dy)² de gestos.nearest.
 // As coordenadas ficam constantes nos 4% externos de cada eixo.
 const weight = 1.55 ** 2;
@@ -357,7 +503,7 @@ el('dj').onchange = () => {
   const dj = el('dj').checked;
   document.body.classList.toggle('dj', dj);
   el('pad').classList.toggle('dj', dj);
-  el('pad').setAttribute('aria-label',dj ? 'Controladora DJ com quatro decks' : 'QWERTY com três correções no topo e faixa de edição na base');
+  el('pad').setAttribute('aria-label',dj ? 'Controladora DJ com quatro decks' : 'Teclado com três correções no topo e faixa de edição na base');
 };
 el('only').onchange = () => {
   el('pad').classList.toggle('only',el('only').checked);

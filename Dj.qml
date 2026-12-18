@@ -66,7 +66,7 @@ Rectangle {
         }
     }
     Repeater {
-        model: ["pad1","pad2","pad3","pad4","sync","loop","pad5","pad6","pad7","pad8"]
+        model: panel.stateDJ.bank ?? []
         delegate: Rectangle {
             required property int index
             required property string modelData
@@ -82,9 +82,9 @@ Rectangle {
                 height: width; radius: width/2; color: panel.accent
             }
             Label {
-                text: parent.index===4 ? "SYNC" : parent.index===5 ? "4 ↻" : parent.modelData.slice(3)
+                text: parent.modelData==="sync" ? "SYNC" : parent.modelData==="loop" ? "4 ↻" : parent.modelData.slice(3)
                 color: panel.active(parent.code) ? "#122531" : panel.accent
-                font.pixelSize: parent.index===4 ? 11 : 15
+                font.pixelSize: parent.modelData==="sync" ? 11 : 15
             }
         }
     }

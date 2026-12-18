@@ -6,6 +6,10 @@ from dataclasses import dataclass
 
 import rtmidi
 
+from layout import PROFILE
+
+BANK = tuple({"S": "sync", "L": "loop"}.get(c, "pad" + c) for c in PROFILE["dj"])
+
 PORT = "Decifre DJ"
 NOTES = {
     **{f"pad{i + 1}": 36 + i for i in range(8)},
@@ -58,18 +62,7 @@ def zone(x, y, deck):
         return min(3, int(x // 34)), "select"
     if y < 24:
         cuts = (17, 28, 39, 49, 60, 71, 81, 92, 103)
-        return deck, (
-            "pad1",
-            "pad2",
-            "pad3",
-            "pad4",
-            "sync",
-            "loop",
-            "pad5",
-            "pad6",
-            "pad7",
-            "pad8",
-        )[sum(x >= edge for edge in cuts)]
+        return deck, BANK[sum(x >= edge for edge in cuts)]
     if y >= 66:
         if 20 <= x < 100:
             return 0, "cross"
@@ -105,6 +98,7 @@ class Controller:
     def state(self):
         return {
             "selected": self.selected,
+            "bank": BANK,
             "values": self.values,
             "rotation": self.rotation,
             "down": [str(t.deck) + t.key for t in self.touches.values()],

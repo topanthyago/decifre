@@ -10,7 +10,7 @@ from pathlib import Path
 from acoes import ACTIONS, DIRECTIONS
 from contatos import keypoint
 from edicao import ALT_ROWS
-from gestos import nearest
+from gestos import ROWS, nearest
 from modos import RUNTIME
 
 BAR = RUNTIME / "decifre-barra.json"
@@ -138,6 +138,7 @@ class Preview:
             "caseMode": self.keyboard.case,
             "choices": choices,
             "altRows": ALT_ROWS,
+            "rows": [row.upper() for row in ROWS],
             "mode": self.mode,
             "training": self.training,
             "near": self.settings["near"],

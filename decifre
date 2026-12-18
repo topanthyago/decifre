@@ -23,11 +23,12 @@ case "${1:-}" in
       systemctl --user restart decifre-teclado.service
     fi
     exit 0 ;;
-  --teste) exec "$python" -m unittest -v ;;
+  --layout) script="$PWD/layout.py"; cd "$start"; shift; exec "$python" "$script" "$@" ;;
+  --teste) export DECIFRE_LAYOUT="$PWD/layouts/qwerty.json"; exec "$python" -m unittest -v ;;
   --dispositivo) exec "$python" touchpad.py ;;
   --medir) exec "$python" benchmark.py ;;
   --editor) exec "$python" decifre.py ;;
   --teclado) exec "$python" teclado.py ;;
   ""|--alternar|--trocar|--estado|--previa|--treino|--gestos|--padrao|--ajuste:*|--escolher:*|--dj|--swipe|--ponteiro|--desligado) exec ./sessao "${1:-}" ;;
-  *) echo 'Uso: ./decifre [--alternar | --trocar | --estado | --previa | --treino | --gestos | --padrao | --ajuste:chave:+ | --dj | --swipe | --ponteiro | --desligado | --editor | --teste | --dispositivo | --medir | --aprender texto.txt]' >&2; exit 2 ;;
+  *) echo 'Uso: ./decifre [--alternar | --trocar | --estado | --previa | --treino | --gestos | --padrao | --ajuste:chave:+ | --dj | --swipe | --ponteiro | --desligado | --editor | --teste | --dispositivo | --medir | --aprender texto.txt | --layout validar/ativar layout.json]' >&2; exit 2 ;;
 esac

@@ -6,9 +6,10 @@ import unicodedata
 import numpy as np
 
 import modelo
+from layout import PROFILE
 from vocabulario import BASE, entries
 
-ROWS = ("qwertyuiop", "asdfghjkl", "zxcvbnm")
+ROWS = tuple(PROFILE["letras"])
 KEYS = {
     ch: (i + (11 - len(row)) / 2, j + 0.5)
     for j, row in enumerate(ROWS)

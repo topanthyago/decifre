@@ -5,11 +5,12 @@ from math import dist, trunc
 
 from contatos import keypoint
 from gestos import ROWS, nearest
+from layout import PROFILE
 
 BASE = (",", "space", ".")
 CUTS = (20, 100)
 TOP = ("1", "2", "3", "back")
-ALT_ROWS = ("1234567890", "@#$%&*-+=", "!?/:;()")
+ALT_ROWS = tuple(PROFILE["simbolos"])
 ALT = dict(zip("".join(ROWS), "".join(ALT_ROWS), strict=True))
 HOLD_SPACE = 0.32
 HOLD_LETTER = 0.55
