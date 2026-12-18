@@ -119,10 +119,19 @@ ShellRoot {
                     required property int index
                     required property string modelData
                     x: index === 0 ? 0 : 393; y: 97; width: 37; height: 40; radius: 7
-                    color: root.activeKey === modelData ? root.accent : "#293448"
-                    Text { anchors.centerIn: parent; text: parent.modelData
-                        color: root.activeKey === text ? "#0b2430" : "#ecf2fa"
+                    property bool escapeActive: index === 0 && root.activeKey === "Esc"
+                    property bool selected: root.activeKey === modelData || escapeActive
+                    color: selected ? root.accent : "#293448"
+                    Text { anchors.centerIn: parent; anchors.verticalCenterOffset: parent.index === 0 ? -7 : 0
+                        text: parent.modelData
+                        color: parent.selected ? "#0b2430" : "#ecf2fa"
                         font { family: "DejaVu Sans"; pixelSize: 15; weight: Font.DemiBold }
+                    }
+                    Text { anchors.centerIn: parent; anchors.verticalCenterOffset: 9
+                        visible: parent.index === 0
+                        text: "Esc"
+                        color: parent.selected ? "#0b2430" : "#b7cce6"
+                        font { family: "DejaVu Sans"; pixelSize: 11; bold: parent.escapeActive }
                     }
                 }
             }

@@ -51,6 +51,7 @@ async function check(page) {
     assert.equal(svg.includes('id="djLayer"'),dj);
     assert.equal(svg.includes('id="original"'),!only);
     assert.equal(svg.includes('id="extras"'),!dj);
+    assert.equal(svg.includes('>Esc</text>'), !dj);
     assert(!svg.includes('<script'));
     if (exporting) fs.writeFileSync(file('svg/'+name+'.svg'), svg+'\n');
     await page.locator('#copy').click();

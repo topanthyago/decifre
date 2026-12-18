@@ -277,6 +277,7 @@ class Surface:
                 "back": HOLD_BACK,
                 "space": HOLD_SPACE,
                 "shift": 0.5,
+                "tab": HOLD_LETTER,
                 None: HOLD_LETTER,
             }.get(self.stroke.key)
             self.deadline = time.monotonic() + delay if delay else 0
@@ -305,10 +306,16 @@ class Surface:
             pressed
             and not self.stroke.drag
             and self.stroke.moved < 4
-            and self.stroke.key in (None, "space")
+            and self.stroke.key in (None, "space", "tab")
         ):
             self.deadline = 0
-            if self.stroke.key == "space":
+            if self.stroke.key == "tab":
+                self.view.show(
+                    "key", [xy], tr("Click", "Clique"), symbol=LABEL["escape"]
+                )
+                if not self.training:
+                    self.keyboard.edit("escape")
+            elif self.stroke.key == "space":
                 self.view.show("key", [xy], tr("Correction", "Correção"), symbol="2")
                 if not self.training and len(self.keyboard.alternatives) >= 2:
                     self.keyboard.edit("2")

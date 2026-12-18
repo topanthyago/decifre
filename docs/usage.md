@@ -26,7 +26,8 @@ These controls follow the [default QWERTY layout](../layouts/README.md).
 | Letter | Type it | Click physically or hold for 550 ms and release for the symbol |
 | Bottom center | Space | Click for suggestion 2. If unavailable, nothing changes |
 | Anywhere on bottom strip | Comma, Space or period | Drag 4 mm per character or 6 mm per line. Turn upward without lifting, even beyond the strip |
-| Left of A, right of L | Tab, Shift+Enter | The app interprets the shortcut |
+| Left of A (⇥) | Tab | For Esc, click physically or hold for 550 ms and release |
+| Right of L | Shift+Enter | The app interprets the shortcut |
 | Beside Z and M | Shift for one initial, Enter | Hold Shift for 500 ms to lock Caps. Tap to unlock |
 | Top right ⌫ | Delete one character | Hold lightly for 450 ms to repeat every 100 ms. Click physically for one Ctrl+Backspace to delete the previous word |
 | Rest of top strip | Pick correction 1, 2 or 3 | Replaces the last Decifre entry |

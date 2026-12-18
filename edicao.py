@@ -16,6 +16,7 @@ HOLD_SPACE = 0.32
 HOLD_LETTER = 0.55
 LABEL = {
     "tab": "⇥",
+    "escape": "Esc",
     "newline": "⇧↵",
     "shift": "⇧",
     "caps": "⇪",
@@ -118,6 +119,8 @@ class Stroke:
     def tap(self, t):
         if self.drag:
             return None
+        if self.key == "tab" and self.moved < 3 and t - self.started >= HOLD_LETTER:
+            return "escape"
         if self.key == "shift" and t - self.started >= 0.5:
             return "caps"
         return self.key

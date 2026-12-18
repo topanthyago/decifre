@@ -29,7 +29,8 @@ Toque de leve para digitar uma letra ou deslize por O → L → A e levante para
 | Letras | Letra | Clique físico ou segure por 550 ms e solte para inserir o símbolo |
 | Centro da base | Espaço | Clique físico seleciona a 2ª alternativa disponível. Se não houver, não edita |
 | Em toda a base | Vírgula, espaço e ponto | Arraste 4 mm por caractere ou 6 mm por linha. Vire sem soltar para mudar de eixo, inclusive acima da faixa |
-| Esquerda do A e direita do L | Tab e Shift+Enter | O aplicativo decide como interpretar essas teclas |
+| À esquerda do A (⇥) | Tab | Para Esc, clique fisicamente ou segure por 550 ms e solte |
+| À direita do L | Shift+Enter | O aplicativo decide como interpretar o atalho |
 | Antigos espaços, junto de Z e M | Shift para a próxima inicial e Enter | Segure Shift por 500 ms para Caps. Toque nele para cancelar |
 | ⌫ no canto superior direito | Apaga um caractere | Segure sem clicar por 450 ms para apagar continuamente, com intervalo de 100 ms. O clique físico envia Ctrl+Backspace uma vez para apagar a palavra anterior |
 | Faixa superior restante | Correções 1, 2 e 3 | A seleção substitui a última entrada do Decifre |

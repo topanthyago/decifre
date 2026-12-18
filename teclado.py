@@ -158,13 +158,14 @@ class Keyboard:
                     self.previous = replacement
                     self.owner = self.target
                     self.expires = self.context_until = time.monotonic() + 5
-        elif key in ("back", "word", "enter", "newline", "tab"):
+        elif key in ("back", "word", "enter", "newline", "tab", "escape"):
             name = {
                 "back": "BackSpace",
                 "word": "Ctrl+BackSpace",
                 "enter": "Return",
                 "newline": "Shift+Return",
                 "tab": "Tab",
+                "escape": "Escape",
             }[key]
             send_keys(name, 1, self.target)
         elif key == "space":

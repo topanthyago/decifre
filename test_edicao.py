@@ -64,6 +64,32 @@ class Editing(unittest.TestCase):
             self.touch((x, 70))
             self.type_text.assert_called_with(text, 41)
 
+    def test_tab_escape_click(self):
+        for i, pressed in enumerate([False, True, True, False]):
+            self.s.feed(0.05 * i, {1: sensor((5, 46.5))}, pressed)
+        self.s.feed(0.8, {}, False)
+        self.send_keys.assert_called_once_with("Escape", 1, 41)
+        self.type_text.assert_not_called()
+
+    def test_tab_escape_hold(self):
+        self.touch((5, 41), duration=0.54)
+        self.send_keys.assert_called_once_with("Tab", 1, 41)
+        self.send_keys.reset_mock()
+        with patch("superficie.time.monotonic", return_value=10) as clock:
+            self.s.feed(0, {1: sensor((5, 41))}, False)
+            clock.return_value = 10.56
+            self.s.tick()
+            self.assertEqual(self.view.show.call_args.kwargs["symbol"], "Esc")
+            self.send_keys.assert_not_called()
+            self.s.feed(0.56, {}, False)
+        self.send_keys.assert_called_once_with("Escape", 1, 41)
+
+    def test_escape_respects_focus(self):
+        self.s.feed(0, {1: sensor((5, 41))}, False)
+        self.focus.return_value = 42
+        self.s.feed(0.7, {}, False)
+        self.send_keys.assert_not_called()
+
     def test_back_hold(self):
         with patch("superficie.time.monotonic", return_value=10) as clock:
             self.s.feed(0, {1: sensor((111, 5))}, False)
@@ -204,6 +230,8 @@ class Editing(unittest.TestCase):
 
     def test_training(self):
         self.s.training = True
+        self.touch((5, 41), click=True)
+        self.touch((5, 41), duration=0.6)
         self.touch("c", click=True)
         self.touch((51, 70), click=True)
         self.touch((60, 70), (40, 70), (40, 20))
