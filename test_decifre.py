@@ -137,9 +137,7 @@ class Window(unittest.TestCase):
                 pad.send(1, BTN_TOUCH, 0)
                 pad.send(0, 0, 0)
                 root.update()
-            self.assertEqual(
-                ui.editor.get("1.0", "end-1c"), "Olá bom dia"
-            )
+            self.assertEqual(ui.editor.get("1.0", "end-1c"), "Olá bom dia")
             ui.editor.event_generate("<Escape>")
             self.assertIsNone(pad.fd)
             ui.editor.event_generate("<F8>")

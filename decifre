@@ -5,11 +5,13 @@ cd "$(dirname "$(realpath "$0")")"
 python=python3
 if [[ -x .runtime/bin/python3 && -x .runtime/bin/xdotool ]]; then
   python=.runtime/bin/python3
+elif [[ -x .venv/bin/python3 ]]; then
+  python=.venv/bin/python3
 elif command -v nix-build >/dev/null; then
   nix-build runtime.nix -o .runtime >/dev/null
   python=.runtime/bin/python3
 fi
-export PATH="$PWD/.runtime/bin:$PATH"
+export PATH="$PWD/.runtime/bin:$PWD/.venv/bin:$PATH"
 case "${1:-}" in
   --aprender)
     shift

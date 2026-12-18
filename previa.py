@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import socket
 import subprocess
 import time
@@ -24,6 +25,7 @@ class Preview:
         self.settings = settings
         self.mode = "desligado"
         self.process = self.peer = None
+        self.qs = shutil.which("qs")
         self.training = self.enabled = False
         self.dj_enabled = True
         self.controller = None
@@ -86,11 +88,13 @@ class Preview:
             if self.mode == "swipe" and not self.training and kind in ("key", "idle")
             else []
         )
-        if (active or choices) and (
-            not self.process or self.process.poll() is not None
+        if (
+            self.qs
+            and (active or choices)
+            and (not self.process or self.process.poll() is not None)
         ):
             self.process = subprocess.Popen(
-                ["qs", "-p", str(QML)],
+                [self.qs, "-p", str(QML)],
                 env={
                     **os.environ,
                     "DECIFRE_BIN": str(QML.with_name("decifre").resolve()),
