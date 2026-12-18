@@ -1,0 +1,33 @@
+name: Testes
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libasound2-dev xvfb xauth shellcheck
+          python -m pip install -r requirements.txt
+      - name: Verificar vocabulário, lançadores e testes com display simulado
+        run: |
+          sha256sum -c dados/SHA256SUMS
+          shellcheck decifre sessao
+          xvfb-run -a ./decifre --teste
+      - name: Testar o editor e os downloads no navegador
+        run: |
+          npm install --ignore-scripts --no-save playwright@1.57.0
+          CHROME="$(command -v google-chrome)" node scripts/test-molde.cjs

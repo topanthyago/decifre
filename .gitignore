@@ -22,3 +22,6 @@ result
 *.log
 .env
 .env.*
+
+# Dependências opcionais de teste do navegador
+node_modules/
