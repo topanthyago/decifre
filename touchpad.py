@@ -121,7 +121,7 @@ class Pad:
 
     def close(self):
         if self.fd is not None:
-            os.close(self.fd)  # O kernel também libera EVIOCGRAB ao fechar.
+            os.close(self.fd)  # Closing also releases EVIOCGRAB.
             self.fd = None
 
 

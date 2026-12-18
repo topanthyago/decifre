@@ -36,7 +36,11 @@ case "${1:-}" in
   --pointer) set -- --ponteiro ;;
   --off) set -- --desligado ;;
   -h|--help)
-    echo 'Decifre · ./decifre [--language [en|pt-BR] | --swipe | --pointer | --off | --dj | --switch | --toggle | --status | --preview | --practice | --gestures | --defaults | --adjust:near:+ | --editor | --device | --test | --benchmark | --learn FILE... | --layout validate/activate FILE]'
+    if [[ $("$python" language.py) == pt-BR ]]; then
+      echo 'Decifre · ./decifre [--idioma [en|pt-BR] | --swipe | --ponteiro | --desligado | --dj | --trocar | --alternar | --estado | --previa | --treino | --gestos | --padrao | --ajuste:near:+ | --editor | --dispositivo | --teste | --medir | --aprender ARQUIVO... | --layout validar/ativar ARQUIVO]'
+    else
+      echo 'Decifre · ./decifre [--language [en|pt-BR] | --swipe | --pointer | --off | --dj | --switch | --toggle | --status | --preview | --practice | --gestures | --defaults | --adjust:near:+ | --editor | --device | --test | --benchmark | --learn FILE... | --layout validate/activate FILE]'
+    fi
     exit 0 ;;
 esac
 case "${1:-}" in

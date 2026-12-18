@@ -83,10 +83,14 @@ def save(paths, path=MODEL):
     with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as out:
         json.dump({"words": vocab, "pairs": pairs}, out)
     os.replace(out.name, path)
+    words = len(vocab)
+    count = sum(map(len, pairs.values()))
     print(
         tr(
-            f"Local model saved with {len(vocab)} words and {sum(map(len, pairs.values()))} pairs.",
-            f"Modelo local com {len(vocab)} palavras e {sum(map(len, pairs.values()))} pares.",
+            f"Local model saved with {words} {'word' if words == 1 else 'words'} "
+            f"and {count} {'pair' if count == 1 else 'pairs'}.",
+            f"Modelo local salvo com {words} {'palavra' if words == 1 else 'palavras'} "
+            f"e {count} {'par' if count == 1 else 'pares'}.",
         )
     )
 
