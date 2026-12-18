@@ -1,0 +1,25 @@
+id = "laptopan/decifre"
+name = "Decifre"
+version = "1.0.0"
+plugin_api = 32
+author = "laptopan"
+license = "MIT"
+icon = "keyboard"
+description = "Escrita, ponteiro, MIDI e gestos do touchpad no Niri."
+tags = ["bar", "panel", "niri", "keyboard"]
+
+[[service]]
+id = "bridge"
+entry = "bridge.luau"
+
+[[widget]]
+id = "mini"
+entry = "mini.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 654
+height = 638
+placement = "floating"
+position = "center"

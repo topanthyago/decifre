@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molde do touchpad · Decifre</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#172535;--sub:#536478;--line:#d9e1ea;--blue:#1855ce;--pale:#eaf1ff;
+  color:var(--ink);background:#f3f6fa;font:15px/1.5 Inter,system-ui,sans-serif}
+body,h1,h2,p {margin:0}
+button,input {font:inherit;accent-color:var(--blue);cursor:pointer}
+button {border:0;background:none;color:inherit;font-weight:600;display:inline-flex;align-items:center;
+  justify-content:center;gap:10px;border-radius:9px;padding:0}
+button:hover {background:var(--pale);color:var(--blue)}
+:focus-visible {outline:3px solid #77afff;outline-offset:3px}
+button svg,.icon {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header {background:white;border-bottom:1px solid var(--line)}
+.wrap {width:min(1136px,92%);margin:auto}
+header .wrap,.heading,.row,.brand,.screen,.legend,.toggle {display:flex;align-items:center}
+header .wrap,.heading,.row {justify-content:space-between}
+header .wrap {height:76px}
+.brand {font-size:23px;font-weight:760;letter-spacing:-1px;gap:11px}
+.screen {gap:9px;color:var(--sub);font-weight:500;font-size:14px}
+.heading {margin:clamp(28px,6vh,72px) 0 26px;gap:18px;flex-wrap:wrap}
+h1 {font-size:clamp(30px,3vw,40px);line-height:1.16;letter-spacing:-.048em;font-weight:730}
+.heading p {margin-top:9px;color:var(--sub)}
+.primary {background:var(--blue);color:white;height:47px;padding:0 19px}
+.primary:hover {color:white;background:#103d99}
+main {padding-bottom:28px}
+.work {display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:22px}
+.panel {border:1px solid var(--line);border-radius:17px;background:white;
+  box-shadow:0 3px 5px #23315904,0 9px 26px #23315904}
+.preview {display:flex;flex-direction:column;overflow:hidden}
+.field {display:flex;overflow:auto;flex:1;min-height:455px;
+  background:radial-gradient(#d7e0e9 .85px,transparent 1px) center / 18px 18px}
+#stage {margin:auto;position:relative;flex:none}
+#paper {position:absolute;left:0;top:0;background:white;box-shadow:0 0 0 9px white}
+#pad {display:block;overflow:visible;width:100%;height:100%;color:#0f1a27}
+#pad text {fill:currentColor;font-family:"DejaVu Sans",Arial,sans-serif;font-size:6.3px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.dim {position:absolute;color:var(--blue);background:#fff;font:600 13px/1.6 "IBM Plex Mono",monospace;
+  display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.dim span {position:relative;background:white;padding:0 10px}
+.dim:before {content:"";position:absolute;inset:0;background:linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat;
+  border-inline:1px solid;height:12px;margin:auto}
+.width {bottom:calc(100% + 21px);width:100%}
+.height {left:calc(100% + 21px);height:100%;writing-mode:vertical-rl;transform:rotate(180deg)}
+.height span {padding:10px 0}
+.height:before {background-size:1px 100%;height:auto;width:12px}
+.legend {padding:17px 24px;border-top:1px solid #e6ebf2;gap:10px;color:var(--sub);font-size:14px;flex-wrap:wrap}
+.space {width:22px;height:15px;color:var(--ink)}
+.toggle {margin-left:auto;gap:8px;cursor:pointer;font-weight:550;color:var(--ink)}
+input[type=checkbox] {margin:0;width:17px;height:17px}
+aside {padding:27px}
+h2 {font-size:21px;letter-spacing:-.035em;line-height:1.35}
+ol {padding:0;list-style:none;counter-reset:step;margin:20px 0 24px;color:var(--sub)}
+li {counter-increment:step;display:flex;gap:11px;margin-top:13px;font-size:14px}
+li:before {content:counter(step);font-size:13px;font-weight:700;background:var(--pale);color:var(--blue);
+  border-radius:50%;min-width:23px;height:23px;text-align:center;line-height:23px}
+.adjust {border-top:1px solid var(--line);padding-top:20px}
+.adjust label {font-weight:620;font-size:14px}
+output {font:600 14px "IBM Plex Mono",monospace;color:var(--blue)}
+.slider {gap:12px;margin:9px 0 20px}
+.slider button {border:1px solid var(--line);width:33px;height:33px;flex:none;border-radius:8px;font-size:21px;font-weight:450}
+input[type=range] {min-width:0;width:100%;height:5px;margin:0}
+#reset {color:var(--blue);font-size:14px;gap:7px;padding:5px 8px;margin-left:-8px}
+#reset svg {width:17px}
+.notes {display:flex;align-items:flex-start;color:var(--sub);gap:10px;font-size:14px;margin:22px 0}
+.notes svg {flex:none;color:var(--blue)}
+details {font-size:14px;color:var(--sub);max-width:800px}
+summary {cursor:pointer;font-weight:550;width:fit-content}
+details p {margin:10px 0}
+a {color:var(--blue)}
+#warning {padding:10px 16px;margin-bottom:16px;background:#fff4d7;color:#763f0d;border-radius:8px;font-size:14px}
+#return {display:none}
+#extras {color:#144fc0}
+#djLayer,.djInfo {display:none}
+#djLayer {color:#81318f}
+#pad.dj #djLayer,body.dj .djInfo {display:block}
+#pad.dj #original {opacity:.36}
+#pad.dj #extras,#pad.dj .guide,body.dj .keyInfo {display:none}
+#pad #djLayer text {font-size:3.25px;paint-order:stroke;stroke:white;stroke-width:.85px}
+#pad #djLayer text.small {font-size:2.85px}
+.copy #djLayer {color:black}
+.djToggle {color:#81318f}
+#pad #extras text {font-size:3.55px; paint-order:stroke;stroke:white;stroke-width:1.1px;stroke-linejoin:round}
+#pad #extras .mark {font-size:5.5px}
+#pad.only #original {display:none}
+#pad.only #extras,.copy #extras {color:black}
+#pad.only .guide {display:block}
+.guide {display:none}
+#pad .guide text {font:600 3.1px "DejaVu Sans",sans-serif;fill:#45566c}
+.legend {gap:16px;justify-content:space-between}
+.legend .toggle {margin:0}
+.new {color:var(--blue)}
+.measures {padding:22px 26px;margin-top:20px}
+.measures p {color:var(--sub);margin-top:7px;font-size:14px}
+.measureGrid {margin-top:15px;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:22px}
+.measureGrid h3 {margin:0;font-size:15px}
+.measureGrid strong {color:var(--ink)}
+@media(max-width:750px) {.measureGrid {grid-template-columns:1fr;gap:14px}}
+@media(max-width:1050px) {
+  .work {grid-template-columns:100%}
+  aside {display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+  .adjust {grid-column:2;grid-row:1/3;border:0;padding:0}
+  ol {margin:8px 0}
+}
+@media(max-width:690px) {
+  aside {display:block;padding:22px}
+  .adjust {margin-top:20px}
+  .screen {font-size:12px}
+  .brand {font-size:20px}
+  .toggle {margin-left:0}
+  .legend {justify-content:space-between}
+  .field {min-height:390px}
+}
+.copy {background:white}
+.copy header,.copy main>*:not(.work),.copy aside,.copy .legend,.copy .dim {display:none}
+.copy main,.copy .work,.copy .preview {display:block;margin:0;padding:0;width:100%;border:0;box-shadow:none}
+.copy .field {background:white;height:100dvh;min-height:0}
+.copy #pad {color:black}
+.copy #return {display:flex;position:fixed;right:24px;top:20px;padding:10px 14px;color:var(--sub);background:#f3f6fa;font-size:14px}
+@media print {
+  @page {size:A4;margin:15mm}
+  body,main,.work,.preview,.field,#stage {display:block!important;border:0!important;box-shadow:none!important;
+    padding:0!important;margin:auto!important;width:auto!important;height:auto!important;min-height:0!important;background:white!important;overflow:visible!important}
+  header,main>*:not(.work),aside,.legend,.dim,#return {display:none!important}
+  #paper {position:static;width:120mm!important;height:75mm!important;margin:15mm auto;box-shadow:none}
+  #pad,#extras {color:black}
+  .guide {display:none!important}
+}
+</style>
+<header><div class="wrap">
+  <div class="brand">
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="10" fill="#1855ce"/>
+      <path d="M8 24 15 12Q18 7 19 14L20 22Q21 29 24 23L28 15" stroke="white" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      <circle cx="8" cy="24" r="2.6" fill="white"/><circle cx="28" cy="15" r="2.6" fill="white"/>
+    </svg>Decifre
+  </div>
+  <div class="screen">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4 0v-4"/></svg>
+    LG 29″ · 2560 × 1080
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1>Molde do touchpad</h1><p>MSI Venture 16 AI A2HMTG-046US</p></div>
+    <button id="copy" class="primary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg>
+      Modo de cópia
+    </button>
+  </div>
+  <p id="warning" hidden role="status">Leve a janela para o ultrawide de 2560 × 1080 e confira a escala com o papel.</p>
+  <div class="work">
+    <section class="panel preview" aria-label="Prévia do teclado">
+      <div class="field">
+        <div id="stage">
+          <div id="paper">
+            <div class="dim width"><span>120 mm</span></div>
+            <div class="dim height"><span>75 mm</span></div>
+            <svg id="pad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 75" preserveAspectRatio="none" role="img" aria-label="QWERTY com três correções no topo e faixa de edição na base">
+              <defs>
+                <mask id="fade">
+                  <rect width="120" height="75" fill="#484848"/>
+                  <rect y="9" width="120" height="57" fill="white"/>
+                </mask>
+              </defs>
+              <g id="original" mask="url(#fade)">
+              <path id="grid" stroke="currentColor" stroke-width=".38" stroke-linejoin="round" fill="none"/>
+              <g id="letters"></g>
+              </g>
+              <g id="extras">
+                <path id="cuts" d="M0 9H120 M34 0V9 M68 0V9 M102 0V9 M0 66H120 M20 66V75 M100 66V75 M0 31H10V50.748 M120 31H110V50.748"
+                      fill="none" stroke="currentColor" stroke-width=".55"/>
+                <text x="17" y="4.5">1</text><text x="51" y="4.5">2</text><text x="85" y="4.5">3</text>
+                <text x="111" y="4.5" class="mark">⌫</text>
+                <text x="5" y="40.9" class="mark">⇥</text>
+                <text x="115" y="40.9">⇧↵</text>
+                <text x="11.16" y="58.4" class="mark">⇧ ⇪</text>
+                <text x="108.84" y="58.4" class="mark">↵</text>
+                <text x="10" y="69.4" class="mark">,</text>
+                <text x="60" y="70.5">← ↑   ␣   ↓ →   ·   ②</text>
+                <text x="110" y="69.4" class="mark">.</text>
+                <g id="symbols"></g>
+              </g>
+              <g id="djLayer" aria-label="Deck principal, seletor de 1 a 4 e transporte fixo">
+                <g stroke="currentColor" stroke-width=".42" fill="none">
+                  <path d="M0 9H120 M34 0V9 M68 0V9 M102 0V9 M0 24H120 M0 66H120 M20 66V75 M100 66V75"/>
+                  <path d="M17 9V24 M28 9V24 M39 9V24 M49 9V24 M60 9V24 M71 9V24 M81 9V24 M92 9V24 M103 9V24" stroke-dasharray="1.2 .8"/>
+                  <path d="M10 24V66 M60 24V66 M71 24V66 M81 24V66 M100 24V66 M81 34.5H120 M81 45H120 M81 55.5H120"/>
+                  <circle cx="35" cy="45" r="18.5"/>
+                  <circle cx="35" cy="45" r="1"/>
+                  <path d="M35 26.5v4 M5 31V63 M2 45H8 M65.5 31V63 M62 45H69 M76 31V63 M73 45H79 M25 70.5H95 M60 67.8V73.2" stroke-width=".6"/>
+                </g>
+                <text x="17" y="4.5">DECK 1</text><text x="51" y="4.5">DECK 2</text><text x="85" y="4.5">DECK 3</text><text x="111" y="4.5">D4</text>
+                <text x="8.5" y="20.5">1</text><text x="22.5" y="20.5">2</text><text x="33.5" y="20.5">3</text><text x="44" y="20.5">4</text>
+                <text x="54.5" y="20.5" class="small">SYNC</text><text x="65.5" y="20.5" class="small">4 ↻</text>
+                <text x="76" y="20.5">5</text><text x="86.5" y="20.5">6</text><text x="97.5" y="20.5">7</text><text x="111.5" y="20.5">8</text>
+                <text x="5" y="27.5">BPM</text><text x="65.5" y="27.5">VOL</text><text x="76" y="27.5">FX</text>
+                <text x="90.5" y="29.25">1 PLAY</text><text x="110" y="29.25">1 CUE</text>
+                <text x="90.5" y="39.75">2 PLAY</text><text x="110" y="39.75">2 CUE</text>
+                <text x="90.5" y="50.25">3 PLAY</text><text x="110" y="50.25">3 CUE</text>
+                <text x="90.5" y="60.75">4 PLAY</text><text x="110" y="60.75">4 CUE</text>
+                <text x="10" y="70.5">FONE</text><text x="110" y="70.5">FX</text>
+                <text x="24" y="70.5">A</text><text x="96" y="70.5">B</text>
+              </g>
+              <g class="guide" aria-label="Medidas em milímetros">
+                <text x="34" y="13">34</text><text x="68" y="13">68</text><text x="102" y="13">102</text>
+                <text x="10" y="28.5">10</text><text x="110" y="28.5">110</text>
+                <text x="-6" y="31">31</text><text x="-6" y="50.75">50,7</text>
+                <path d="M0 50.748H10 M110 50.748H120" stroke="#45566c" stroke-width=".32"/>
+                <text x="60" y="35">mm a partir do canto superior esquerdo</text>
+                <text x="20" y="62">20</text><text x="100" y="62">100</text>
+                <path d="M-4 0H-1M-4 9H-1M-2.5 0V9M-4 66H-1M-4 75H-1M-2.5 66V75" stroke="#45566c" stroke-width=".32"/>
+                <text x="-6" y="4.5">9</text><text x="-6" y="70.5">9</text>
+              </g>
+              <rect width="120" height="75" rx="1.5" fill="none" stroke="currentColor" stroke-width=".62"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <label class="toggle djToggle"><input type="checkbox" id="dj">Camada DJ</label>
+        <label class="toggle new"><input type="checkbox" id="only">Só acréscimos com medidas</label>
+        <label class="toggle"><input type="checkbox" id="lines" checked>Divisões originais</label>
+      </div>
+    </section>
+    <aside class="panel">
+      <div class="djInfo">
+        <h2>Quatro decks no mesmo papel</h2>
+        <ol>
+          <li><span>Com <strong>Ctrl + Copilot</strong>, desligue o touchpad antes de marcar o papel.</span></li>
+          <li><span>Copie os traços roxos em outra cor. As letras em cinza servem de referência. Marque “Só acréscimos” para ocultá-las.</span></li>
+          <li><span>Pressione <strong>Copilot duas vezes</strong> para tocar. Uma vez volta ao modo anterior.</span></li>
+        </ol>
+      </div>
+      <div class="keyInfo">
+      <h2>Com o papel já colado</h2>
+      <ol>
+        <li><span>Desligue com <strong>Ctrl + Copilot</strong>. Marque só os traços azuis, com a mão leve. Mantenha as letras. Nos espaços antigos, marque ⇧ ⇪ à esquerda e ↵ à direita.</span></li>
+        <li><span>Trace uma linha a <strong>9 mm do topo</strong> e outra a <strong>9 mm da base</strong>. Use as bordas externas do papel como referência.</span></li>
+        <li><span>Marque as divisões indicadas abaixo. Para usar uma tira de papel como régua, confira a escala e ative <strong>Só acréscimos com medidas</strong>.</span></li>
+      </ol>
+      </div>
+      <div class="adjust">
+        <div class="row"><label for="x">Largura</label><output for="x" id="ox"></output></div>
+        <div class="row slider">
+          <button data-axis="x" data-delta="-1" aria-label="Diminuir largura">−</button>
+          <input id="x" type="range" min="75" max="125" value="100" step="0.1">
+          <button data-axis="x" data-delta="1" aria-label="Aumentar largura">+</button>
+        </div>
+        <div class="row"><label for="y">Altura</label><output for="y" id="oy"></output></div>
+        <div class="row slider">
+          <button data-axis="y" data-delta="-1" aria-label="Diminuir altura">−</button>
+          <input id="y" type="range" min="75" max="125" value="100" step="0.1">
+          <button data-axis="y" data-delta="1" aria-label="Aumentar altura">+</button>
+        </div>
+        <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3.6 10A8.7 8.7 0 1 1 5 17"/></svg>Restaurar escala</button>
+      </div>
+    </aside>
+  </div>
+  <section class="panel measures djInfo">
+    <h2>Controladora DJ · 120 × 75 mm</h2>
+    <p>Meça a partir do canto superior esquerdo. Selecione o deck na faixa dos 9 mm do topo. Use as divisões existentes em 34, 68 e 102 mm. O ⌫ vira o seletor do deck 4.</p>
+    <div class="measureGrid">
+      <div><h3>Oito hotcues · 9 a 24 mm</h3>
+        <p>Q W E R acionam 1–4 e U I O P acionam 5–8. T sincroniza e Y alterna o loop de 4 batidas. Divida em <strong>17, 28, 39, 49, 60, 71, 81, 92 e 103 mm</strong>.</p>
+        <p>Toque mais acima para enviar mais intensidade. Deslize para modular ou clique com um único dedo para chegar ao máximo.</p></div>
+      <div><h3>Deck principal · 24 a 66 mm</h3>
+        <p>Vinil com <strong>raio de 18,5 mm</strong>. Marque o centro a 35 mm da esquerda e a 45 mm do topo. Gire em volta desse ponto.</p>
+        <p>Tempo de 0 a 10 mm, volume de 60 a 71 mm e efeito de 71 a 81 mm. O gesto continua no deck inicial até soltar, mesmo ao trocar de deck.</p></div>
+      <div><h3>Play e Cue dos quatro decks</h3>
+        <p>Trace colunas em <strong>81 e 100 mm</strong>. De cima para baixo, separe as linhas dos decks 1 a 4 em 34,5, 45 e 55,5 mm. Play e Cue não alteram o seletor.</p>
+        <p>Na base, a vírgula liga a pré-escuta, o espaço vira crossfader de 20 a 100 mm e o ponto liga o efeito rápido.</p></div>
+    </div>
+  </section>
+  <section class="panel measures keyInfo">
+    <h2>Onde marcar no papel de 120 × 75 mm</h2>
+    <p>Meça na horizontal a partir da borda esquerda e na vertical a partir do topo. Marque os símbolos logo abaixo de cada letra.</p>
+    <div class="measureGrid">
+      <div><h3>Topo · de 0 a 9 mm</h3>
+        <p>Divida em <strong>34, 68 e 102 mm</strong>. Escreva 1, 2, 3 e ⌫ (apagar) a 17, 51, 85 e 111 mm da esquerda.</p>
+        <p>As três alternativas aparecem por até 18 s logo acima da barra inferior do notebook. Toque no número correspondente logo após escrever.</p>
+        <p><strong>⌫</strong> Toque para apagar um caractere, segure sem clicar para apagar continuamente ou clique fisicamente para apagar a palavra anterior.</p></div>
+      <div><h3>Laterais · de 31 a 50,7 mm</h3>
+        <p>Reserve <strong>10 mm de cada lado</strong>. À esquerda do A, marque ⇥ (Tab). À direita do L, marque ⇧↵ (Shift + Enter).</p>
+        <p>Nos espaços antigos, a 58,4 mm do topo, marque ⇧ ⇪ (Shift e Caps) a 11,2 mm e ↵ (Enter) a 108,8 mm da esquerda.</p></div>
+      <div><h3>Base · de 66 a 75 mm</h3>
+        <p>Divida em <strong>20 e 100 mm</strong>. Marque vírgula, espaço e ponto. Arraste em toda a base, 4 mm por caractere ou 6 mm por linha.</p>
+        <p>Para subir, vire para cima sem soltar. O gesto continua fora da faixa.</p></div>
+      <div><h3>Números e símbolos</h3>
+        <p>Alinhe cada símbolo à sua letra. Os centros ficam a <strong>21,4, 43,5 e 63,6 mm</strong> do topo, respectivamente.</p>
+        <p>Q W E R T Y U I O P → <strong>1 2 3 4 5 6 7 8 9 0</strong><br>A S D F G H J K L → <strong>@ # $ % &amp; * − + =</strong><br>Z X C V B N M → <strong>! ? / : ; ( )</strong></p></div>
+      <div><h3>Com uma mão</h3>
+        <p><strong>Clique fisicamente</strong> na letra ou segure por <strong>0,55 s</strong> e solte. X dá “?” e C dá “/”. Um toque leve escreve a letra.</p>
+        <p>Toque em ⇧ para uma inicial maiúscula. Segure por meio segundo para fixar Caps. Toque de novo para desligar.</p></div>
+      <div><h3>Com dois dedos</h3>
+        <p>Segure o centro da base por <strong>0,32 s</strong>. Quando aparecer “123” na barra, toque nas letras com outro dedo. Solte o espaço para voltar.</p>
+        <p>Toque para dar espaço. <strong>Clique fisicamente no espaço</strong> para aceitar a segunda sugestão.</p></div>
+    </div>
+  </section>
+  <div class="notes">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+    <p>Confira a escala alinhando as marcas da largura e da altura em uma folha ao contorno preto. As medidas em cinza são apenas guias. Retome com <strong>Copilot</strong> e teste com <strong>Super + Alt + F8</strong> antes de usar em um aplicativo.</p>
+  </div>
+  <details>
+    <summary>Medidas, fontes e precisão</summary>
+    <p>O <a href="https://us.msi.com/Business-Productivity/Venture-16-AI-A2HMX/Specification">modelo da MSI</a> usa um touchpad retangular. O <a href="https://www.notebookcheck.net/MSI-Venture-16-AI-A2HMTG-laptop-review-Basic-budget-business.1240255.0.html">Notebookcheck mediu 120 × 75 mm</a> na família A2HMTG. O raio de 1,5 mm nos cantos é uma estimativa pela foto. Confira o recorte no seu aparelho.</p>
+    <p>O sensor ELAN 04F3:3282 deste notebook declara 117 × 72 mm. O desenho supõe que essa área fica centralizada. As letras seguem as margens de 4% do Decifre e as linhas mostram os limites de toques individuais. Um deslize iniciado nas letras pode atravessar as duas faixas.</p>
+    <p>A prévia usa 0,2628 mm por pixel como referência de <a href="https://www.lg.com/br/monitores/monitores-full-hd-qhd/29wk600-w/">um LG ultrawide de 29″</a>. O HDMI informa 798 × 334 mm, incompatíveis com 29″. Por isso, confira com a folha. Cada botão ajusta 0,1 ponto percentual. Os ajustes valem só nesta página. Se imprimir, use tamanho real (100%) sem ajustar à página.</p>
+  </details>
+</main>
+<button id="return">Voltar aos ajustes · Esc</button>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+// Inversão de Frames.feed (touchpad.py), em milímetros sobre o recorte.
+const X = x => 1.5 + 117 * (.04 + .92 * x / 10);
+const Y = y => 1.5 + 72 * (.04 + .92 * y / 3);
+for (const [j,row] of ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].entries()) {
+  [...row].forEach((letter,i) => {
+    const label = document.createElementNS('http://www.w3.org/2000/svg','text');
+    label.setAttribute('x', X(i + (11-row.length)/2));
+    label.setAttribute('y', Y(j+.5));
+    label.textContent = letter;
+    el('letters').append(label);
+    const secondary = label.cloneNode();
+    secondary.setAttribute('y', [21.4,43.5,63.6][j]);
+    secondary.textContent = ['1234567890','@#$%&*-+=','!?/:;()'][j][i];
+    el('symbols').append(secondary);
+  });
+}
+// Mediatrizes para a distância dx² + (1,55 dy)² de gestos.nearest.
+// As coordenadas ficam constantes nos 4% externos de cada eixo.
+const weight = 1.55 ** 2;
+const ridge = 1 + .125/weight, valley = 1 - .125/weight;
+const edge = Y(1+.375/weight);
+let paths = ['M0 '+edge+' H'+X(0)];
+for (let i=1; i<=9; i++) {
+  paths.push('L'+X(i)+' '+Y(valley), 'L'+X(i+.5)+' '+Y(ridge));
+}
+paths.push('L'+X(10)+' '+edge+' H120');
+for (let i=1; i<=9; i++) paths.push('M'+X(i)+' 0 V'+Y(valley));
+for (let i=1.5; i<=8.5; i++) {
+  paths.push('M'+X(i)+' '+Y(ridge));
+  if (i===1.5 || i===8.5) paths.push('V'+Y(2)+' M'+X(i)+' '+Y(2.1));
+  paths.push('V75');
+}
+// edicao.zone reaproveita os cantos originais para Shift e Enter.
+const join = 1.5 - .1*weight;
+paths.push('M0 '+Y(2.1)+' H'+X(1.5)+' M'+X(join)+' '+Y(2.1)+' L'+X(1.5)+' '+Y(2)
+  +' H'+X(8.5)+' L'+X(10-join)+' '+Y(2.1)+' M'+X(8.5)+' '+Y(2.1)+' H120');
+el('grid').setAttribute('d', paths.join(' '));
+el('lines').onchange = () => el('grid').style.display = el('lines').checked ? '' : 'none';
+
+el('dj').onchange = () => {
+  const dj = el('dj').checked;
+  document.body.classList.toggle('dj', dj);
+  el('pad').classList.toggle('dj', dj);
+  el('pad').setAttribute('aria-label',dj ? 'Controladora DJ com quatro decks' : 'QWERTY com três correções no topo e faixa de edição na base');
+};
+el('only').onchange = () => {
+  el('pad').classList.toggle('only',el('only').checked);
+  el('lines').disabled = el('only').checked;
+};
+let density;
+function render() {
+  density = window.devicePixelRatio || 1;
+  const mm = 1 / (.2628 * density);
+  const width = 120 * mm, height = 75 * mm;
+  const w = width * el('x').valueAsNumber / 100;
+  const h = height * el('y').valueAsNumber / 100;
+  const copying = document.body.classList.contains('copy');
+  // Mantém o canto superior esquerdo parado durante o ajuste.
+  const stage = el('stage').style, paper = el('paper').style;
+  stage.width = copying ? (w+80)+'px' : '100%';
+  stage.height = copying ? (h+32)+'px' : 'auto';
+  stage.margin = copying ? 'auto' : '0';
+  paper.left = copying ? '40px' :
+    `clamp(36px, 50% - ${width/2+22}px, 100% - ${width*1.25+60}px)`;
+  paper.top = copying ? '16px' :
+    `clamp(60px, 50% - ${height/2-20}px, 100% - ${height*1.25+20}px)`;
+  paper.width = w+'px';
+  paper.height = h+'px';
+  for (const axis of ['x','y']) {
+    el('o'+axis).value = el(axis).valueAsNumber.toFixed(1).replace('.',',')+'%';
+  }
+  el('warning').hidden = Math.abs(screen.width*density-2560)<3 && Math.abs(screen.height*density-1080)<3;
+}
+for (const axis of ['x','y']) el(axis).oninput = render;
+for (const button of document.querySelectorAll('[data-axis]')) {
+  button.onclick = () => {
+    el(button.dataset.axis).stepUp(Number(button.dataset.delta));
+    render();
+  };
+}
+el('reset').onclick = () => { el('x').value = el('y').value = 100; render(); };
+function copyMode(active) {
+  document.body.classList.toggle('copy',active);
+  render();
+  el(active ? 'return' : 'copy').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+el('copy').onclick = () => copyMode(true);
+el('return').onclick = () => copyMode(false);
+document.addEventListener('keydown',event => {
+  if (event.key==='Escape' && document.body.classList.contains('copy')) copyMode(false);
+});
+window.addEventListener('resize',render);
+function monitorScale() {
+  render();
+  matchMedia('(resolution: '+density+'dppx)').addEventListener('change',monitorScale,{once:true});
+}
+monitorScale();
+</script>
+</html>

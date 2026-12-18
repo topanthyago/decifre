@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -eu
+start="$PWD"
+cd "$(dirname "$(realpath "$0")")"
+python=python3
+if [[ -x .runtime/bin/python3 && -x .runtime/bin/xdotool ]]; then
+  python=.runtime/bin/python3
+elif command -v nix-build >/dev/null; then
+  nix-build runtime.nix -o .runtime >/dev/null
+  python=.runtime/bin/python3
+fi
+export PATH="$PWD/.runtime/bin:$PATH"
+case "${1:-}" in
+  --aprender)
+    shift
+    files=()
+    for file in "$@"; do
+      if [[ "$file" != /* ]]; then file="$start/$file"; fi
+      files+=("$file")
+    done
+    "$python" modelo.py "${files[@]}"
+    if systemctl --user is-active --quiet decifre-teclado.service; then
+      systemctl --user restart decifre-teclado.service
+    fi
+    exit 0 ;;
+  --teste) exec "$python" -m unittest -v ;;
+  --dispositivo) exec "$python" touchpad.py ;;
+  --medir) exec "$python" benchmark.py ;;
+  --editor) exec "$python" decifre.py ;;
+  --teclado) exec "$python" teclado.py ;;
+  ""|--alternar|--trocar|--estado|--previa|--treino|--gestos|--padrao|--ajuste:*|--escolher:*|--dj|--swipe|--ponteiro|--desligado) exec ./sessao "${1:-}" ;;
+  *) echo 'Uso: ./decifre [--alternar | --trocar | --estado | --previa | --treino | --gestos | --padrao | --ajuste:chave:+ | --dj | --swipe | --ponteiro | --desligado | --editor | --teste | --dispositivo | --medir | --aprender texto.txt]' >&2; exit 2 ;;
+esac

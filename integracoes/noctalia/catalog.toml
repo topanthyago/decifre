@@ -1,0 +1,10 @@
+[[plugin]]
+id = "laptopan/decifre"
+name = "Decifre"
+version = "1.0.0"
+plugin_api = 32
+author = "laptopan"
+license = "MIT"
+icon = "keyboard"
+description = "Escrita, ponteiro e gestos do touchpad no Niri."
+tags = ["bar", "panel", "niri", "keyboard"]
