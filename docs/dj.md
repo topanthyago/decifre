@@ -1,43 +1,45 @@
-# Controladora DJ
+# DJ controller
 
-No [molde](../molde.html), marque **Camada DJ** para ver as linhas roxas sobre o QWERTY. Use **Só acréscimos** para ver apenas o novo desenho. As medidas partem do canto superior esquerdo do papel de 120 × 75 mm. O centro do vinil fica a 35 mm da esquerda e a 45 mm do topo, com raio de 18,5 mm.
+**English** · [Português (Brasil)](dj.pt-BR.md)
 
-**Copilot duas vezes em até 350 ms** liga o DJ. Um toque volta ao modo de escrita ou ponteiro de onde você veio. O Noctalia também oferece o botão DJ. **Super + Shift + F8** oculta ou mostra a miniatura do modo atual. A miniatura DJ mostra o deck selecionado e as ações enviadas, sem ler o estado do programa. Os faders são absolutos e podem saltar para a posição tocada. Antes de tocar ao vivo, confira o volume e os efeitos no aplicativo.
+Open the [template](../molde.html) and check **DJ layer** to see purple controls over QWERTY. Check **Additions with measurements only** to hide the keyboard. Measure from the top left of the 120 × 75 mm sheet. The record has an 18.5 mm radius and a center 35 mm from the left and 45 mm from the top.
 
-| Região | Função | MIDI decimal |
+Press **Copilot twice within 350 ms** or select DJ in Noctalia. Press once to return to Swipe or Pointer. **Super + Shift + F8** toggles a preview of the selected deck and commands sent. It cannot confirm the DJ app’s state. Absolute faders can jump to the touched position. Check volume and effects before playing live.
+
+| Area | Action | MIDI in decimal |
 | --- | --- | --- |
-| 1, 2, 3 e ⌫ no topo | Seleciona qual deck usa a área principal | Canal 1, 2, 3 ou 4 |
-| Q W E R e U I O P | Hotcues 1 a 8 | Notas 36–43 |
-| T e Y | Sync e loop de 4 batidas | Notas 46 e 49 |
-| Esquerda do vinil | Tempo, com encaixe no centro | CC 16 |
-| Vinil | Encoste e gire. Solte para sair do scratch | Nota 48 e CC 17 relativo, centro 64, 360 passos por volta |
-| À direita do vinil | Volume e parâmetro do efeito rápido | CC 7 e 18 |
-| Quatro linhas à direita | Play e Cue dos decks 1–4, de cima para baixo, sem trocar o principal | Notas 44 e 45 no canal da linha |
-| Vírgula e ponto | Pré-escuta e liga/desliga do efeito rápido no deck principal | Notas 47 e 50 |
-| Espaço | Crossfader global com encaixe no centro | CC 8 no canal 1 |
+| Top 1, 2, 3 and ⌫ | Select the main deck | Channel 1, 2, 3 or 4 |
+| Q W E R and U I O P | Hotcues 1–8 | Notes 36–43 |
+| T and Y | Sync and four-beat loop | Notes 46 and 49 |
+| Left of record | Tempo with center snap | CC 16 |
+| Record | Touch and turn. Lift to stop scratching | Note 48 and relative CC 17, center 64, 360 steps per turn |
+| Right of record | Volume and quick effect parameter | CC 7 and 18 |
+| Four rows on the right | Play and Cue for decks 1–4 from top to bottom, keeping the main selection | Notes 44 and 45 on the row’s channel |
+| Comma and period | Headphone cue (PFL) and quick effect toggle | Notes 47 and 50 |
+| Space | Global crossfader with center snap | CC 8 on channel 1 |
 
-Até cinco contatos podem atuar juntos. Cada dedo mantém seu controle e canal até levantar, mesmo ao mudar o seletor. Um segundo dedo no mesmo controle é ignorado. Saindo do DJ, o serviço solta as notas e encerra o scratch. A seleção do deck é local e não altera o foco do aplicativo.
+Use up to five contacts at once. Each finger keeps its control and channel until release, even across deck changes. A second finger on the same control is ignored. Leaving DJ releases notes and ends scratching. Local deck selection leaves application focus unchanged.
 
-O ELAN não expõe pressão nem área de contato. A altura do primeiro toque define a velocidade da nota do pad, de 1 a 127. Deslizar para cima aumenta a intensidade e para baixo diminui. Clicar fisicamente com um dedo leva o valor ao máximo. O círculo cresce na miniatura. A expressão usa os **CC 20–27** independentes e zera ao soltar. Por padrão os hotcues são disparos simples. Para modular um efeito, associe um desses CC no aplicativo. O canal de expressão não dispara o hotcue de novo.
+The reference ELAN reports neither pressure nor contact area. Initial touch height sets velocity from 1 to 127. Slide up to increase intensity or down to reduce it. A physical click with one finger sets maximum intensity. The preview circle grows. Expression uses **CC 20–27** and returns to zero on release. By default, hotcues fire once. Map these independent CCs to effects without retriggering the hotcue.
 
-## Mapeamento dos aplicativos
+## Map OpenDJ or Mixxx
 
-Com o serviço ativo e o sequenciador ALSA disponível, procure a porta **Decifre DJ**. O teclado mantém a porta disponível durante as trocas de modo. O mapeamento usa os canais 1 a 4 para os decks e o canal 1 para o crossfader. A tabela mostra o [perfil padrão](../layouts/qwerty.json). O campo `dj` permite reordenar os pads e os botões de Sync e Loop.
+Look for **Decifre DJ** with the service running and ALSA sequencer available. The port survives mode changes. The [default layout](../layouts/qwerty.json) uses channels 1–4 for decks and channel 1 for the crossfader. Reorder pads, Sync and Loop with the `dj` field.
 
-1. Copie [Decifre DJ.midi.xml](../midi/Decifre%20DJ.midi.xml) e [Decifre-DJ.js](../midi/Decifre-DJ.js) para a mesma pasta. Preserve ambos os nomes. O JavaScript implementa o scratch com 360 passos por volta.
-2. **OpenDJ** · Coloque o par em `added-mappings/` dentro da pasta de configuração ativa do aplicativo. Se o reconhecimento pelo nome da porta falhar, selecione **Decifre DJ** nas configurações de controladoras.
-3. **Mixxx** · Coloque o par em `controllers/` dentro do perfil usado pelo Mixxx. Em **Preferências → Controladoras → Decifre DJ**, selecione o mapeamento, habilite a porta e aplique.
-4. Ative quatro decks no aplicativo para usar todas as linhas. Confira o lado A/B de cada canal, a pré-escuta e o efeito rápido. Se os dois programas estiverem escutando a porta, ambos poderão responder.
+1. Keep [Decifre DJ.midi.xml](../midi/Decifre%20DJ.midi.xml) and [Decifre-DJ.js](../midi/Decifre-DJ.js) together under their original names. The script implements 360-step scratch.
+2. **OpenDJ** uses `added-mappings/` inside its active configuration folder. Select **Decifre DJ** manually in controller settings if automatic matching fails.
+3. **Mixxx** uses `controllers/` inside the active profile. Under **Preferences → Controllers → Decifre DJ**, select the mapping, enable the port and apply.
+4. Enable four decks. Check A/B assignment, headphone cue and quick effect. Both apps can respond if both listen to the port.
 
-## Primeira passagem
+## First sound check
 
-Com o volume baixo e uma faixa de teste no deck 1, selecione 1 e faça um círculo no disco. O dedo precisa sair do vinil para encerrar o scratch. Selecione 2 e toque no Play da linha 1. A seleção deve continuar no deck 2. Deslize o volume do deck 2 e confira o fader correspondente. A miniatura mostra o último comando enviado, sem confirmação do software de áudio.
+Set a low volume and load a test track on deck 1. Select 1 and circle the record. Lift to end scratching. Select 2 and tap Play on row 1. Deck 2 should stay selected. Slide its volume and check the corresponding software fader.
 
-Para verificar a descoberta da porta e a sintaxe do mapeamento em versões do OpenDJ com a ferramenta de linha de comando, use
+Check port discovery and mapping syntax on OpenDJ builds with CLI support.
 
 ```sh
 grep 'Decifre DJ' /proc/asound/seq/clients
 opendj mapping validate "midi/Decifre DJ.midi.xml"
 ```
 
-O arquivo XML cobre 77 vínculos. A expressão dos pads usa uma faixa de CC separada e fica livre para aprendizado MIDI. Testes de mensagens não medem o som, a latência do motor de áudio ou a resposta física do papel.
+The XML covers 77 bindings. The separate pad expression range is available for MIDI learn. Message tests cannot verify sound, engine latency or physical response through paper.

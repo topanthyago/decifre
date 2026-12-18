@@ -1,5 +1,7 @@
 # Como o Decifre funciona
 
+[English](architecture.md) · **Português (Brasil)**
+
 O editor e o serviço compartilham o reconhecedor de palavras. O editor Tk é uma janela independente. O serviço é o caminho que integra o dispositivo ao desktop.
 
 | Etapa | Arquivo | Responsabilidade |

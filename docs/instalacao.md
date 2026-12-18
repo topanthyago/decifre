@@ -1,5 +1,9 @@
 # Instalação e recuperação
 
+[English](installation.md) · **Português (Brasil)**
+
+O idioma padrão é inglês. Após a instalação, execute `./decifre --language pt-BR` para usar a interface e o dicionário em português. A troca reinicia o serviço se estiver ativo. No molde offline, escolha **Português** no topo.
+
 O [molde](../molde.html) funciona sozinho. O editor Tk testa a escrita com o mouse. O serviço global captura o touchpad e envia eventos à janela em foco. Faça a primeira configuração com outro mouse ou com acesso ao terminal pelo teclado.
 
 ## 1. Prepare o ambiente

@@ -1,11 +1,13 @@
-# Decifre no Noctalia
+# Decifre for Noctalia
 
-O plugin Luau usa a API 32. O widget `decifre_mini` lê o estado temporário de `$XDG_RUNTIME_DIR/decifre-barra.json`. O painel `laptopan/decifre:panel` chama `~/decifre/decifre` para mudar o modo e as preferências.
+**English** · [Português (Brasil)](README.pt-BR.md)
 
-- **Clique** abre os ajustes de modo, distâncias e ações.
-- **Clique direito** mostra ou oculta a prévia do modo atual.
-- **Super + Ctrl + F8** abre o mesmo painel com os atalhos de exemplo.
+This Luau plugin uses API 32. The `decifre_mini` widget reads temporary state from `$XDG_RUNTIME_DIR/decifre-barra.json`. The `laptopan/decifre:panel` panel calls `~/decifre/decifre` for mode and preference changes. Labels follow the service language.
 
-Quickshell exibe as alternativas acima da barra por até 18 segundos, mesmo com a prévia fechada. As palavras não entram no arquivo de estado do Noctalia.
+- **Click** to adjust modes, distances and actions.
+- **Right-click** to toggle the current preview.
+- **Super + Ctrl + F8** opens the same panel with the sample bindings.
 
-Consulte a [instalação](../../../docs/instalacao.md) e o [guia de uso](../../../docs/uso.md). Para validar o plugin a partir da raiz, execute `noctalia plugins lint integracoes/noctalia/decifre`.
+Quickshell shows alternatives above the bar for up to 18 seconds even when the preview is closed. Suggested words stay out of the Noctalia state file.
+
+See [installation](../../../docs/installation.md) and [usage](../../../docs/usage.md). From the project root, run `noctalia plugins lint integracoes/noctalia/decifre` to check the plugin.

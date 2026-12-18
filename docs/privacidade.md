@@ -1,5 +1,9 @@
 # Privacidade e dados locais
 
+[English](privacy.md) · **Português (Brasil)**
+
+A preferência fica em `~/.config/decifre/language`. Em inglês, os arquivos pessoais equivalentes são `personal-en.txt` e `~/.local/share/decifre/pairs-en.json`.
+
 O Decifre processa os contatos do touchpad e reconhece palavras localmente. A instalação pode acessar a rede para baixar dependências. O teclado funciona offline depois da instalação.
 
 O serviço consulta a janela em foco e o estado de bloqueio da sessão. Para escrever, envia texto ou atalhos ao aplicativo ativo. Não lê o texto do campo, a área de transferência nem os eventos do teclado físico. Ele não sabe se você mudou de campo dentro da mesma janela. Use as sugestões antes de mover o cursor ou continuar pelo teclado físico.

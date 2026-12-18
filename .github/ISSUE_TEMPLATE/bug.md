@@ -1,21 +1,21 @@
 ---
-name: Relatar um problema
-about: Descreva um gesto, erro de configuração ou resultado inesperado.
+name: Report a problem
+about: Describe a gesture, setup error or unexpected result.
 title: ""
 ---
 
-## Resultado esperado e observado
+## Expected and actual results
 
-## Como reproduzir
+## Steps to reproduce
 
 1.
 2.
 
-## Ambiente
+## Environment
 
-- Distribuição, versão do Python e compositor
-- Modelo do touchpad e dimensões, se relevantes
-- Modo, perfil, quantidade de dedos e uso de clique físico
-- Versão do Decifre ou commit
+- Distribution, Python version and compositor
+- Touchpad model and dimensions if relevant
+- Language, mode, layout, finger count and physical click
+- Decifre version or commit
 
-Use exemplos fictícios. Remova conversas, nomes de usuário, caminhos pessoais e conteúdo de outras janelas das capturas.
+Use fictional examples. Remove conversations, usernames, personal paths and other windows from screenshots.

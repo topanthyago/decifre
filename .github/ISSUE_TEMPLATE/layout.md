@@ -1,17 +1,17 @@
 ---
-name: Propor um layout
-about: Compartilhe um perfil ou proponha uma alteração no molde.
+name: Suggest a layout
+about: Share a profile or propose a template change.
 title: ""
 ---
 
-## Quem se beneficia desta disposição?
+## Who benefits from this layout?
 
-## Perfil ou desenho
+## Profile or drawing
 
-Cole o JSON em um bloco de código. Se o pedido envolver geometria, informe as medidas em milímetros.
+Paste the JSON in a code block. Include dimensions in millimeters for geometry changes.
 
-## Verificações
+## Checks
 
-- [ ] Validei o JSON ou descrevi por que a geometria exige mudanças no código.
-- [ ] Conferi a posição das letras, das funções secundárias e dos pads.
-- [ ] Informei o que foi testado em hardware e o que foi apenas simulado.
+- [ ] I validated the JSON or explained why the geometry requires code changes.
+- [ ] I checked the positions of letters, secondary keys and pads.
+- [ ] I explained which checks used hardware and which used simulation.

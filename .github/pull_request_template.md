@@ -1,9 +1,9 @@
-## O que muda para quem usa o Decifre?
+## What changes for Decifre users?
 
-## Como reproduzir e testar
+## How to reproduce and test
 
-- [ ] Executei os testes relevantes e registrei o resultado.
-- [ ] Identifiquei as verificações simuladas e as feitas no aparelho.
-- [ ] Atualizei exemplos, moldes ou guias afetados.
-- [ ] Conferi a origem e as licenças de novos dados ou imagens.
-- [ ] Deixei de fora vocabulários privados, modelos pessoais e capturas de outras janelas.
+- [ ] I ran the relevant tests and recorded results.
+- [ ] I identified simulated checks and physical device checks.
+- [ ] I updated affected examples, templates, guides and translations.
+- [ ] I verified sources and licenses for new data or images.
+- [ ] I excluded private vocabulary, personal models and captures of other windows.

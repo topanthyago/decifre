@@ -1,64 +1,66 @@
-# Crie um layout para o Decifre
+# Create a Decifre layout
 
-O perfil JSON define as teclas, seus símbolos e a fileira de hotcues. O teclado, a prévia e a controladora usam a mesma disposição. O SVG serve para imprimir ou editar em um programa vetorial.
+**English** · [Português (Brasil)](README.pt-BR.md)
 
-| Comece por | O que muda |
+One JSON profile sets letters, symbols and the hotcue row for the keyboard, preview and controller. Use SVG for printing or editing in a vector editor.
+
+| Start here | What changes |
 | --- | --- |
-| [QWERTY](qwerty.json) | Perfil padrão com números no topo |
-| [QWERTZ](qwertz.json) | Troca as posições de Y e Z |
-| [Programação](programacao.json) | Aproxima parênteses, colchetes, chaves e operadores |
-| [DJ invertido](dj-invertido.json) | Aproxima os hotcues 1 a 4 da mão direita e troca Sync e Loop de lado |
+| [QWERTY](qwerty.json) | Default layout with numbers on top |
+| [QWERTZ](qwertz.json) | Swaps Y and Z |
+| [Coding](programacao.json) | Groups brackets, braces, parentheses and operators |
+| [Mirrored DJ bank](dj-invertido.json) | Moves hotcues 1–4 to the right and swaps Sync and Loop |
 
-## Pelo navegador
+## In a browser
 
-1. Abra [molde.html](../molde.html) no computador e expanda **Personalizar layout**. Funciona sem servidor.
-2. Escolha **Abrir JSON** e carregue um dos exemplos. Experimente trocar Y e Z. A prévia mantém a última versão válida enquanto uma tecla estiver repetida.
-3. Marque **Camada DJ** para conferir os pads. Combine com **Só acréscimos** para esconder as letras.
-4. Use **Baixar layout JSON** para salvar o perfil. Use **Baixar SVG da camada** para salvar o desenho visível em 120 × 75 mm. Os controles de escala do monitor não alteram as dimensões do SVG.
-5. O navegador não grava as mudanças no serviço. Ative o JSON seguindo as instruções abaixo.
+1. Open [molde.html](../molde.html) locally and expand **Customize layout**. No server is required.
+2. Choose **Open JSON** and load a sample. Try swapping Y and Z. While a key is duplicated, the preview keeps the last valid version.
+3. Check **DJ layer** to see pads. Select **Additions with measurements only** to hide letters.
+4. Choose **Download layout JSON** to save your profile or **Download layer SVG** for the visible 120 × 75 mm drawing. Screen calibration does not affect the exported size.
+5. Activate the downloaded JSON separately using the steps below.
 
-## Pelo editor de texto
+## In a text editor
 
-Copie este exemplo para `layouts/local/meu.json`. A pasta `layouts/local/` é ignorada pelo Git.
+Save this example as `layouts/local/mine.json`. Git ignores `layouts/local/`.
 
 ```json
 {
-  "nome": "Meu teclado",
-  "letras": ["qwertyuiop", "asdfghjkl", "zxcvbnm"],
-  "simbolos": ["1234567890", "@#$%&*-+=", "!?/:;()"],
+  "name": "My keyboard",
+  "letters": ["qwertyuiop", "asdfghjkl", "zxcvbnm"],
+  "symbols": ["1234567890", "@#$%&*-+=", "!?/:;()"],
   "dj": "1234SL5678"
 }
 ```
 
-- **nome** aceita de 1 a 60 caracteres legíveis.
-- **letras** contém as 26 letras minúsculas de a a z, sem repetição. As três linhas têm 10, 9 e 7 teclas. Os acentos entram pelas alternativas e pelo dicionário.
-- **simbolos** segue os mesmos comprimentos. Cada posição recebe um caractere ASCII visível, sem espaços. Para uma barra invertida escreva `\\` no JSON. Para aspas duplas use `\"`.
-- **dj** acompanha as dez posições da primeira linha de letras. Cada número de 1 a 8 aciona o hotcue correspondente. S sincroniza e L alterna o loop de quatro batidas. Use todos uma vez cada.
+- **name** accepts 1–60 printable characters.
+- **letters** uses a–z once each in lowercase rows of 10, 9 and 7. Accents come from alternatives and the dictionary.
+- **symbols** uses the same lengths. Enter one printable ASCII character per position without spaces. JSON escapes backslash as `\\` and double quotes as `\"`.
+- **dj** maps the ten top-row positions. Include 1–8 for hotcues, S for Sync and L for a four-beat loop exactly once each.
 
-Por exemplo, para colocar uma interrogação na tecla Z, troque a última linha de símbolos por `"?!/:;()"`. Para começar com Sync e Loop à esquerda, use `"SL12345678"` em `dj`. O perfil não executa comandos. O arquivo deve ter até 16 KiB e usar UTF-8.
+For a question mark on Z, change the last symbol row to `"?!/:;()"`. For Sync and Loop on the left, use `"SL12345678"`. Profiles contain data only and must use UTF-8 with a 16 KiB limit. The editor and CLI still accept older `nome`, `letras`, `simbolos` and `dj` profiles. New exports use English keys in both languages.
 
-## Testar e ativar
+## Test and activate
 
-Na raiz do projeto, confira o arquivo e abra uma prévia temporária no editor Tk.
+From the project root, validate the file and preview it temporarily.
 
 ```sh
-./decifre --layout validar layouts/programacao.json
+./decifre --layout validate layouts/programacao.json
 DECIFRE_LAYOUT="$PWD/layouts/programacao.json" ./decifre --editor
 ```
 
-O editor mostra as letras. Confira os símbolos e pads no HTML. Para usar sua própria versão, substitua o caminho do exemplo pelo arquivo que você salvou. **Ativar substitui o perfil pessoal** em `~/.config/decifre/layout.json`. Guarde uma cópia dele se quiser recuperar suas escolhas. Um perfil inválido não substitui o anterior.
+Tk shows the letters. Use HTML to check symbols and pads. Substitute your saved file for the sample. **Activation replaces the personal profile** at `~/.config/decifre/layout.json`. Keep a copy to restore it later. An invalid file leaves the previous one intact.
 
 ```sh
-./decifre --layout ativar layouts/programacao.json
+./decifre --layout activate layouts/programacao.json
 systemctl --user try-restart decifre-teclado.service
 ```
 
-Reabra o editor se ele já estava aberto. Para restaurar o padrão, repita os dois comandos com `layouts/qwerty.json`. Também é possível usar `python3 layout.py validar arquivo.json` sem instalar as dependências do teclado.
+Reopen the editor. To restore the default, repeat both commands with `layouts/qwerty.json`. You can also validate without keyboard dependencies using `python3 layout.py validate path.json`.
 
-## Moldes prontos para imprimir
+## Print templates
 
-[Teclado](svg/teclado.svg) · [DJ sobre o teclado](svg/dj.svg) · [Somente DJ](svg/dj-limpo.svg)
+[Keyboard](svg/teclado.svg) · [DJ over keyboard](svg/dj.svg) · [DJ only](svg/dj-limpo.svg)
 
-Imprima em escala de 100%, desative o ajuste à página e meça o retângulo antes de recortar. Na tela, alinhe as dimensões a uma folha marcada com as medidas do seu próprio touchpad. Trace com a mão leve, sem pressionar o painel.
+Print at 100% with page fitting off. Measure the rectangle before cutting. For tracing, compare both axes to paper marked against your own touchpad. Avoid pressure on the screen.
 
-O desenho de referência mede 120 × 75 mm e pressupõe uma área ativa de 117 × 72 mm centralizada. Alterar o tamanho do SVG muda o papel. Os parâmetros físicos do reconhecimento permanecem os do aparelho de referência. Para outra geometria, revise [contatos.py](../contatos.py), [edicao.py](../edicao.py), [controladora.py](../controladora.py) e o [molde](../molde.html). As áreas de edição e os quatro transportes permanecem fixos em todos os perfis.
+The reference is 120 × 75 mm with a centered 117 × 72 mm active area. Scaling the SVG changes only the paper. For another sensor geometry, review [contatos.py](../contatos.py), [edicao.py](../edicao.py), [controladora.py](../controladora.py) and [the template](../molde.html). Editing areas and all four transport rows stay fixed across profiles.

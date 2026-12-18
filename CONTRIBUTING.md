@@ -1,29 +1,32 @@
-# Como contribuir
+# Contributing to Decifre
 
-Você pode começar com um [layout](layouts/README.md), uma correção de documentação ou um exemplo de gesto que falha. Para propor uma mudança, [abra uma issue](https://github.com/topanthyago/decifre/issues/new/choose) com o resultado esperado e os passos para reproduzir. Use exemplos de texto fictícios.
+**English** · [Português (Brasil)](CONTRIBUTING.pt-BR.md)
 
-## Um layout novo
+You can start with a [layout](layouts/README.md), a documentation fix or a reproducible gesture failure. [Open an issue](https://github.com/topanthyago/decifre/issues/new/choose) describing the expected result and how to reproduce it. Use fictional sample text.
 
-1. Faça um fork e crie uma branch para a mudança.
-2. Abra `molde.html`, expanda **Personalizar layout** e carregue um JSON da pasta `layouts/`.
-3. Salve seu perfil em `layouts/nome-curto.json`. Use um nome que explique a diferença. Por exemplo, `dj-invertido.json`.
-4. Execute `./decifre --layout validar layouts/nome-curto.json`. Confira também a camada DJ. Inclua uma linha no catálogo em `layouts/README.md` explicando quem se beneficia.
-5. Se o perfil exigir outra geometria física, descreva as medidas do papel e do sensor antes de mudar o reconhecimento. Veja a [arquitetura](docs/arquitetura.md).
+## Add a layout
 
-## Código e testes
+1. Fork the repository and create a branch.
+2. Open `molde.html`, expand **Customize layout** and load a JSON file from `layouts/`.
+3. Save your profile as `layouts/short-name.json`. Choose a name that describes the change.
+4. Run `./decifre --layout validate layouts/short-name.json` and check the DJ layer. Describe who benefits in the English and Portuguese layout catalogs.
+5. For a different physical geometry, document paper and sensor dimensions before changing recognition. See the [architecture guide](docs/architecture.md).
 
-Prepare o [ambiente Linux](docs/instalacao.md). Para verificar o vocabulário e testar sem capturar o dispositivo, execute na raiz
+## Code and tests
+
+Prepare the [Linux environment](docs/installation.md). Run these checks from the project root without capturing a device.
 
 ```sh
 sha256sum -c dados/SHA256SUMS
-./decifre --teste
+DECIFRE_LANG=en ./decifre --test
+DECIFRE_LANG=pt-BR ./decifre --test
 shellcheck decifre sessao
 git diff --check
 ```
 
-Os testes usam o perfil padrão mesmo quando há um perfil pessoal ativo. O teste gráfico do editor precisa de X11 ou XWayland. Em uma máquina sem tela, use `xvfb-run -a ./decifre --teste` para incluí-lo.
+The tests select the default layout even if you have a custom one installed. Tk tests need X11 or XWayland. On a headless machine, use `xvfb-run -a ./decifre --test` to include them.
 
-Para testar o molde com Node.js e Chromium, use
+Test the template with Node.js and Chromium.
 
 ```sh
 npm install --ignore-scripts --no-save --package-lock=false playwright@1.57.0
@@ -31,14 +34,15 @@ npx playwright install chromium
 node scripts/test-molde.cjs
 ```
 
-Se já tem Chrome, pode pular a instalação do Chromium e usar `CHROME="$(command -v google-chrome)" node scripts/test-molde.cjs`. Para atualizar os três SVGs de referência após mudar a geometria, execute `node scripts/test-molde.cjs --exportar` e revise os arquivos.
+With Chrome already installed, skip the Chromium download and run `CHROME="$(command -v google-chrome)" node scripts/test-molde.cjs`. After geometry changes, run `node scripts/test-molde.cjs --export` to refresh all three reference SVGs and inspect the diff.
 
-Para mudanças no desktop, valide o KDL gerado com `niri validate -c arquivo.kdl` e o plugin com `noctalia plugins lint integracoes/noctalia/decifre`. Para MIDI, teste toque, manutenção e soltura, inclusive durante a troca de deck. Confira o [guia DJ](docs/dj.md).
+For desktop changes, check generated KDL with `niri validate -c file.kdl` and the plugin with `noctalia plugins lint integracoes/noctalia/decifre`. For MIDI, test touch, hold and release across deck changes. See the [DJ guide](docs/dj.md).
 
-## Antes de abrir o pull request
+## Before opening a pull request
 
-- Agrupe cada mudança coerente em um commit com mensagem descritiva. Prefira uma alteração que outra pessoa consiga reproduzir.
-- Inclua testes para o caso corrigido. Diga quais verificações usaram simulação e quais usaram touchpad ou áudio real.
-- Confira `git diff --cached` e a lista de arquivos. Deixe de fora conversas, modelos pessoais, capturas privadas e caminhos locais.
-- Para alterações nos dicionários, registre a origem, a licença e os hashes em [dados](dados/README.md). Não inclua históricos pessoais.
-- As contribuições originais seguem a [licença MIT](LICENSE). Os dados de terceiros mantêm as respectivas licenças.
+- Group related work into descriptive commits with reproducible steps.
+- Add regression tests. Distinguish simulation from physical touchpad and audio checks.
+- Keep English as the default and update Portuguese text alongside it. Preserve older command names and profiles where possible.
+- Review `git diff --cached` and the file list. Exclude conversations, personal models, private screenshots and local paths.
+- Document dictionary sources, terms and checksums under [dados](dados/README.md). Keep personal history out of shared data.
+- Original contributions use the [MIT license](LICENSE). Third-party data keeps its own terms.

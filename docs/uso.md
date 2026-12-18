@@ -1,5 +1,11 @@
 # Como usar o Decifre
 
+[English](usage.md) · **Português (Brasil)**
+
+O idioma padrão é inglês. Após a instalação, execute `./decifre --language pt-BR` para usar a interface e o dicionário em português. A troca reinicia o serviço se estiver ativo. No molde offline, escolha **Português** no topo.
+
+Para retornar ao inglês, use `./decifre --language en`. Os dados pessoais ficam separados por idioma.
+
 Em uma sessão nova, o serviço começa em **Swipe**. Os atalhos abaixo pressupõem a [integração com o Niri](instalacao.md). O mouse externo continua independente. Retire os dedos do touchpad antes de trocar de modo. Uma notificação indica o resultado.
 
 | Atalho | Ação |
@@ -12,7 +18,7 @@ Em uma sessão nova, o serviço começa em **Swipe**. Os atalhos abaixo pressup�
 | **Super + Alt + F8** | Entra ou sai do treino sem executar ações. |
 | **Super + Enter** | Abre o terminal. |
 
-Veja também a [controladora DJ](dj.md) e o [guia de personalização](../layouts/README.md). As posições a seguir correspondem ao perfil QWERTY padrão.
+Veja também a [controladora DJ](dj.pt-BR.md) e o [guia de personalização](../layouts/README.pt-BR.md). As posições a seguir correspondem ao perfil QWERTY padrão.
 
 ## Escrita em Swipe
 
